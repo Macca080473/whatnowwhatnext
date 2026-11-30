@@ -451,6 +451,79 @@ details.g-check:not([open]) .we-tog::after{content:"Show \25BE"}
 details.g-check .we-tog{font-size:12px;color:var(--text2)}
 .val-word-row{border:1px solid var(--border2);border-radius:8px;padding:8px;margin-top:6px}
 .val-word-row input{width:100%;margin-bottom:6px}
+/* ── Values pages (261130_v1): overview, builder, value view ───────── */
+.vp .vp-sec{font-family:var(--serif);font-size:20px;margin:1.4rem 0 .6rem}
+.vp .vp-sec2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin:0 0 8px}
+.vp .vp-stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text2);margin-bottom:.75rem}
+.vp .vp-stats b{font-size:18px;font-family:var(--serif);color:var(--text);margin-right:3px}
+.vp .vp-cloud{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;background:var(--accent-lt);border-radius:14px;padding:16px 16px}
+.vp .vp-w{font-family:var(--serif);color:var(--accent-dk);cursor:pointer;border:none;background:none;padding:0 2px;line-height:1.2}
+.vp .vp-w.s1{font-size:26px}.vp .vp-w.s2{font-size:21px}.vp .vp-w.s3{font-size:17px}.vp .vp-w.s4{font-size:23px;font-style:italic}
+.vp .vp-wbox{display:none;margin-top:8px;font-size:13px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text2)}
+.vp .vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.vp .vp-tile{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px}
+.vp .vp-ttop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vp .vp-tname{font-family:var(--serif);font-size:20px;line-height:1.1}
+.vp .vp-ttype{font-size:11px;color:var(--text3);margin-top:2px}
+.vp .vp-tsent{font-size:12.5px;color:var(--text2);line-height:1.45}
+.vp .vp-twords{display:flex;flex-wrap:wrap;gap:4px}
+.vp .vp-twords .chip{cursor:default;margin:0}
+.vp .vp-tfoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;border-top:1px solid var(--bg2);padding-top:7px;gap:6px;flex-wrap:wrap}
+.vp .vp-tfoot small{display:block;font-size:10px;color:var(--text3)}
+.vp .vp-cap{font-size:11.5px;color:var(--text3);margin:8px 2px 0}
+.vp .vp-soft{background:var(--bg2);border-radius:12px;padding:12px 14px;margin-top:12px}
+.vp .vp-quote{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13.5px}
+.vp .vp-quote small{display:block;color:var(--text3);margin-top:3px;font-size:11.5px}
+.vp .vp-dials{display:flex;gap:18px;flex-wrap:wrap}
+.vp .vp-draftbar{background:var(--warm-lt);border:1px solid #eadccb;border-radius:12px;padding:10px 14px;margin-bottom:.9rem;font-size:13.5px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.vp .vp-best{background:var(--accent-lt);border-radius:12px;padding:10px 14px;margin-bottom:.9rem}
+.vp .vp-prog{display:flex;align-items:center;gap:6px;margin:.2rem 0 .8rem}
+.vp .vp-pd{width:22px;height:5px;border-radius:3px;background:var(--bg3)}.vp .vp-pd.on{background:var(--accent)}.vp .vp-pd.cur{background:var(--accent);opacity:.5}
+.vp .vp-prog small{margin-left:6px;color:var(--text3);font-size:12px}
+.vp .vp-part{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--accent-dk);margin:1.1rem 0 .5rem;font-weight:600}
+.vp .vp-step{display:flex;gap:12px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px}
+.vp .vp-step.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-lt)}
+.vp .vp-step.todo{opacity:.6;padding:9px 12px}
+.vp .vp-sn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text2)}
+.vp .vp-step.active .vp-sn{background:var(--accent);color:#fff}.vp .vp-step.done .vp-sn{background:var(--accent-lt);color:var(--accent-dk)}
+.vp .vp-st{flex:1;min-width:0}.vp .vp-sh{font-weight:500;font-size:15px;margin-bottom:4px}
+.vp .vp-si{font-size:13.5px;color:var(--text2);margin-bottom:6px}.vp .vp-sum{font-size:12.5px;color:var(--text2);margin-bottom:2px}
+.vp .vp-foot{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:1rem}
+.vp .vp-wrow{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap;align-items:center}
+.vp .vp-wrow input{flex:1;min-width:120px}
+.vp .vp-tcard{border:1px solid var(--border);background:var(--bg);border-radius:10px;padding:9px 11px;margin-bottom:8px;cursor:pointer;font-size:13.5px}
+.vp .vp-tcard.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-lt)}
+.vp .vp-gcheck{background:var(--warm-lt);border:1px solid #eadccb;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:6px}
+.vp .vp-changes{background:var(--warm-lt);border:1px solid #eadccb;border-radius:12px;padding:12px 14px;margin-bottom:.9rem}
+.vp .vp-ch-h{font-weight:500;margin-bottom:6px}.vp .vp-ch-h small{font-weight:400;color:var(--text3)}
+.vp .vp-chrow{display:flex;gap:10px;font-size:13px;padding:3px 0;color:var(--text2)}
+.vp .vp-chd{flex:none;min-width:78px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--warm);padding-top:2px}
+.vp .vp-ch-q{margin-top:6px;font-size:13px;font-style:italic;color:var(--text2)}
+.vp .vp-row{display:flex;gap:12px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.vp .vp-rb{flex:1;min-width:0}.vp .vp-rt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:3px}
+.vp .vp-ra{flex:none;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.vp .vp-help{margin-top:6px;font-size:12.5px;background:var(--accent-lt);border-radius:8px;padding:8px 10px;color:var(--text2)}
+.vp .vp-muted{font-size:12px;color:var(--text3)}
+.vp .vp-hist{font-size:13px;color:var(--text2)}.vp .vp-hist div{padding:2px 0}
+.vp .vp-fin{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-top:1rem}
+.vp .vp-act{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap}
+.vp .vp-act span{display:block;font-size:12.5px;color:var(--text2)}
+/* Solution Builder stage 4: separate options and the values lens */
+.sb-opt{margin-bottom:10px}.sb-opt .sb-opt-row{display:flex;gap:6px}.sb-opt input[type=text]{flex:1}
+.sb-vrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--bg2);font-size:13px;flex-wrap:wrap}
+.sb-seg{display:inline-flex;gap:4px;flex-wrap:wrap}
+.sb-seg button{font:inherit;font-size:12px;padding:4px 9px;border:1px solid var(--border2);background:var(--bg);border-radius:16px;cursor:pointer;color:var(--text2)}
+.sb-seg button.on[data-k="1"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sb-seg button.on[data-k="-1"]{background:var(--warm-lt);border-color:var(--warm);color:var(--warm)}
+.sb-seg button.on[data-k="0"]{background:var(--bg3);border-color:var(--border2);color:var(--text)}
+.sb-sum{font-size:12.5px;color:var(--text2);margin-top:4px}
+
+.vp .vp-hero{border-radius:14px;background-size:cover;background-position:center 35%;min-height:200px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;position:relative;margin-bottom:.9rem;background-color:var(--accent-dk)}
+.vp .vp-hero-in{padding:18px 18px 16px;width:100%}.vp .vp-hero-title{font-family:var(--serif);font-size:32px;line-height:1.1;margin:2px 0 4px}
+.vp .vp-hero-q{font-style:italic;font-size:14px;opacity:.95;margin-bottom:10px}.vp .vp-hero-stats{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px}.vp .vp-hero-stats b{font-family:var(--serif);font-size:19px;font-weight:500;margin-right:3px}
+.vp .vp-hero-btn{position:absolute;top:10px;right:10px}
+.vp .filter-tabs{gap:6px}.vp .filter-tab:not(.active){background:var(--bg);border:1.5px solid var(--accent);color:var(--accent-dk);font-weight:500}
+
 /* ── Rhythms ─────────────────────────────────────────────── */
 .rh input[type=time],.rh input[type=email]{width:100%;padding:8px 12px;border:0.5px solid var(--border2);border-radius:var(--r);background:var(--bg);color:var(--text);outline:none;transition:border-color .2s;font:inherit}
 .rh input[type=time]:focus,.rh input[type=email]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(74,103,65,.12)}
@@ -553,7 +626,7 @@ details.g-check .we-tog{font-size:12px;color:var(--text2)}
   <div id="learnings" class="view"></div>
 </main>
 
-<footer class="app-footer">© <span id="footerYear"></span> Iain MacMillan / What Now? What Next?. All rights reserved. <span style="white-space:nowrap">Version 261124_v1</span></footer>
+<footer class="app-footer">© <span id="footerYear"></span> Iain MacMillan / What Now? What Next?. All rights reserved. <span style="white-space:nowrap">Version 261130_v1</span></footer>
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal" id="modalBox">
@@ -844,7 +917,7 @@ const SK = {
   focusItems:'bb_focus_items', focusHistory:'bb_focus_history',
   contextAnswers:'bb_context_answers',
   habits:'bb_habits', habitCheckins:'bb_habit_checkins', habitChanges:'bb_habit_changes',
-  rhythms:'bb_rhythms', rhythmStarts:'bb_rhythm_starts',
+  rhythms:'bb_rhythms', rhythmStarts:'bb_rhythm_starts', valuesDraft:'bb_values_draft', bestWords:'bb_best_words',
   learnConnect:'bb_learn_connect', roadmap:'bb_roadmap', roadmapPrev:'bb_roadmap_prev',
   imports:'bb_imports',
   challenges:'bb_challenges',
@@ -950,7 +1023,7 @@ function listWorkspaces() {
 // The Example workspace is sample data. When its content is improved (EXAMPLE_SEED_VERSION goes up),
 // an Example workspace seeded by an older build is cleared and re-seeded once, so testers see the new content.
 // Workspaces the person created themselves are never touched.
-const EXAMPLE_SEED_VERSION = '261117';
+const EXAMPLE_SEED_VERSION = '261130';
 const EXAMPLE_SEED_KEY = 'bb_example_seed_version';
 function refreshExampleIfStale(list) {
   try {
@@ -2796,7 +2869,450 @@ function toggleGoalsGuide() {
   el.style.display = showing ? 'none' : 'block';
   btn.textContent = showing ? 'Read the full guide to Goals →' : 'Hide the guide to Goals ↑';
 }
+// ═══════════════════════════════════════════════════════════════
+// VALUES PAGES (261130_v1): an overview, a step-by-step builder, a page for each value,
+// and a way into the Solution Builder. Four stages in mind (Build, Reinforce, Apply, Evolve),
+// but the person never sees those names. Everything stays on the device.
+//  - SK.bestWords: best-self words not yet attached to a value
+//  - SK.valuesDraft: a value being built (so "Save now, finish later" works)
+//  - on each value: lost (what would be lost), updated (date), history [{date,text}],
+//    importNotes [{date,source,text}], origin (how it was found), tested {yes,text}
+// ═══════════════════════════════════════════════════════════════
+const VP = { view:'overview', id:'', edit:'', help:false, histAll:false, spotsAll:false, fin:'', word:-1 };
+const VSTEPS = [null,
+ { t:'Remember a best day', part:1, copy:['Think of a recent day when you finished thinking, “that was me at my best.” One of those days when you were working, living or performing at your best. Write down a few notes on what happened.','Now choose up to eight words (or two to three word phrases) for how you were that day. You could also ask someone who knows you well which words they would pick.','If you wish, add a short sentence to explain what each word means to you, and what the behaviour looks like.'],
+   ex:'<b>The day:</b> a long lunch connecting people who did not know each other. <b>Connective</b> (warmth and wit, hosting, making people feel at ease). <b>Caring</b> (noticing how people are and acting on it).' },
+ { t:'Notice what bothers you', part:1, copy:['Think of a time you felt angry, let down or frustrated. What mattered to you that was ignored or crossed? Write a couple of lines about what happened.','Which words describe how you felt in that moment?','Now imagine you stepped in to put it right. How would you act? Pick a couple of words.'],
+   ex:'<b>The moment:</b> A new person sat through a whole meeting and nobody spoke to them. People should be noticed and made to feel part of things. <b>How I felt:</b> isolated, helpless. <b>How I would act:</b> collaborative, empowering.' },
+ { t:'Think about people you admire', part:1, copy:['Who do you admire, or want to be more like? These could be people in your life, or people you aspire to be more like.','What do they do that you value? Which behaviours do you think matter most to show yourself?'],
+   ex:'<b>Who:</b> a mentor, or a public figure. <b>Why:</b> their ability to put their craft first and to keep evolving. <b>How they behave:</b> original, inspirational.' },
+ { t:'Keep asking “so that”', part:2, copy:['Pick one word or phrase from the steps so far, which describes a behaviour that is really important to you.','Finish the sentence: “I behave this way so that …”','Then ask the same question about your answer. Keep going until you reach something you would not give up.','Give it a name in one or two words. That is your value.'],
+   ex:'<b>Word tapped:</b> Connective. <b>So that:</b> I host so that people feel welcome, so that they are known to each other, so that something happens between them that is greater than the sum of the parts. I would not trade that away. <b>Value name:</b> Connection. <b>Words:</b> Connective, Caring.' },
+ { t:'Say why it matters', part:2, copy:['Imagine you could not live this value for a month. What would be lost, for you and for other people? What bothers you when others ignore it?'],
+   ex:'<b>What would be lost:</b> I would feel less connected to what matters to me, my friends and my colleagues. <b>Why it matters:</b> Mutually beneficial relationships are where I gain energy and where purpose becomes shared. Feeling missed and wanted matters to me too.' },
+ { t:'Check it is a real value', part:2, copy:['Think of a time you acted on this when it cost you something: time, approval, comfort or money.','If you can, it is very likely a value. If you cannot, it may be a preference or a strength. That is fine. You can keep it as one of your best-self words instead.'],
+   ex:'<b>I can think of a time:</b> yes. <b>What happened?</b> Last month I gave up an evening to introduce two people who might work together, when I was tired and behind on my own work.' },
+ { t:'Write one sentence', part:2, copy:['Finish this sentence: “I value … because …”','Make the “because” about what the value does for people, or for something you care about. “I am good at it” describes a strength more than a value.'],
+   ex:'<b>Your sentence:</b> I value connection because I want people to be known and linked to each other, to create something magical and greater than the sum of the parts.' },
+ { t:'Tidy up', part:2, copy:['Look at the values you have so far. Do any share the same reason behind them? If so, you could combine them. Five to eight values is plenty.'],
+   ex:'<b>Merge:</b> “Kindness” (people are looked after) had the same reason as Connection, so Sam grouped it with Connection.' },
+ { t:'Choose a type', part:2, copy:['Which describes this value better?'],
+   ex:'<b>Type:</b> Other-directed. The satisfaction comes from what happens for other people.' },
+];
+const VTYPE_TXT = { intrinsic:['Self-directed','it feels good in itself. You would do it even if nobody noticed.'], extrinsic:['Other-directed','it matters because of what happens for other people, or because of an outcome you are working towards.'] };
+
+// ── Data helpers ────────────────────────────────────────────────
+function vdLoad() { try { const o = JSON.parse(wsGet(SK.valuesDraft)); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : null; } catch(e) { return null; } }
+function vdSave(d) { if (d) wsSet(SK.valuesDraft, JSON.stringify(d)); else wsRemove(SK.valuesDraft); }
+function bwLoad() { return load(SK.bestWords).filter(w => w && (w.w || '').trim()); }
+function bwSave(l) { save(SK.bestWords, l); }
+function allBestWords() {
+  const out = [], seen = {};
+  VALUES.filter(v => !v.archived).forEach(v => valueWords(v).forEach(w => { const k = w.w.trim().toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push({ w: w.w.trim(), x: (w.x || '').trim(), valueId: v.id, valueLabel: v.label }); } }));
+  bwLoad().forEach(w => { const k = w.w.trim().toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push({ w: w.w.trim(), x: (w.x || '').trim(), valueId: null, valueLabel: '' }); } });
+  return out;
+}
+function valLog(v, text) { v.history = Array.isArray(v.history) ? v.history : []; v.history.push({ date: today(), text }); v.updated = today(); }
+function valWhyText(v) { return String(v.more || '').split('\n').map(l => l.replace(/^(What it means to me|Why it matters):\s*/i, '')).join('\n').trim(); }
+function vpTrunc(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trim() + '…' : s; }
+function vpGo(view, id) { VP.view = view; VP.id = id || ''; VP.edit = ''; VP.word = -1; renderValues(); window.scrollTo(0, 0); }
+function vpRing(score) { const s = Math.max(0, Math.min(10, +score || 0)); return `<svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="21" fill="none" stroke="var(--bg3)" stroke-width="5"/><circle cx="27" cy="27" r="21" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(s / 10 * 131.9).toFixed(1)} 131.9" transform="rotate(-90 27 27)"/><text x="27" y="32" text-anchor="middle" font-family="var(--serif)" font-size="16" fill="var(--text)">${s}</text></svg>`; }
+function vpSpark(vals) {
+  if (!vals.length) return '';
+  const n = vals.length, pts = vals.map((v, i) => [n === 1 ? 42 : 3 + i * (78 / (n - 1)), 24 - Math.max(0, Math.min(10, v)) / 10 * 22]);
+  const last = pts[n - 1];
+  return `<svg width="84" height="26" viewBox="0 0 84 26" aria-hidden="true">${n > 1 ? `<polyline points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>` : ''}<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.6" fill="var(--accent)"/></svg>`;
+}
+function vpTabs() {
+  const t = VP.view === 'value' || VP.view === 'fin' ? 'overview' : VP.view;
+  return `<div class="filter-tabs">${[['overview', 'Overview'], ['build', 'Build a value'], ['use', 'Use my values']].map(([id, l]) => `<button class="filter-tab${t === id ? ' active' : ''}" onclick="${id === 'build' ? 'vpStartBuild()' : `vpGo('${id}')`}">${l}</button>`).join('')}</div>`;
+}
+
+// ── The page ────────────────────────────────────────────────────
 function renderValues() {
+  const act0 = VALUES.filter(v => !v.archived), nW = allBestWords().length, spotsM = load(SK.brightSpots).filter(b => (b.date || '') >= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).length;
+  const img = (typeof PAGE_IMG !== 'undefined' && PAGE_IMG.values) ? `linear-gradient(180deg,rgba(28,27,24,.05) 0%,rgba(28,27,24,.62) 100%),url('${PAGE_IMG.values}')` : 'linear-gradient(180deg,#5b7a53,#2f4a2b)';
+  const head = `<div class="vp-hero" style="background-image:${img}"><button class="btn btn-secondary btn-sm vp-hero-btn" onclick="openManageValues()">Manage values</button><div class="vp-hero-in"><div class="vp-hero-title">Values &amp; meaning</div>
+      <div class="vp-hero-q">“To what extent do I currently feel I am living my values?”</div>
+      ${(VP.view === 'overview') ? `<div class="vp-hero-stats"><span><b>${act0.length}</b> value${act0.length === 1 ? '' : 's'}</span><span><b>${nW}</b> best-self word${nW === 1 ? '' : 's'}</span><span><b>${spotsM}</b> bright spot${spotsM === 1 ? '' : 's'} this month</span></div>` : ''}</div></div>`;
+  let body = '';
+  if (VP.view === 'build') body = vbHtml();
+  else if (VP.view === 'fin') body = vpFinHtml();
+  else if (VP.view === 'use') body = vpUseHtml();
+  else if (VP.view === 'value' && VALUES.find(v => v.id === VP.id)) body = vpValueHtml(VALUES.find(v => v.id === VP.id));
+  else { VP.view = 'overview'; body = vpOverviewHtml(); }
+  document.getElementById('values').innerHTML = `<div class="vp">${head}${vpTabs()}${body}</div>`;
+  setTimeout(() => {
+    if (VP.view === 'value' && VP.edit === 'words') valWordsRender();
+    if (VP.view === 'value') { const v = VALUES.find(x => x.id === VP.id); if (v) { const list = checkinsFor(SK.valueScores, 'valueId', v.id); if (list.length > 1) makeTrendChart('vpChart', list.map(c => c.date), list.map(c => c.value)); } }
+  }, 60);
+}
+
+// ── Overview (Reinforce) ────────────────────────────────────────
+function vpOverviewHtml() {
+  const active = VALUES.filter(v => !v.archived), words = allBestWords(), draft = vdLoad();
+  let h = '';
+  if (draft) h += `<div class="vp-draftbar"><span>A value is half built: <b>${escapeHtml(draft.name || 'not named yet')}</b> (step ${draft.step || 1} of 9).</span><span><button class="btn btn-primary btn-sm" onclick="vpStartBuild()">Continue</button> <button class="btn btn-secondary btn-sm" onclick="vbDiscard()">Discard it</button></span></div>`;
+  if (!active.length && !words.length) {
+    return h + `<div class="card"><div style="font-weight:500;margin-bottom:.4rem">No values yet</div><p style="font-size:13.5px;color:var(--text2);margin:0 0 .75rem">A good place to start is a best day you remember. The builder takes you through it one step at a time, and saves as you go.</p><button class="btn btn-primary" onclick="vpStartBuild()">Build my first value</button></div>
+      <button id="focus-instructions" class="btn btn-secondary btn-sm" onclick="toggleValuesGuide()">Read the full guide to Values →</button>
+      <div id="valuesGuideExpanded" class="card" style="display:none;margin-top:.75rem">${valuesGuideContentHtml()}</div>`;
+  }
+  if (words.length) {
+    h += `<div class="vp-sec" style="margin-top:.5rem">How you show up on a good day</div><div class="vp-cloud">${words.map((w, i) => `<button class="vp-w s${[1, 2, 3, 4, 2, 3, 1, 4][i % 8]}" onclick="vpWord(${i})">${escapeHtml(w.w)}</button>`).join('')}</div><div id="vpWbox" class="vp-wbox"></div>`;
+  }
+  if (active.length) {
+    h += `<div class="vp-sec">Your values</div><div class="vp-grid">${[...active.filter(v => v.type === 'intrinsic'), ...active.filter(v => v.type !== 'intrinsic')].map(v => {
+      const list = checkinsFor(SK.valueScores, 'valueId', v.id), latest = list.length ? list[list.length - 1] : null, ws = valueWords(v);
+      return `<div class="vp-tile"><div class="vp-ttop"><div><div class="vp-tname">${escapeHtml(v.label)}</div><div class="vp-ttype">${v.type === 'intrinsic' ? 'Self-directed' : 'Other-directed'}</div></div>${latest ? vpRing(latest.value) : ''}</div>
+        ${v.notes ? `<div class="vp-tsent">${escapeHtml(v.notes)}</div>` : ''}${ws.length ? `<div class="vp-twords">${ws.map(w => `<span class="chip">${escapeHtml(w.w)}</span>`).join('')}</div>` : ''}
+        <div class="vp-tfoot"><span>${list.length ? vpSpark(list.slice(-6).map(c => c.value)) + `<small>last ${Math.min(6, list.length)} check-in${list.length === 1 ? '' : 's'}</small>` : '<small>No check-ins yet</small>'}</span><span><a href="#" class="more-link" onclick="openValueCheckin('${v.id}');return false">Check in</a> <a href="#" class="more-link" style="margin-left:10px" onclick="vpGo('value','${v.id}');return false">Open ▸</a></span></div></div>`;
+    }).join('')}</div><div class="vp-cap">Each ring shows your latest check-in out of 10, and the line shows the last six. They are for you to read, not a verdict.</div>`;
+  }
+  const spots = load(SK.brightSpots).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  h += `<div class="vp-sec">Recent bright spots</div><p style="font-size:13px;color:var(--text2);margin:0 0 .6rem">Moments you've noticed yourself living your values, proof and not just intention.</p>`;
+  if (!spots.length) h += '<div class="empty-state" style="padding:1rem">None recorded yet. Tap “Add bright spot” when you notice one.</div>';
+  else {
+    h += (VP.spotsAll ? spots : spots.slice(0, 3)).map(b => {
+      const v = VALUES.find(x => x.id === b.valueId);
+      return `<div class="card-sm" style="margin-bottom:.625rem"><div style="font-size:13px;color:var(--text2)">${escapeHtml(b.description)}</div><div class="action-meta" style="margin-top:4px">${importTagHtml(b)}<span>${fmtDate(b.date)}</span>${v ? `<span style="color:var(--accent)">${escapeHtml(v.label)}</span>` : ''}${relatedGoalTagHtml(b.goalId)}${b.importance ? `<span class="tag ${importanceClass(b.importance)} imp-tag" title="${importanceLabel(b.importance)}" aria-label="${importanceLabel(b.importance)}">${importanceInner(b.importance)}</span>` : ''}</div>
+        <div class="action-btns" style="margin-top:6px"><button class="btn btn-secondary btn-sm" onclick="openEditBrightSpot('${b.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteBrightSpot('${b.id}')">✕</button></div></div>`;
+    }).join('');
+    if (spots.length > 3) h += `<button class="btn btn-secondary btn-sm" onclick="VP.spotsAll=!VP.spotsAll;renderValues()">${VP.spotsAll ? 'Show fewer' : 'Show all ' + spots.length}</button>`;
+  }
+  // A gentle look: only when there is something kind to say
+  const scored = active.map(v => ({ v, l: latestCheckin(SK.valueScores, 'valueId', v.id) })).filter(x => x.l);
+  if (scored.length >= 3) {
+    scored.sort((a, b) => a.l.value - b.l.value || (a.l.date || '').localeCompare(b.l.date || ''));
+    const low = scored[0], days = Math.floor((Date.now() - new Date(low.l.date + 'T00:00:00').getTime()) / 864e5);
+    if (days >= 21) h += `<div class="vp-soft"><div class="vp-sec2">A gentle look</div><p style="margin:0 0 8px;font-size:13.5px;color:var(--text2)">${escapeHtml(low.v.label)} is where you scored lowest last time, and you last checked in ${timeSince(low.l.date)} ago. Does that match how it feels?</p><button class="btn btn-secondary btn-sm" onclick="openValueCheckin('${low.v.id}')">Check in on ${escapeHtml(low.v.label)}</button></div>`;
+  }
+  h += `<div class="vp-soft"><div class="vp-sec2">Relationship with meaning</div><p style="margin:0 0 8px;font-size:13.5px;color:var(--text2)">How meaningful life feels right now, and how much you are looking for more. Two scores to notice, not to judge.</p>${traitCatsHtml(['meaning'])}</div>`;
+  h += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:1.2rem"><button class="btn btn-primary" onclick="vpStartBuild()">Build or edit my values</button><button class="btn btn-secondary" onclick="vpGo('use')">Use my values</button><button class="btn btn-secondary" onclick="openAddBrightSpot('')">🌟 Add bright spot</button></div>
+    <button id="focus-instructions" class="btn btn-secondary btn-sm" style="margin-top:1rem" onclick="toggleValuesGuide()">Read the full guide to Values →</button>
+    <div id="valuesGuideExpanded" class="card" style="display:none;margin-top:.75rem">${valuesGuideContentHtml()}</div>`;
+  return h;
+}
+function vpWord(i) {
+  const w = allBestWords()[i], b = document.getElementById('vpWbox'); if (!w || !b) return;
+  b.style.display = 'block';
+  b.innerHTML = `<b>${escapeHtml(w.w)}</b>${w.valueLabel ? ` <span class="vp-muted">(${escapeHtml(w.valueLabel)})</span>` : ' <span class="vp-muted">(not yet attached to a value)</span>'}${w.x ? `<br>${escapeHtml(w.x)}` : ''}`;
+}
+
+// ── Value page (Evolve) ─────────────────────────────────────────
+function vpChanges(v) {
+  const since = v.updated || v.createdDate || '', rows = [];
+  const imps = [];
+  const chk = (arr, kind, txt) => arr.forEach(o => { if (o.importDate && o.importDate > since) imps.push({ date: o.importDate, source: o.importSource || 'an import', text: txt(o), kind }); });
+  chk(load(SK.brightSpots).filter(b => b.valueId === v.id), 'bright spot', b => b.description);
+  chk(load(SK.learnings).filter(l => (l.valueIds || []).includes(v.id)), 'learning', l => l.description);
+  chk(load(SK.actions).filter(a => (a.valueIds || []).includes(v.id)), 'action', a => a.description);
+  (v.importNotes || []).forEach(n => { if ((n.date || '') > since) imps.push({ date: n.date, source: n.source || 'an import', text: n.text, kind: 'note' }); });
+  imps.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4).forEach(i => rows.push(['Import', `<b>${fmtDate(i.date)}, ${escapeHtml(i.source)}.</b> Added a ${i.kind}: <i>${escapeHtml(vpTrunc(i.text, 140))}</i>`]));
+  const cs = checkinsFor(SK.valueScores, 'valueId', v.id).filter(c => c.date > since);
+  if (cs.length) { const note = [...cs].reverse().find(c => c.note); rows.push(['Check-ins', `${cs.length} since: ${cs.map(c => c.value).join(', ')}.${note ? ` Latest note: “${escapeHtml(vpTrunc(note.note, 120))}”` : ''}`]); }
+  const bs = brightSpotsFor(v.id).filter(b => (b.date || '') > since);
+  if (bs.length) rows.push(['Bright spots', `${bs.length} new.`]);
+  const lab = (v.label || '').toLowerCase();
+  const ls = load(SK.learnings).filter(l => (l.date || '') > since && (((l.valueIds || []).includes(v.id)) || (lab.length > 2 && (l.description || '').toLowerCase().includes(lab))));
+  if (ls.length) rows.push(['Learnings', `${ls.length} mention${ls.length === 1 ? 's' : ''} this value: “${escapeHtml(vpTrunc(ls[0].description, 120))}”`]);
+  return { since, rows };
+}
+const VP_ROWS = [
+  { k:'words', t:'Best-self words', help:1 }, { k:'name', t:'The value', help:4 }, { k:'why', t:'What would be lost, and why it matters', help:5 },
+  { k:'sentence', t:'My sentence', help:7 }, { k:'type', t:'Type', help:9 } ];
+function vpHelpText(n) { return VSTEPS[n].copy.join(' '); }
+function vpRowBody(v, k) {
+  if (k === 'words') { const ws = valueWords(v); return ws.length ? `<div class="chip-row" style="margin-top:0">${ws.map(w => `<span class="chip" style="cursor:default">${escapeHtml(w.w)}</span>`).join('')}</div>${ws.some(w => w.x) ? `<div class="vp-muted" style="margin-top:4px">${ws.filter(w => w.x).map(w => `${escapeHtml(w.w)}: ${escapeHtml(w.x)}`).join(' ')}</div>` : ''}` : '<span class="vp-muted">None yet</span>'; }
+  if (k === 'name') return `<b>${escapeHtml(v.label)}</b>`;
+  if (k === 'why') { const why = valWhyText(v); return (v.lost || why) ? `${v.lost ? `<div class="vp-muted">What would be lost</div><div>${escapeHtml(v.lost)}</div>` : ''}${why ? `<div class="vp-muted" style="margin-top:6px">Why it matters</div><div>${escapeHtml(why).replace(/\n/g, '<br>')}</div>` : ''}` : '<span class="vp-muted">Nothing yet</span>'; }
+  if (k === 'sentence') return v.notes ? escapeHtml(v.notes) : '<span class="vp-muted">Nothing yet</span>';
+  return v.type === 'intrinsic' ? 'Self-directed' : 'Other-directed';
+}
+function vpRowEdit(v, k) {
+  const wrap = body => `${body}<div style="margin-top:8px;display:flex;gap:6px"><button class="btn btn-primary btn-sm" onclick="vpSaveRow('${v.id}','${k}')">Save</button><button class="btn btn-secondary btn-sm" onclick="VP.edit='';renderValues()">Cancel</button></div>`;
+  if (k === 'words') { VAL_WORDS_EDIT = valueWords(v).map(w => ({ w: w.w, x: w.x || '' })); return wrap(`<div id="mgValWords"></div><button type="button" class="btn btn-secondary btn-sm" style="margin-top:6px" onclick="valWordAdd()">+ Add a word</button>`); }
+  if (k === 'name') return wrap(`<input type="text" id="vpE1" value="${escapeHtml(v.label)}">`);
+  if (k === 'why') return wrap(`<label class="field-label">What would be lost</label><textarea id="vpE1" rows="2">${escapeHtml(v.lost || '')}</textarea><label class="field-label" style="margin-top:8px">Why it matters</label><textarea id="vpE2" rows="3">${escapeHtml(valWhyText(v))}</textarea>`);
+  if (k === 'sentence') return wrap(`<textarea id="vpE1" rows="3">${escapeHtml(v.notes || '')}</textarea>`);
+  return wrap(`<select id="vpE1"><option value="intrinsic" ${v.type === 'intrinsic' ? 'selected' : ''}>Self-directed: ${VTYPE_TXT.intrinsic[1]}</option><option value="extrinsic" ${v.type !== 'intrinsic' ? 'selected' : ''}>Other-directed: ${VTYPE_TXT.extrinsic[1]}</option></select>`);
+}
+function vpSaveRow(id, k) {
+  const v = VALUES.find(x => x.id === id); if (!v) return;
+  const g = n => (document.getElementById(n)?.value || '').trim();
+  if (k === 'words') { const nw = VAL_WORDS_EDIT.map(w => ({ w: (w.w || '').trim(), x: (w.x || '').trim() })).filter(w => w.w); v.words = nw; valLog(v, 'Changed the words for how you show up.'); }
+  else if (k === 'name') { const n = g('vpE1'); if (!n) { alert('Please give the value a name.'); return; } if (VALUES.some(x => x.id !== id && !x.archived && x.label.toLowerCase() === n.toLowerCase())) { alert('You already have a value called “' + n + '”.'); return; } if (n !== v.label) valLog(v, `Renamed from “${v.label}”.`); v.label = n; }
+  else if (k === 'why') { const lost = g('vpE1'), why = g('vpE2'); const parts = []; if (lost !== (v.lost || '')) parts.push('what would be lost'); if (why !== valWhyText(v)) parts.push('why it matters'); v.lost = lost; v.more = why; if (parts.length) valLog(v, 'Changed ' + parts.join(' and ') + '.'); }
+  else if (k === 'sentence') { const s = g('vpE1'); if (s !== (v.notes || '')) valLog(v, 'Changed the sentence.'); v.notes = s; }
+  else { const t = g('vpE1'); if (t !== v.type) valLog(v, 'Changed the type.'); v.type = t; }
+  saveValues(); VP.edit = ''; renderValues();
+}
+function vpValueHtml(v) {
+  const act = VALUES.filter(x => !x.archived), ch = vpChanges(v), list = checkinsFor(SK.valueScores, 'valueId', v.id), latest = list.length ? list[list.length - 1] : null;
+  let h = `<button class="back-link" onclick="vpGo('overview')">← Overview</button>
+    <div class="section-head" style="margin:.25rem 0 .6rem"><div><div class="eyebrow">Who I am</div><div class="section-title" style="margin:0">${escapeHtml(v.label)}</div></div>
+      <select style="width:auto" onchange="if(this.value==='+new')vpStartBuild();else vpGo('value',this.value)">${act.map(x => `<option value="${x.id}" ${x.id === v.id ? 'selected' : ''}>${escapeHtml(x.label)}</option>`).join('')}<option value="+new">+ New value</option></select></div>
+    <div class="vp-muted" style="margin-bottom:.6rem">${v.type === 'intrinsic' ? 'Self-directed' : 'Other-directed'}${latest ? ` · latest check-in ${latest.value}/10 (${timeSince(latest.date)} ago)` : ' · no check-ins yet'}${brightSpotsFor(v.id).length ? ` · 🌟 ${brightSpotsFor(v.id).length}` : ''}${habitsForValue(v.id).length ? ` · 🔁 ${habitsForValue(v.id).length}` : ''}${goalsForValue(v.id).length ? ` · 🎯 ${goalsForValue(v.id).length}` : ''}</div>`;
+  if (ch.rows.length) h += `<div class="vp-changes"><div class="vp-ch-h">What has changed since you last edited this <small>(${fmtDate(ch.since)})</small></div>${ch.rows.map(r => `<div class="vp-chrow"><span class="vp-chd">${r[0]}</span><div>${r[1]}</div></div>`).join('')}<div class="vp-ch-q">Does your sentence still ring true? Is there a word you would add or change?</div></div>`;
+  h += `<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text2);margin-bottom:.6rem;cursor:pointer"><input type="checkbox" ${VP.help ? 'checked' : ''} onchange="VP.help=this.checked;renderValues()"> Show the instructions for each step</label>`;
+  VP_ROWS.forEach(r => {
+    h += `<div class="vp-row"><div class="vp-rb"><div class="vp-rt">${r.t}</div>${VP.edit === r.k ? vpRowEdit(v, r.k) : vpRowBody(v, r.k)}${VP.help || VP.edit === r.k && false ? `<div class="vp-help">${escapeHtml(vpHelpText(r.help))}</div>` : ''}<div id="vpH_${r.k}"></div></div>
+      ${VP.edit === r.k ? '' : `<div class="vp-ra"><a href="#" class="more-link" onclick="VP.edit='${r.k}';renderValues();return false">Edit</a><a href="#" class="more-link" title="Show the instructions for this step" onclick="vpHelpOne('${r.k}',${r.help});return false">Steps ⓘ</a></div>`}</div>`;
+  });
+  const o = v.origin;
+  if (o && (o.day || o.moment || (o.people || []).length || o.working)) {
+    h += `<details class="vp-row" style="display:block"><summary style="cursor:pointer;font-size:13px;color:var(--text2)">How you found this value</summary><div style="margin-top:8px;font-size:13px;color:var(--text2)">
+      ${o.day ? `<div class="vp-muted">A best day</div><div>${escapeHtml(o.day)}</div>` : ''}${o.moment ? `<div class="vp-muted" style="margin-top:6px">What bothered you</div><div>${escapeHtml(o.moment)}${(o.felt || []).length ? ` (felt: ${escapeHtml(o.felt.join(', '))})` : ''}${(o.act || []).length ? ` (would act: ${escapeHtml(o.act.join(', '))})` : ''}</div>` : ''}
+      ${(o.people || []).map(p => `<div class="vp-muted" style="margin-top:6px">Someone you admire</div><div>${escapeHtml([p.who, p.why].filter(Boolean).join(': '))}${(p.how || []).length ? ` (${escapeHtml(p.how.join(', '))})` : ''}</div>`).join('')}
+      ${o.working ? `<div class="vp-muted" style="margin-top:6px">So that</div><div>${escapeHtml(o.working)}</div>` : ''}</div></details>`;
+  }
+  const hist = [...(v.history || [])].reverse();
+  h += `<div class="vp-sec2" style="margin-top:1rem">Your edits to this value</div><div class="vp-hist">${hist.length ? (VP.histAll ? hist : hist.slice(0, 6)).map(x => `<div>${fmtDate(x.date)}: ${escapeHtml(x.text)}</div>`).join('') : '<div class="vp-muted">No edits recorded yet.</div>'}</div>${hist.length > 6 ? `<a href="#" class="more-link" onclick="VP.histAll=!VP.histAll;renderValues();return false">${VP.histAll ? 'Show fewer' : 'Show all ' + hist.length}</a>` : ''}`;
+  if (list.length > 1) h += `<div class="chart-wrap-sm" style="margin-top:1rem"><canvas id="vpChart"></canvas></div>`;
+  h += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem"><button class="btn btn-primary" onclick="openValueCheckin('${v.id}')">Check in</button>${list.length ? `<button class="btn btn-secondary" onclick="openCheckinHistory('${SK.valueScores}','valueId','${v.id}','${escapeHtml(v.label)}')">History</button>` : ''}<button class="btn btn-secondary" onclick="openAddBrightSpot('${v.id}')">🌟 Add bright spot</button>${act.length > 1 ? `<button class="btn btn-secondary" onclick="vpMergeAsk('${v.id}')">Merge with another value</button>` : ''}</div>`;
+  return h;
+}
+function vpHelpOne(k, n) { const el = document.getElementById('vpH_' + k); if (!el) return; el.innerHTML = el.innerHTML ? '' : `<div class="vp-help">${escapeHtml(vpHelpText(n))}</div>`; }
+// Move one value into another: words, reasons, check-ins and everything linked to it
+function vpMergeAsk(srcId) {
+  const src = VALUES.find(v => v.id === srcId); if (!src) return;
+  const others = VALUES.filter(v => !v.archived && v.id !== srcId); if (!others.length) return;
+  openModal('Merge with another value', `<p style="font-size:13.5px;color:var(--text2)">Merge <b>${escapeHtml(src.label)}</b> into another value. Its words, reasons, check-ins, bright spots and links move across, and ${escapeHtml(src.label)} is removed. This cannot be undone.</p><div class="field-group"><label class="field-label">Merge into</label><select id="vpMergeTo">${others.map(v => `<option value="${v.id}">${escapeHtml(v.label)}</option>`).join('')}</select></div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="vpMergeDo('${srcId}',document.getElementById('vpMergeTo').value)">Merge</button>`);
+}
+function vpMergeDo(srcId, dstId, fromBuilder) {
+  const src = VALUES.find(v => v.id === srcId), dst = VALUES.find(v => v.id === dstId); if (!src || !dst || src === dst) return;
+  const have = valueWords(dst).map(w => w.w.toLowerCase());
+  dst.words = valueWords(dst).concat(valueWords(src).filter(w => !have.includes(w.w.toLowerCase())));
+  const addTxt = (a, b) => b ? (a ? a + '\n\n' : '') + src.label + ': ' + b : a;
+  dst.lost = addTxt(dst.lost || '', (src.lost || '').trim());
+  dst.more = addTxt(valWhyText(dst), valWhyText(src));
+  if ((src.notes || '').trim()) dst.more = addTxt(dst.more, src.notes.trim());
+  dst.history = (dst.history || []).concat((src.history || []).map(x => ({ date: x.date, text: `(${src.label}) ${x.text}` })));
+  dst.importNotes = (dst.importNotes || []).concat(src.importNotes || []);
+  const remap = arr => { let ch = false; arr.forEach(o => { if (o.valueId === srcId) { o.valueId = dstId; ch = true; } if (Array.isArray(o.valueIds) && o.valueIds.includes(srcId)) { o.valueIds = [...new Set(o.valueIds.map(x => x === srcId ? dstId : x))]; ch = true; } }); return ch; };
+  [SK.valueScores, SK.brightSpots, SK.learnings, SK.actions, SK.habits].forEach(k => { const l = load(k); if (remap(l)) save(k, l); });
+  if (remap(GOALS)) saveGoals(); if (remap(SKILLS)) saveSkillsList(); if (remap(ENERGISERS_DRAINERS)) saveEnergisersDrainers();
+  const fi = load(SK.focusItems); let fch = false; fi.forEach(f => { if (f.type === 'value' && f.id === srcId) { f.id = dstId; fch = true; } }); if (fch) save(SK.focusItems, [...new Map(fi.map(f => [f.type + f.id, f])).values()]);
+  valLog(dst, `Merged “${src.label}” into this value.`);
+  VALUES = VALUES.filter(v => v.id !== srcId); saveValues();
+  closeModal(); rhToast('Merged “' + src.label + '” into “' + dst.label + '”');
+  if (fromBuilder) { vdSave(null); VB.d = null; }
+  vpGo('value', dstId);
+}
+
+// ── Use my values (Apply) ───────────────────────────────────────
+function vpUseHtml() {
+  const has = VALUES.some(v => !v.archived);
+  const chs = load(SK.challenges).filter(c => (c.stage || 1) >= 4 && c.status !== 'eased').sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
+  let h = `<div class="card"><div class="vp-sec2" style="margin-top:0">Use your values</div><p style="font-size:14px;color:var(--text2);margin:0 0 10px">Bring what matters to you into a real decision or challenge. In the Solution Builder, you can look at each option through your values.</p>`;
+  if (!has) h += `<p style="font-size:13.5px">Add your values first, then you can weigh your options against them.</p><button class="btn btn-primary" onclick="vpStartBuild()">Build my first value</button>`;
+  else {
+    h += `<label class="field-label">Choose a challenge</label>`;
+    h += chs.length ? chs.map(c => `<div class="vp-act"><div><b>${escapeHtml(chTitle(c))}</b><span>Solution Builder · stage ${c.stage || 1} of 6 · updated ${fmtDate(c.updated || c.created)}</span></div><button class="btn btn-secondary btn-sm" onclick="vpOpenChallenge('${c.id}')">Open at stage 4</button></div>`).join('') : '<p style="font-size:13px;color:var(--text3);margin:0 0 8px">No challenges have reached stage 4 yet (listing options).</p>';
+    h += `<div style="margin-top:10px"><button class="btn btn-primary" onclick="vpNewChallenge()">Start a new challenge</button></div>`;
+  }
+  h += `</div><div class="vp-sec">Other ways to put your values to work</div>
+    <div class="vp-act"><div><b>Lean on a value this week</b><span>Choose one value and give it protected time in your calendar.</span></div><button class="btn btn-secondary btn-sm" onclick="rhOpenBuilder()">Set a rhythm</button></div>
+    <div class="vp-act"><div><b>Take your values to Claude</b><span>Add them to a Snapshot so Claude can use them on a real question.</span></div><button class="btn btn-secondary btn-sm" onclick="showView('ondemand')">Snapshot</button></div>
+    <div class="vp-act"><div><b>Share a trend with a partner</b><span>Direction only, for values you choose.</span></div><button class="btn btn-secondary btn-sm" onclick="openShareProgressModal()">Partner snapshot</button></div>
+    <div class="vp-act"><div><b>Notice it in action</b><span>When you live a value, capture it as a bright spot.</span></div><button class="btn btn-secondary btn-sm" onclick="openAddBrightSpot('')">🌟 Add bright spot</button></div>`;
+  return h;
+}
+function vpOpenChallenge(id) { showView('challenges'); chOpen(id); CH.stage = 4; CH.keepScroll = false; chRender(); }
+function vpNewChallenge() { showView('challenges'); chNew(); }
+
+// ── Builder (Build): nine steps, saved as you go ────────────────
+const VB = { d: null, err: '' };
+const vbNew = () => ({ step: 1, started: today(), day: '', words: [{ w: '', x: '' }, { w: '', x: '' }, { w: '', x: '' }], moment: '', felt: '', act: '', people: [{ who: '', why: '', how: '' }], chip: '', working: '', name: '', link: [], valueId: '', tick: '', tickText: '', sentence: '', lost: '', why: '', type: '', pushed: [] });
+function vpStartBuild() { VB.d = vdLoad() || vbNew(); if (!VB.d.valueId || !VALUES.find(v => v.id === VB.d.valueId)) VB.d.valueId = ''; VB.err = ''; VP.view = 'build'; vdSave(VB.d); renderValues(); window.scrollTo(0, 0); }
+function vbDiscard() { if (!confirm('Discard the half-built value? Any value already created from it stays in your list.')) return; vdSave(null); VB.d = null; renderValues(); }
+function vbSet(k, val) { VB.d[k] = val; vdSave(VB.d); }
+const vbList = s => String(s || '').split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+function vbAttached(w) { const k = w.toLowerCase(); return VALUES.some(v => !v.archived && valueWords(v).some(x => x.w.toLowerCase() === k)); }
+// Words from step 1 sit in "best-self words" until they are attached to a value
+function vbSyncWords() {
+  const d = VB.d, mine = d.words.map(x => (x.w || '').trim()).filter(Boolean); let bw = bwLoad();
+  (d.pushed || []).forEach(p => { if (!mine.some(m => m.toLowerCase() === p.toLowerCase())) bw = bw.filter(x => x.w.toLowerCase() !== p.toLowerCase()); });
+  d.pushed = (d.pushed || []).filter(p => mine.some(m => m.toLowerCase() === p.toLowerCase()));
+  d.words.forEach(x => { const w = (x.w || '').trim(); if (!w) return; const k = w.toLowerCase(), i = bw.findIndex(b => b.w.toLowerCase() === k);
+    if (vbAttached(w) && !(d.link || []).some(l => l.toLowerCase() === k)) return;
+    if (i >= 0) bw[i].x = (x.x || '').trim() || bw[i].x; else { bw.push({ w, x: (x.x || '').trim() }); if (!d.pushed.includes(w)) d.pushed.push(w); } });
+  bwSave(bw);
+}
+function vbWordText(w) { const k = w.toLowerCase(); const a = VB.d.words.find(x => (x.w || '').trim().toLowerCase() === k); if (a && a.x) return a.x; const b = bwLoad().find(x => x.w.toLowerCase() === k); return b ? b.x || '' : ''; }
+// Create the value at step 4, then keep it up to date as the later steps are filled in
+function vbApply() {
+  const d = VB.d, name = (d.name || '').trim(); if (!name) return null;
+  let v = VALUES.find(x => x.id === d.valueId);
+  if (!v) { v = { id: 'v_' + uid(), label: name, type: d.type || 'intrinsic', notes: '', more: '', words: [], importance: null, shareTrend: false, archived: false, createdDate: today(), history: [], updated: today(), importNotes: [], lost: '' }; VALUES.push(v); d.valueId = v.id; }
+  v.label = name; if (d.type) v.type = d.type;
+  const words = (d.link || []).map(w => ({ w, x: vbWordText(w) })); if (words.length || !valueWords(v).length) v.words = words;
+  if (d.lost !== undefined && (d.lost || d.step >= 5)) v.lost = d.lost || '';
+  if (d.why || d.step >= 5) v.more = d.why || '';
+  if (d.sentence) v.notes = d.sentence;
+  if (d.tick) v.tested = { yes: d.tick === 'yes', text: d.tickText || '' };
+  v.origin = { day: d.day, moment: d.moment, felt: vbList(d.felt), act: vbList(d.act), people: d.people.filter(p => p.who || p.why).map(p => ({ who: p.who, why: p.why, how: vbList(p.how) })), working: d.working };
+  saveValues();
+  const k = (d.link || []).map(x => x.toLowerCase()); if (k.length) bwSave(bwLoad().filter(b => !k.includes(b.w.toLowerCase())));
+  vdSave(d); return v;
+}
+function vbGo(n) {
+  const d = VB.d; VB.err = '';
+  if (n > d.step && d.step <= 4 && n > 4) {
+    const nm = (d.name || '').trim();
+    if (!nm) { VB.err = 'Please give your value a name before moving on.'; renderValues(); return; }
+    if (VALUES.some(v => !v.archived && v.id !== d.valueId && v.label.toLowerCase() === nm.toLowerCase())) { VB.err = 'You already have a value called “' + nm + '”. Choose another name, or open the existing one to add to it.'; renderValues(); return; }
+  }
+  vbSyncWords(); if (n >= 4 || d.valueId) vbApply();
+  d.step = Math.max(1, Math.min(9, n)); vdSave(d); renderValues();
+  setTimeout(() => { const el = document.querySelector('.vp-step.active'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 80);
+}
+function vbSaveNow() { vbSyncWords(); if ((VB.d.name || '').trim()) vbApply(); vdSave(VB.d); rhToast('Saved. Come back whenever you like.'); VP.view = 'overview'; renderValues(); }
+function vbWord(i, f, val) { VB.d.words[i][f] = val; vdSave(VB.d); }
+function vbWordAdd() { if (VB.d.words.length < 8) { VB.d.words.push({ w: '', x: '' }); vdSave(VB.d); renderValues(); } }
+function vbWordDel(i) { VB.d.words.splice(i, 1); if (!VB.d.words.length) VB.d.words.push({ w: '', x: '' }); vdSave(VB.d); renderValues(); }
+function vbPerson(i, f, val) { VB.d.people[i][f] = val; vdSave(VB.d); }
+function vbPersonAdd() { if (VB.d.people.length < 3) { VB.d.people.push({ who: '', why: '', how: '' }); vdSave(VB.d); renderValues(); } }
+function vbChip(w) { VB.d.chip = VB.d.chip === w ? '' : w; if (VB.d.chip && !(VB.d.link || []).includes(w)) VB.d.link = (VB.d.link || []).concat(w); vdSave(VB.d); renderValues(); }
+function vbLink(w) { const l = VB.d.link || []; VB.d.link = l.includes(w) ? l.filter(x => x !== w) : l.concat(w); vdSave(VB.d); renderValues(); }
+function vbTick(v) { VB.d.tick = v; vdSave(VB.d); renderValues(); }
+function vbType(t) { VB.d.type = t; vdSave(VB.d); renderValues(); }
+function vbKeepWord() {
+  const d = VB.d, nm = (d.name || '').trim(); if (!confirm('Keep “' + nm + '” as a best-self word instead? The value is removed and its words stay in your best-self words.')) return;
+  const v = VALUES.find(x => x.id === d.valueId);
+  let bw = bwLoad(); const add = (w, x) => { if (w && !bw.some(b => b.w.toLowerCase() === w.toLowerCase())) bw.push({ w, x: x || '' }); };
+  (d.link || []).forEach(w => add(w, vbWordText(w))); add(nm, d.sentence || d.working || ''); bwSave(bw);
+  if (v) { VALUES = VALUES.filter(x => x.id !== v.id); saveValues(); }
+  vdSave(null); VB.d = null; rhToast('Kept as a best-self word'); VP.view = 'overview'; renderValues();
+}
+function vbFinish() {
+  const d = VB.d; if (!d.type) { VB.err = 'Choose which describes this value better.'; renderValues(); return; }
+  vbSyncWords(); const v = vbApply(); if (!v) return;
+  if (!(v.history || []).length) valLog(v, 'First built.');
+  saveValues(); vdSave(null); VB.d = null; VP.fin = v.id; VP.view = 'fin'; renderValues(); window.scrollTo(0, 0);
+}
+function vbFullForm() { if ((VB.d.name || '').trim()) vbApply(); vdSave(VB.d); openManageValues(); }
+function vbCopy(n) { const s = VSTEPS[n]; return s.copy.map(p => `<div class="vp-si">${escapeHtml(p)}</div>`).join('') + `<details style="margin-bottom:8px"><summary class="more-link" style="cursor:pointer">See a worked example</summary><div class="vp-help">${s.ex}</div></details>`; }
+const vbTa = (k, ph, rows) => `<textarea rows="${rows || 3}" placeholder="${escapeHtml(ph || '')}" oninput="vbSet('${k}',this.value)">${escapeHtml(VB.d[k] || '')}</textarea>`;
+function vbBody(n) {
+  const d = VB.d;
+  const nav = (back, nextLabel) => `<div class="vp-foot"><span>${back ? `<button class="btn btn-secondary" onclick="vbGo(${n - 1})">Back</button>` : ''}</span><span><button class="btn btn-secondary" onclick="vbSaveNow()">Save now, finish later</button> <button class="btn btn-primary" onclick="${n === 9 ? 'vbFinish()' : `vbGo(${n + 1})`}">${n === 9 ? 'Finish' : 'Next: ' + VSTEPS[n + 1].t.charAt(0).toLowerCase() + VSTEPS[n + 1].t.slice(1) + ' →'}</button></span></div>`;
+  let h = vbCopy(n);
+  if (n === 1) {
+    h += `<label class="field-label">What happened that day?</label>${vbTa('day', 'A few notes…')}<label class="field-label" style="margin-top:8px">Words for how you were</label>`
+      + d.words.map((w, i) => `<div class="vp-wrow"><input type="text" placeholder="A word or short phrase" value="${escapeHtml(w.w)}" oninput="vbWord(${i},'w',this.value)"><input type="text" placeholder="What it looks like (optional)" value="${escapeHtml(w.x)}" oninput="vbWord(${i},'x',this.value)"><button class="btn btn-secondary btn-sm" onclick="vbWordDel(${i})">Remove</button></div>`).join('')
+      + (d.words.length < 8 ? `<button class="btn btn-secondary btn-sm" onclick="vbWordAdd()">+ Add a word</button>` : '');
+  } else if (n === 2) {
+    h += `<label class="field-label">What happened?</label>${vbTa('moment', 'A couple of lines…', 2)}<label class="field-label" style="margin-top:8px">How you felt (words, separated by commas)</label><input type="text" value="${escapeHtml(d.felt)}" oninput="vbSet('felt',this.value)"><label class="field-label" style="margin-top:8px">How you would act to put it right (words, separated by commas)</label><input type="text" value="${escapeHtml(d.act)}" oninput="vbSet('act',this.value)">`;
+  } else if (n === 3) {
+    h += d.people.map((p, i) => `<div class="vp-quote"><label class="field-label">Who? (a first name or initials is enough)</label><input type="text" value="${escapeHtml(p.who)}" oninput="vbPerson(${i},'who',this.value)"><label class="field-label" style="margin-top:6px">What do they do that you value?</label><textarea rows="2" oninput="vbPerson(${i},'why',this.value)">${escapeHtml(p.why)}</textarea><label class="field-label" style="margin-top:6px">How they behave (words, separated by commas)</label><input type="text" value="${escapeHtml(p.how)}" oninput="vbPerson(${i},'how',this.value)"></div>`).join('') + (d.people.length < 3 ? `<button class="btn btn-secondary btn-sm" onclick="vbPersonAdd()">+ Add someone</button>` : '');
+  } else if (n === 4) {
+    const act = vbList(d.act), how = [].concat(...d.people.map(p => vbList(p.how))), w1 = d.words.map(x => (x.w || '').trim()).filter(Boolean);
+    const ideas = [...new Set([...w1, ...act, ...how])], mine = [...new Set([...w1, ...bwLoad().map(b => b.w)])];
+    const chipBtn = (w, on, fn) => `<button class="chip${on ? ' selected' : ''}" onclick='${fn}(${JSON.stringify(w).replace(/'/g, '&#39;')})'>${escapeHtml(w)}</button>`;
+    h += `<label class="field-label">Ideas from steps 1 to 3 <span style="font-weight:400;color:var(--text3)">(tap one to start from it)</span></label>${ideas.length ? `<div class="chip-row">${ideas.map(w => chipBtn(w, d.chip === w, 'vbChip')).join('')}</div>` : '<div class="vp-muted">Your words from the earlier steps appear here.</div>'}`
+      + `<label class="field-label" style="margin-top:10px">Why this behaviour is important: “I behave this way so that …”</label>${vbTa('working', '', 4)}`
+      + `<label class="field-label" style="margin-top:10px">Name your value <span style="font-weight:400;color:var(--text3)">(required; one or two words)</span></label><input type="text" value="${escapeHtml(d.name)}" placeholder="e.g. Connection" oninput="vbSet('name',this.value)">`
+      + (mine.length ? `<label class="field-label" style="margin-top:10px">Which of your words show up as this value? <span style="font-weight:400;color:var(--text3)">(tap any)</span></label><div class="chip-row">${mine.map(w => chipBtn(w, (d.link || []).includes(w), 'vbLink')).join('')}</div>` : '');
+  } else if (n === 5) {
+    h += `<label class="field-label">What would be lost?</label>${vbTa('lost', '', 2)}<label class="field-label" style="margin-top:8px">Why it matters</label>${vbTa('why', '', 3)}`;
+  } else if (n === 6) {
+    h += `<div class="chip-row"><button class="chip${d.tick === 'yes' ? ' selected' : ''}" onclick="vbTick('yes')">Yes, I can think of a time</button><button class="chip${d.tick === 'no' ? ' selected' : ''}" onclick="vbTick('no')">Not really</button></div>`
+      + (d.tick === 'yes' ? `<label class="field-label" style="margin-top:8px">What happened?</label>${vbTa('tickText', '', 3)}` : '')
+      + (d.tick === 'no' ? `<div class="vp-gcheck">That is fine. It may be a preference or a strength. You can keep it as a best-self word instead, or carry on and treat it as a value.<div style="margin-top:6px"><button class="btn btn-secondary btn-sm" onclick="vbKeepWord()">Keep it as a best-self word instead</button></div></div>` : '');
+  } else if (n === 7) {
+    const strength = /\b(i am|i'm) (good|great|skilled|talented|able)|\bgood at\b|\bgreat at\b|\bskilled\b|\btalent/i.test(d.sentence || '');
+    h += `<textarea rows="3" placeholder="I value … because …" oninput="vbSet('sentence',this.value);vbStrength(this.value)">${escapeHtml(d.sentence)}</textarea><div id="vbStrength" class="vp-gcheck" style="display:${strength ? 'block' : 'none'}">That sounds like it could be a strength more than a value. Try finishing “because …” with what it does for people, or for something you care about.</div>`;
+  } else if (n === 8) {
+    const others = VALUES.filter(v => !v.archived && v.id !== d.valueId);
+    h += others.length ? others.map(v => `<div class="vp-act"><div><b>${escapeHtml(v.label)}</b>${v.notes ? `<span>${escapeHtml(vpTrunc(v.notes, 110))}</span>` : ''}</div><button class="btn btn-secondary btn-sm" onclick="if(confirm('Merge “${escapeHtml(d.name).replace(/'/g, '')}” into “${escapeHtml(v.label).replace(/'/g, '')}”?'))vpMergeDo('${d.valueId}','${v.id}',true)">Same reason: merge</button></div>`).join('') : '<div class="vp-muted">This is your first value, so there is nothing to tidy yet.</div>';
+  } else {
+    h += ['intrinsic', 'extrinsic'].map(t => `<div class="vp-tcard${d.type === t ? ' on' : ''}" onclick="vbType('${t}')"><b>${VTYPE_TXT[t][0]}</b><br><span style="color:var(--text2)">${VTYPE_TXT[t][1]}</span></div>`).join('');
+  }
+  if (VB.err) h += `<div class="vp-gcheck" style="margin-top:8px;color:var(--warm)">${escapeHtml(VB.err)}</div>`;
+  return h + nav(n > 1, n === 9 ? 'Finish' : 'Next');
+}
+function vbStrength(t) { const el = document.getElementById('vbStrength'); if (el) el.style.display = /\bgood at\b|\bgreat at\b|\bskilled\b|\btalent|(i am|i'm) (good|great|able)/i.test(t) ? 'block' : 'none'; }
+function vbSummary(n) {
+  const d = VB.d, ws = d.words.map(x => x.w).filter(Boolean);
+  return ({ 1: ws.join(', '), 2: [vbList(d.felt).join(', '), vbList(d.act).join(', ')].filter(Boolean).join(' · '), 3: d.people.map(p => p.who).filter(Boolean).join(', '), 4: d.name, 5: vpTrunc(d.lost, 90), 6: d.tick === 'yes' ? 'Yes' : d.tick === 'no' ? 'Not really' : '', 7: vpTrunc(d.sentence, 90), 8: '', 9: d.type ? VTYPE_TXT[d.type][0] : '' })[n] || '';
+}
+function vbHtml() {
+  if (!VB.d) VB.d = vdLoad() || vbNew();
+  const d = VB.d;
+  const bw = bwLoad();
+  let h = `<p style="font-size:14px;color:var(--text2);margin:0 0 .6rem">Take it one step at a time. Your answers are saved as you go, and you can stop and come back whenever you like.</p>${bw.length ? `<div class="vp-best"><div class="vp-sec2">Your best-self words</div><div class="chip-row" style="margin:0">${bw.map(w => `<span class="chip" style="cursor:default">${escapeHtml(w.w)}</span>`).join('')}</div><div class="vp-muted" style="margin-top:6px">Saved from step 1. They are useful on their own, and you can attach each one to a value as you go.</div></div>` : ''}<div class="vp-prog">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<span class="vp-pd${i < d.step ? ' on' : i === d.step ? ' cur' : ''}"></span>`).join('')}<small>Step ${d.step} of 9</small></div>`;
+  [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(i => {
+    if (i === 1) h += `<div class="vp-part">Part 1: Find your best-self words and starting points</div>`; if (i === 4) h += `<div class="vp-part">Part 2: Turn them into a value</div>`;
+    const s = VSTEPS[i], st = i === d.step ? 'active' : i < d.step ? 'done' : 'todo';
+    h += `<div class="vp-step ${st}"><div class="vp-sn">${i < d.step ? '✓' : i}</div><div class="vp-st"><div class="vp-sh" ${st !== 'active' ? `style="cursor:pointer" onclick="vbGo(${i})"` : ''}>${s.t}</div>${st === 'active' ? vbBody(i) : (st === 'done' ? `${vbSummary(i) ? `<div class="vp-sum">${escapeHtml(vbSummary(i))}</div>` : ''}<a href="#" class="more-link" onclick="vbGo(${i});return false">Edit</a>` : '')}</div></div>`;
+  });
+  return h + `<div class="vp-muted" style="margin-top:6px"><a href="#" class="more-link" onclick="vbFullForm();return false">Switch to the full form</a> · <a href="#" class="more-link" onclick="vbDiscard();return false">Discard this draft</a></div>`;
+}
+function vpFinHtml() {
+  const v = VALUES.find(x => x.id === VP.fin); if (!v) { VP.view = 'overview'; return vpOverviewHtml(); }
+  return `<div class="vp-fin"><div class="vp-sec2">Your value is built</div><div class="vp-tname" style="font-size:26px">${escapeHtml(v.label)}</div><div class="vp-ttype">${v.type === 'intrinsic' ? 'Self-directed' : 'Other-directed'}</div>
+    ${v.notes ? `<p style="font-size:14px;margin:.7rem 0">${escapeHtml(v.notes)}</p>` : ''}${valueWords(v).length ? `<div class="vp-twords">${valueWords(v).map(w => `<span class="chip">${escapeHtml(w.w)}</span>`).join('')}</div>` : ''}
+    <p style="font-size:13.5px;color:var(--text2);margin:.8rem 0">A good next step is to check in, so you have a starting point to look back on.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" onclick="openValueCheckin('${v.id}')">Check in now</button><button class="btn btn-secondary" onclick="vpGo('value','${v.id}')">View it</button><button class="btn btn-secondary" onclick="vpStartBuild()">Build another</button><button class="btn btn-secondary" onclick="vpGo('overview')">Back to overview</button></div></div>`;
+}
+
+// ── Solution Builder, stage 4: separate options, each looked at through my values ──
+// Each option is its own box. Under it, a "values lens": Serves / Goes against / No effect or not sure.
+// Counts only. No score, and no option is recommended. o.options is kept in step (one option per line)
+// so the Claude prompt and the Excel export keep working.
+function chOptList(c, rid) {
+  c.opts = c.opts || {}; const o = c.opts[rid] = c.opts[rid] || {};
+  if (!Array.isArray(o.optionList)) o.optionList = String(o.options || '').split('\n').map(t => t.trim()).filter(Boolean).map(t => ({ id: 'o_' + uid(), t, lens: {} }));
+  return o.optionList;
+}
+function chOptSync(o) { o.options = o.optionList.map(x => x.t.trim()).filter(Boolean).join('\n'); }
+function chOptText(rid, id, val) { const c = chCur(); if (!c) return; const x = chOptList(c, rid).find(y => y.id === id); if (!x) return; x.t = String(val).slice(0, 300); chOptSync(c.opts[rid]); chPut(c); }
+function chOptAdd(rid) {
+  const el = document.getElementById('chNewOpt_' + rid), t = el && el.value.trim(); if (!t) return;
+  const c = chCur(); chOptList(c, rid).push({ id: 'o_' + uid(), t: t.slice(0, 300), lens: {} }); chOptSync(c.opts[rid]); chPut(c); chRender();
+  setTimeout(() => { const e = document.getElementById('chNewOpt_' + rid); if (e) e.focus(); }, 30);
+}
+function chOptDel(rid, id) { const c = chCur(); const l = chOptList(c, rid); c.opts[rid].optionList = l.filter(x => x.id !== id); chOptSync(c.opts[rid]); chPut(c); chRender(); }
+function chLens(rid, id, vid, k) {
+  const c = chCur(); const x = chOptList(c, rid).find(y => y.id === id); if (!x) return;
+  x.lens = x.lens || {}; if (x.lens[vid] === k) delete x.lens[vid]; else x.lens[vid] = k; chPut(c); chRender();
+}
+function chLensToggle(id) { CH.lens = CH.lens || {}; CH.lens[id] = !CH.lens[id]; chRender(); }
+function chLensCounts(x) { const n = { 1: 0, '-1': 0, 0: 0 }; Object.values(x.lens || {}).forEach(k => { n[k]++; }); return n; }
+function chOptHtml(c, rid) {
+  const list = chOptList(c, rid), vals = VALUES.filter(v => !v.archived);
+  let h = `<div class="field-group"><label class="field-label">What could you do about this one? Add your options one at a time, however rough.</label>`;
+  h += list.map(x => {
+    const n = chLensCounts(x), open = !!(CH.lens || {})[x.id], any = n[1] + n[-1] + n[0] > 0;
+    return `<div class="sb-opt card-sm" style="padding:8px 10px;border:1px solid var(--border);border-radius:10px">
+      <div class="sb-opt-row"><input type="text" value="${escapeHtml(x.t)}" oninput="chOptText('${rid}','${x.id}',this.value)"><button class="btn btn-secondary btn-sm" onclick="chOptDel('${rid}','${x.id}')">Remove</button></div>
+      ${vals.length ? `<div class="sb-sum">${any ? `Serves ${n[1]}, goes against ${n[-1]}, no effect or not sure ${n[0]}` : ''} <a href="#" class="more-link" onclick="chLensToggle('${x.id}');return false">${open ? 'Hide' : 'Look at this through your values'}</a></div>
+      ${open ? vals.map(v => `<div class="sb-vrow"><span>${escapeHtml(v.label)}</span><span class="sb-seg">${[[1, 'Serves'], [-1, 'Goes against'], [0, 'No effect or not sure']].map(([k, l]) => `<button data-k="${k}" class="${(x.lens || {})[v.id] === k ? 'on' : ''}" onclick="chLens('${rid}','${x.id}','${v.id}',${k})">${l}</button>`).join('')}</span></div>`).join('') : ''}` : ''}</div>`;
+  }).join('');
+  h += `<div class="sb-opt-row" style="margin-top:6px"><input type="text" id="chNewOpt_${rid}" placeholder="Add an option" onkeydown="if(event.key==='Enter'){event.preventDefault();chOptAdd('${rid}')}"><button class="btn btn-secondary btn-sm" onclick="chOptAdd('${rid}')">+ Add another option</button></div>`;
+  if (!vals.length) h += `<div style="font-size:12px;color:var(--text3);margin-top:4px">Add your values on the Values page and you can look at each option through them.</div>`;
+  return h + `</div>`;
+}
+function chLensAny(c) { return Object.values(c.opts || {}).some(o => (o.optionList || []).some(x => Object.keys(x.lens || {}).length)); }
+function chLensLines(o) {
+  const out = [];
+  (o.optionList || []).forEach(x => {
+    const g = k => VALUES.filter(v => (x.lens || {})[v.id] === k).map(v => v.label).join(', ');
+    const parts = [g(1) && 'serves ' + g(1), g(-1) && 'goes against ' + g(-1), g(0) && 'no effect or not sure on ' + g(0)].filter(Boolean);
+    if (parts.length) out.push('   How “' + x.t.trim().replace(/\s+/g, ' ') + '” sits with my values: ' + parts.join('; ') + '.');
+  });
+  return out;
+}
+
+// A prompt for the person's own judgement, shown once at the end of stage 4 (only if they have values)
+function chNoticeHtml(c) {
+  if (!VALUES.some(v => !v.archived)) return '';
+  return `<div class="vp-soft" style="margin-top:.75rem"><div class="vp-sec2">What do you notice?</div><label class="field-label">Is there a value here you would not want to give up?</label><textarea rows="3" oninput="chSet('valueNotice', this.value)">${escapeHtml(c.valueNotice || '')}</textarea><div class="vp-muted" style="margin-top:4px">Counts only. This is a prompt for your own judgement, not a ranking.</div></div>`;
+}
+
+function renderValuesLegacy() {
   const activeValues = VALUES.filter(v=>!v.archived);
   let html = `
     <div class="section-head">
@@ -3138,6 +3654,9 @@ function openEditValue(id) {
     <div class="field-group"><label class="field-label">I value \u2026 because \u2026 <span style="font-weight:400;color:var(--text3)">(optional \u2014 one sentence about the effect: why it matters to you)</span></label>
       <textarea id="mgValNotes" style="min-height:60px">${v?escapeHtml(v.notes||''):''}</textarea>
     </div>
+    <div class="field-group"><label class="field-label">What would be lost <span style="font-weight:400;color:var(--text3)">(optional \u2014 if you could not live this value for a month)</span></label>
+      <textarea id="mgValLost" style="min-height:60px">${v?escapeHtml(v.lost||''):''}</textarea>
+    </div>
     <div class="field-group"><label class="field-label">More about this value <span style="font-weight:400;color:var(--text3)">(optional \u2014 what it means to you, and why it matters. Shown again at check-in when your score is low)</span></label>
       <textarea id="mgValMore" style="min-height:110px">${v?escapeHtml(v.more||''):''}</textarea>
     </div>
@@ -3187,8 +3706,12 @@ function saveValue(id) {
   const shareTrend = document.getElementById('mgValShareTrend').checked;
   const more = (document.getElementById('mgValMore')?.value || '').trim();
   const words = VAL_WORDS_EDIT.map(w => ({ w: (w.w || '').trim(), x: (w.x || '').trim() })).filter(w => w.w);
-  if (!id) VALUES.push({ id:'v_'+uid(), label, type, notes, more, words, importance, shareTrend, archived: false, createdDate: today() });
-  else Object.assign(VALUES.find(x=>x.id===id), { label, type, notes, more, words, importance, shareTrend });
+  const lost = (document.getElementById('mgValLost')?.value || '').trim();
+  if (!id) VALUES.push({ id:'v_'+uid(), label, type, notes, more, lost, words, importance, shareTrend, archived: false, createdDate: today(), updated: today(), history: [{ date: today(), text: 'First built.' }], importNotes: [] });
+  else { const v0 = VALUES.find(x=>x.id===id), ch = [];
+    if (label !== v0.label) ch.push('Renamed from \u201c' + v0.label + '\u201d.'); if (notes !== (v0.notes||'')) ch.push('Changed the sentence.'); if (lost !== (v0.lost||'')) ch.push('Changed what would be lost.'); if (more !== (v0.more||'')) ch.push('Changed why it matters.'); if (type !== v0.type) ch.push('Changed the type.');
+    if (JSON.stringify(words) !== JSON.stringify(valueWords(v0).map(w=>({w:w.w,x:w.x||''})))) ch.push('Changed the words.');
+    Object.assign(v0, { label, type, notes, more, lost, words, importance, shareTrend }); ch.forEach(t => valLog(v0, t)); }
   saveValues();
   openManageValues();
 }
@@ -5660,7 +6183,7 @@ const IMP_DEFS = {
   learning:   { group:'Learnings', fields:[{k:'text',label:'What was learned',kind:'area',max:600,primary:1},{k:'category',label:'Category',kind:'sel',opts:'learnCat',always:1}] },
   action:     { group:'Actions', fields:[{k:'text',label:'The step',kind:'area',max:400,primary:1},{k:'due',label:'Rough date',kind:'date',max:10}] },
   brightspot: { group:'Bright spots', fields:[{k:'text',label:'What happened',kind:'area',max:500,primary:1}] },
-  value:      { group:'Values', fields:[{k:'label',label:'Value',kind:'text',max:80,primary:1},{k:'valueType',label:'Type',kind:'sel',opts:'valType',always:1},{k:'notes',label:'I value … because … (one sentence)',kind:'area',max:400},{k:'more',label:'More about this value (what it means, and why it matters)',kind:'area',max:600},{k:'words',label:'How I show up (one word per line, optionally “Word: what it looks like on a best day”)',kind:'lines',max:400,lmax:240}] },
+  value:      { group:'Values', fields:[{k:'label',label:'Value',kind:'text',max:80,primary:1},{k:'valueType',label:'Type',kind:'sel',opts:'valType',always:1},{k:'notes',label:'I value … because … (one sentence)',kind:'area',max:400},{k:'lost',label:'What would be lost if I could not live this value',kind:'area',max:400},{k:'more',label:'Why it matters to me',kind:'area',max:600},{k:'words',label:'How I show up (one word per line, optionally “Word: what it looks like on a best day”)',kind:'lines',max:400,lmax:240}] },
   goal:       { group:'Goals', fields:[{k:'title',label:'Goal',kind:'text',max:160,primary:1},{k:'category',label:'Life area',kind:'sel',opts:'goalCat',always:1},{k:'goalType',label:'Type',kind:'sel',opts:'goalType',always:1},{k:'notes',label:'Notes',kind:'area',max:500},{k:'subgoals',label:'Sub-goals (one per line)',kind:'lines'}] },
   subgoal:    { group:'Goals', fields:[{k:'title',label:'Sub-goal',kind:'text',max:160,primary:1},{k:'parent',label:'Add to which goal?',kind:'sel',opts:'parentGoal',always:1}] },
   habit:      { group:'Habits', fields:[{k:'label',label:'The habit',kind:'area',max:300,primary:1},{k:'cue',label:'When and where',kind:'text',max:200},{k:'why',label:'Outcome',kind:'text',max:300},{k:'steps',label:'The steps',kind:'area',max:500},{k:'target',label:'SMART goal and target',kind:'text',max:200},{k:'trigger',label:'Activity trigger',kind:'text',max:200},{k:'smallest',label:'Smaller steps',kind:'text',max:200},{k:'anchor',label:'Piggyback activity',kind:'text',max:200},{k:'reward',label:'Reward',kind:'text',max:200},{k:'supporter',label:'Support',kind:'text',max:200},{k:'howKnow',label:'Signs it’s working',kind:'text',max:200}] },
@@ -6175,7 +6698,7 @@ function impApply() {
   const TN = () => tnotes || (tnotes = load(SK.traitNotes));
   const appendNote = (it, on, id, text) => {
     const line = text + ' (' + batch.tag + ')';
-    if (on === 'value') { const v = VALUES.find(x => x.id === id); if (!v) return false; v.notes = v.notes ? v.notes + '\n' + line : line; ref('append', id, { on, text: line }); return true; }
+    if (on === 'value') { const v = VALUES.find(x => x.id === id); if (!v) return false; v.notes = v.notes ? v.notes + '\n' + line : line; (v.importNotes = v.importNotes || []).push({ date: today(), source: batch.tag, text }); ref('append', id, { on, text: line }); return true; }
     if (on === 'goal') { const g = findGoal(id); if (!g) return false; g.notes = g.notes ? g.notes + '\n' + line : line; ref('append', id, { on, text: line }); return true; }
     if (on === 'energiser' || on === 'drainer') { const e = ENERGISERS_DRAINERS.find(x => x.id === id); if (!e) return false; e.notes = e.notes ? e.notes + '\n' + line : line; ref('append', id, { on: 'ed', text: line }); return true; }
     if (on === 'trait') { const n = stamp({ id: uid(), traitId: id, date: today(), note: text }); TN().push(n); ref('traitnote', n.id); return true; }
@@ -6195,7 +6718,7 @@ function impApply() {
       case 'action': { const o = stamp({ id: uid(), createdDate: today(), description: it.text, dueDate: /^\d{4}-\d{2}-\d{2}$/.test(it.due || '') ? it.due : '', context: 'General', goalId: res.goalId, valueIds: res.valueIds, importance: null, notes: '', completed: false, completedDate: null }); AC().push(o); ref('action', o.id); bump(grp); break; }
       case 'brightspot': { const o = stamp({ id: uid(), date: today(), description: it.text, valueId: res.valueIds[0] || null, goalId: res.goalId, importance: null }); SP().push(o); ref('spot', o.id); bump(grp); break; }
       case 'scratchpad': { const o = stamp({ id: uid(), date: today(), text: it.text, category: null, timing: null, priority: null, benefits: '', outcome: null, outcomeText: '', rationale: '', notes: '', linkedGoalId: null, linkedSubGoalId: null, linkedActionId: null, linkedLearningId: null }); SC().push(o); ref('scratch', o.id); bump(grp); break; }
-      case 'value': { const o = stamp({ id: 'v_' + uid(), label: it.label, type: it.valueType === 'extrinsic' ? 'extrinsic' : 'intrinsic', notes: it.notes || '', more: it.more || '', words: impParseWords(it.words), importance: null, shareTrend: false, archived: false, createdDate: today() }); VALUES.push(o); ref('value', o.id); bump(grp); break; }
+      case 'value': { const o = stamp({ id: 'v_' + uid(), label: it.label, type: it.valueType === 'extrinsic' ? 'extrinsic' : 'intrinsic', notes: it.notes || '', more: it.more || '', lost: it.lost || '', words: impParseWords(it.words), importance: null, shareTrend: false, archived: false, createdDate: today(), updated: today(), history: [{ date: today(), text: 'Added by an import.' }], importNotes: [] }); VALUES.push(o); ref('value', o.id); bump(grp); break; }
       case 'goal': {
         const subs = (it.subgoals || []).map(t => ({ id: 'sg_' + uid(), title: t, notes: '', dueDate: '', target: null }));
         const o = stamp({ id: 'g_' + uid(), title: it.title, category: it.category || '', goalType: it.goalType || '', notes: it.notes || '', dueDate: '', target: null, importance: null, valueIds: res.valueIds, createdDate: today(), subGoals: subs });
@@ -6639,9 +7162,9 @@ function chStageBody(c) {
       const more = f('What would you say to a friend in your position?', 'friend', 2) + f('Have you handled something like this before?', 'before', 2) + relHtml + f('What might get in the way of this?', 'obstacles', 2) + f('Who could help?', 'helpers', 2);
       const moreOpen = !!CH.more[CH.stage];
       return `<div class="card" style="margin-bottom:.75rem"><div style="font-weight:500;margin-bottom:.4rem">${i + 1}. ${escapeHtml(r.text)}</div>
-        ${f('What could you do about this one? List a few options, however rough.', 'options', 3)}${f('What is the smallest step you could take this week?', 'smallest', 2)}
+        ${chOptHtml(c, r.id)}${f('What is the smallest step you could take this week?', 'smallest', 2)}
         ${moreOpen ? `<div style="padding-left:.75rem;border-left:2px solid var(--border)">${more}</div>` : ''}</div>`;
-    }).join('') + `<div><button class="btn btn-secondary btn-sm" onclick="chToggleMore()">${CH.more[CH.stage] ? 'Show fewer questions' : 'Show 4 more questions for each'}</button></div>`;
+    }).join('') + chNoticeHtml(c) + `<div><button class="btn btn-secondary btn-sm" onclick="chToggleMore()">${CH.more[CH.stage] ? 'Show fewer questions' : 'Show 4 more questions for each'}</button></div>`;
   }
   if (s === 5) {
     const sab = TRAITS.filter(x => x.category === 'saboteurs').slice(0, 5).map(x => x.label).filter(Boolean);
@@ -6652,6 +7175,7 @@ function chStageBody(c) {
   // 6
   return `<p style="font-size:13px;color:var(--text2);margin-bottom:.5rem">This builds a prompt for Claude from what you wrote, plus your Snapshot. Paste it into a Claude chat. Claude replies in plain language and ends with suggestions you can bring back here, where you tick only what you want. <strong>B&amp;B never sees the chat.</strong></p>
     <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:.5rem;cursor:pointer"><input type="checkbox" ${CH.patterns ? 'checked' : ''} onchange="CH.patterns=this.checked;chRender()" style="margin-top:3px"><span>Ask Claude where my patterns (qualities, styles, saboteurs, energisers, drainers) may be showing up. <span style="color:var(--text3)">Includes everything you have recorded in Qualities &amp; Styles.</span></span></label>
+    ${chLensAny(c) ? `<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:.5rem;cursor:pointer"><input type="checkbox" ${CH.vl !== false ? 'checked' : ''} onchange="CH.vl=this.checked;chRender()" style="margin-top:3px"><span>Include how my options sit with my values.</span></label>` : ''}
     <textarea id="chPromptText" readonly style="width:100%;height:280px;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.5">${escapeHtml(chPromptText(c))}</textarea>
     <p style="font-size:12px;color:var(--text3);margin-top:.4rem">Your answers may name other people. Remove anything you would rather Claude did not see before you paste.</p>`;
 }
@@ -6704,7 +7228,7 @@ function chPromptText(c) {
   const top = (c.top || []).map(id => rs.find(r => r.id === id)).filter(Boolean);
   if (top.length) { L.push(''); L.push('THE REASONS I THINK MATTER MOST (and what I have thought of so far)');
     top.forEach((r, i) => { const o = (c.opts || {})[r.id] || {}; L.push((i + 1) + '. ' + r.text);
-      [['options', 'Options I can see'], ['smallest', 'Smallest step I could take this week'], ['friend', 'What I would tell a friend'], ['before', 'Something similar I have handled before'], ['obstacles', 'What might get in the way'], ['helpers', 'Who could help']].forEach(([k, lab]) => { if ((o[k] || '').trim()) L.push('   ' + lab + ': ' + o[k].trim().replace(/\n+/g, ' ')); }); }); }
+      [['options', 'Options I can see'], ['smallest', 'Smallest step I could take this week'], ['friend', 'What I would tell a friend'], ['before', 'Something similar I have handled before'], ['obstacles', 'What might get in the way'], ['helpers', 'Who could help']].forEach(([k, lab]) => { if ((o[k] || '').trim()) L.push('   ' + lab + ': ' + o[k].trim().replace(/\n+/g, ' ')); }); if (CH.vl !== false) chLensLines(o).forEach(x => L.push(x)); }); if (CH.vl !== false && (c.valueNotice || '').trim()) L.push('A value I would not want to give up (my own note): ' + c.valueNotice.trim().replace(/\n+/g, ' ')); }
   if ((c.patternsNote || '').trim()) { L.push(''); L.push('PATTERNS I THINK MIGHT SHOW UP'); L.push(c.patternsNote.trim()); }
   L.push(''); L.push('WHAT I WOULD LIKE YOU TO DO');
   L.push('Reply in plain, warm, practical language, without judging me. Please cover:');
@@ -8432,7 +8956,7 @@ function exportExcel() {
   });
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(gcRows), 'Goal Check-ins');
 
-  const vRows = [['Value','Type','Importance','Notes','Archived']]; VALUES.forEach(v=>vRows.push([v.label,v.type,importanceLabel(v.importance),v.notes||'',v.archived?'Yes':'']));
+  const vRows = [['Value','Type','Importance','Notes','Archived','What would be lost','Why it matters','Words','Last edited']]; VALUES.forEach(v=>vRows.push([v.label,v.type,importanceLabel(v.importance),v.notes||'',v.archived?'Yes':'',v.lost||'',valWhyText(v),valueWords(v).map(w=>w.w).join(', '),v.updated||'']));
   const vcRows = [['Date','Value','Rating','Note']];
   load(SK.valueScores).forEach(c => { const v=VALUES.find(x=>x.id===c.valueId); vcRows.push([c.date, v?.label||'', c.value, c.note||'']); });
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([...vRows,[''],...vcRows]), 'Values');
@@ -8554,7 +9078,7 @@ function buildBackupData() {
     actions:load(SK.actions), learnings:load(SK.learnings), themes:load(SK.themes), brightSpots:load(SK.brightSpots), imports:load(SK.imports), challenges:load(SK.challenges), displayName:getDisplayName(), lastSharedDate:getLastSharedDate(), goalsGroupCadence:getGoalsGroupCadence(), shareTrendWill:wsGet(SK.shareTrendWill)||'', shareTrendSkill:wsGet(SK.shareTrendSkill)||'', shareTrendConnectivity:wsGet(SK.shareTrendConnectivity)||'',
     scratchpad:load(SK.scratchpad), scratchpadCategories:SCRATCHPAD_CATEGORIES,
     focusItems:load(SK.focusItems), focusHistory:load(SK.focusHistory), contextAnswers:load(SK.contextAnswers),
-    habits:load(SK.habits), habitCheckins:load(SK.habitCheckins), habitChanges:load(SK.habitChanges), rhythms:load(SK.rhythms), rhythmStarts:load(SK.rhythmStarts), learnConnect:getLearnConnect(), roadmap:getRoadmap(), roadmapPrev:getRoadmapPrev(),
+    habits:load(SK.habits), habitCheckins:load(SK.habitCheckins), habitChanges:load(SK.habitChanges), rhythms:load(SK.rhythms), rhythmStarts:load(SK.rhythmStarts), bestWords:load(SK.bestWords), valuesDraft:vdLoad(), learnConnect:getLearnConnect(), roadmap:getRoadmap(), roadmapPrev:getRoadmapPrev(),
     hiddenTabs:load(SK.hiddenTabs), cadenceBannerDismissed:wsGet(SK.cadenceBannerDismissed)||'',
   };
 }
@@ -8642,6 +9166,8 @@ function applyRestoreData(data) {
   if (data.habitChanges) save(SK.habitChanges, data.habitChanges);
   if (data.rhythms) save(SK.rhythms, data.rhythms);
   if (data.rhythmStarts) save(SK.rhythmStarts, data.rhythmStarts);
+  if (data.bestWords) save(SK.bestWords, data.bestWords);
+  if (data.valuesDraft) vdSave(data.valuesDraft);
   if (data.learnConnect) wsSet(SK.learnConnect, JSON.stringify(data.learnConnect));
   if (data.roadmap) wsSet(SK.roadmap, JSON.stringify(data.roadmap));
   if (data.roadmapPrev) wsSet(SK.roadmapPrev, JSON.stringify(data.roadmapPrev));
@@ -8722,7 +9248,7 @@ function snapshotWorkspaceData(wsId) {
     actions: load(SK.actions), learnings: load(SK.learnings), themes: load(SK.themes), brightSpots: load(SK.brightSpots), imports: load(SK.imports), challenges: load(SK.challenges), displayName: wsGet(SK.displayName) || '', lastSharedDate: wsGet(SK.lastSharedDate) || '', goalsGroupCadence: wsGet(SK.goalsGroupCadence) || '', shareTrendWill: wsGet(SK.shareTrendWill) || '', shareTrendSkill: wsGet(SK.shareTrendSkill) || '', shareTrendConnectivity: wsGet(SK.shareTrendConnectivity) || '',
     scratchpad: load(SK.scratchpad), scratchpadCategories,
     focusItems: load(SK.focusItems), focusHistory: load(SK.focusHistory), contextAnswers: load(SK.contextAnswers),
-    habits: load(SK.habits), habitCheckins: load(SK.habitCheckins), habitChanges: load(SK.habitChanges), rhythms: load(SK.rhythms), rhythmStarts: load(SK.rhythmStarts), learnConnect: getLearnConnect(), roadmap: getRoadmap(), roadmapPrev: getRoadmapPrev(),
+    habits: load(SK.habits), habitCheckins: load(SK.habitCheckins), habitChanges: load(SK.habitChanges), rhythms: load(SK.rhythms), rhythmStarts: load(SK.rhythmStarts), bestWords: load(SK.bestWords), valuesDraft: vdLoad(), learnConnect: getLearnConnect(), roadmap: getRoadmap(), roadmapPrev: getRoadmapPrev(),
     hiddenTabs: load(SK.hiddenTabs), cadenceBannerDismissed: wsGet(SK.cadenceBannerDismissed) || '',
   };
   ACTIVE_WORKSPACE = prev;
@@ -8758,6 +9284,8 @@ function restoreWorkspaceData(wsId, data) {
   if (data.habitChanges) save(SK.habitChanges, data.habitChanges);
   if (data.rhythms) save(SK.rhythms, data.rhythms);
   if (data.rhythmStarts) save(SK.rhythmStarts, data.rhythmStarts);
+  if (data.bestWords) save(SK.bestWords, data.bestWords);
+  if (data.valuesDraft) vdSave(data.valuesDraft);
   if (data.learnConnect) wsSet(SK.learnConnect, JSON.stringify(data.learnConnect));
   if (data.roadmap) wsSet(SK.roadmap, JSON.stringify(data.roadmap));
   if (data.roadmapPrev) wsSet(SK.roadmapPrev, JSON.stringify(data.roadmapPrev));
@@ -8852,7 +9380,7 @@ function clearAllData() {
   if (!confirm('Are you sure? This empties the workspace completely and cannot be undone.')) return;
   [SK.valueScores, SK.goalCheckins, SK.willSessions, SK.skillSessions, SK.connectivitySessions, SK.skillCheckins, SK.relevanceScores, SK.tactics, SK.actions, SK.learnings, SK.traitNotes, SK.scratchpad, SK.habits, SK.habitCheckins, SK.habitChanges, SK.rhythms, SK.rhythmStarts, SK.learnConnect, SK.roadmap, SK.roadmapPrev,
     SK.energisersDrainers, SK.themes, SK.brightSpots, SK.imports, SK.challenges, SK.focusItems, SK.focusHistory, SK.contextAnswers, SK.displayName, SK.hiddenTabs,
-    SK.lastSharedDate, SK.cadenceBannerDismissed, SK.goalsGroupCadence, SK.shareTrendWill, SK.shareTrendSkill, SK.shareTrendConnectivity, SK.themes+'_last_organised_count']
+    SK.lastSharedDate, SK.cadenceBannerDismissed, SK.goalsGroupCadence, SK.shareTrendWill, SK.shareTrendSkill, SK.shareTrendConnectivity, SK.themes+'_last_organised_count', SK.valuesDraft, SK.bestWords]
     .forEach(k=>wsRemove(k));
   ENERGISERS_DRAINERS = []; THEMES = []; HIDDEN_TABS = [];
   VALUES = []; saveValues();
@@ -8943,6 +9471,11 @@ function seedExampleWorkspace() {
     Present: [{ w: 'Unhurried', x: 'Phone away, no half-listening, nowhere else to be.' }],
   };
   VALUES_SEED.forEach(v => { v.importance = VAL_IMP[v.label] || null; if (!v.notes && VAL_NOTES[v.label]) v.notes = VAL_NOTES[v.label]; v.more = VAL_MORE[v.label] || ''; v.words = VAL_WORDS[v.label] || []; });
+  { const hist = { Creative: [['First built.', 90], ['Changed the sentence.', 20]], Honest: [['First built.', 80]], Connective: [['First built.', 70], ['Changed why it matters.', 25]], Present: [['First built.', 60]] };
+    const lostT = { Creative: 'I would stop making things myself and drift into briefing and reviewing.', Connective: 'I would lose the people who make my weeks feel worthwhile.', Present: 'Evenings with family would blur into more work.' };
+    VALUES_SEED.forEach(v => { v.lost = lostT[v.label] || ''; const h = hist[v.label] || [['First built.', 50]]; v.history = h.map(x => ({ date: daysAgo(x[1]), text: x[0] })); v.updated = v.history[v.history.length - 1].date; v.importNotes = []; });
+    vConnective.importNotes = [{ date: daysAgo(3), source: 'Example import', text: 'Noticed I light up when I back someone through a hard week.' }];
+    put(SK.bestWords, [{ w: 'Grounded', x: 'Steady when things are noisy.' }, { w: 'Quietly persistent', x: 'Carrying on without needing to announce it.' }]); }
   put(SK.values, VALUES_SEED);
   put(SK.valueScores, [
     { id: uidE(), valueId: vCreative.id, date: daysAgo(150), value: 7 },
@@ -9162,7 +9695,7 @@ function seedExampleWorkspace() {
     protect: "My Friday making time, and being someone people can rely on.",
     top: [rYes, rClear, rTime],
     opts: {
-      [rYes]: { options: "Practise a friendly holding line: 'Let me come back to you tomorrow.'", smallest: "Use the holding line once this week." },
+      [rYes]: { options: "Practise a friendly holding line: 'Let me come back to you tomorrow.'\nSay yes, but agree what I will drop.", optionList: [{ id: 'o_' + uidE(), t: "Practise a friendly holding line: 'Let me come back to you tomorrow.'", lens: { [vHonest.id]: 1, [vDependable.id]: 1, [vPresent.id]: 0 } }, { id: 'o_' + uidE(), t: 'Say yes, but agree what I will drop.', lens: { [vDependable.id]: 1, [vCreative.id]: -1 } }], smallest: "Use the holding line once this week." },
       [rClear]: { options: "Use my Option Analysis to compare the three directions. Talk to someone who teaches.", smallest: "Book the conversation with my manager." },
       [rTime]: { options: "Ask for requests in writing. Keep a 15-minute gap after meetings.", smallest: "Block a gap after Tuesday's meetings." },
     },
