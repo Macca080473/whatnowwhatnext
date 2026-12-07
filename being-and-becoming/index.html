@@ -511,6 +511,15 @@ details.g-check .we-tog{font-size:12px;color:var(--text2)}
 /* Solution Builder stage 4: separate options and the values lens */
 .sb-opt{margin-bottom:10px}.sb-opt .sb-opt-row{display:flex;gap:6px}.sb-opt input[type=text]{flex:1}
 .sb-vrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--bg2);font-size:13px;flex-wrap:wrap}
+.vp .chip.add{border-style:dashed;background:transparent;color:var(--text2)}
+.vp .ep-do{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--border,#e4e1d8)}
+.vp .ep-do:first-of-type{border-top:0}
+.vp .ep-do b{display:block;font-size:14.5px;margin-bottom:2px}
+.vp .ep-do .why{font-size:13.5px;color:var(--text2)}
+.vp .ep-do .btn{white-space:nowrap;min-width:150px;text-align:center}
+.vp .ep-box{margin-top:8px;min-width:min(420px,70vw)}
+.vp .ep-boxbtns{margin-top:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){.vp .ep-do{flex-direction:column;align-items:stretch}.vp .ep-do .btn{width:100%}.vp .ep-box{min-width:0}}
 .vp .chip.on-pref{border-color:var(--accent-dk);box-shadow:inset 0 0 0 1px var(--accent-dk)}
 .sb-seg{display:inline-flex;gap:4px;flex-wrap:wrap}
 .sb-seg button{font:inherit;font-size:12px;padding:4px 9px;border:1px solid var(--border2);background:var(--bg);border-radius:16px;cursor:pointer;color:var(--text2)}
@@ -627,7 +636,7 @@ details.g-check .we-tog{font-size:12px;color:var(--text2)}
   <div id="learnings" class="view"></div>
 </main>
 
-<footer class="app-footer">© <span id="footerYear"></span> Iain MacMillan / What Now? What Next?. All rights reserved. <span style="white-space:nowrap">Version 261207_v4</span></footer>
+<footer class="app-footer">© <span id="footerYear"></span> Iain MacMillan / What Now? What Next?. All rights reserved. <span style="white-space:nowrap">Version 261207_v5</span></footer>
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal" id="modalBox">
@@ -4248,25 +4257,25 @@ function epBringHtml() {
       <div class="chip-row" id="epLr"><span class="chip suggest" data-v="lifts" onclick="this.classList.toggle('selected');epBringRefresh()">A lift</span><span class="chip suggest" data-v="restores" onclick="this.classList.toggle('selected');epBringRefresh()">Some rest</span></div>
       <label class="field-label" style="margin-top:12px">Which kind of energy feels lowest? <span style="font-weight:400;color:var(--text3)">(optional)</span></label>
       <div class="chip-row" id="epKind">${ED_KINDS.map(k => `<span class="chip suggest" data-v="${k[0]}" onclick="this.classList.toggle('selected');epBringRefresh()">${k[1]}</span>`).join('')}</div>
-      ${D.length ? `<label class="field-label" style="margin-top:12px">Which of your drainers might be affecting you today?</label><div class="chip-row">${D.map(e => chipHtml(e, 'D')).join('')}</div>` : ''}
+      <label class="field-label" style="margin-top:12px">Which of your drainers might be affecting you today?</label><div class="chip-row">${D.map(e => chipHtml(e, 'D')).join('')}<span class="chip suggest add" onclick="epAddOpen('drainer')">+ Add a drainer I’ve just thought of</span></div>
       <label class="field-label" style="margin-top:12px">Here are things that give you energy. Tap one or two based on what you think is relevant today.</label><div id="epEn"></div><a href="#" class="more-link" id="epShowAll" onclick="EP.showAll=true;epBringRefresh();return false">Show all</a>`;
   } else {
     h += `<div class="card" style="padding:1rem"><div class="vp-sec2" style="margin-top:0">Something’s coming up</div>
       <label class="field-label">What is coming up?</label><input type="text" id="epComing" maxlength="200" placeholder="A meeting, a conversation, a long day" value="${escapeHtml(EP.coming || '')}">
       <label class="field-label" style="margin-top:12px">How do you feel about it? <span style="font-weight:400;color:var(--text3)">(optional)</span></label><div class="chip-row" id="epFeel"><span class="chip suggest" data-v="A bit worried" onclick="this.classList.toggle('selected')">A bit worried</span><span class="chip suggest" data-v="I want to bring good energy" onclick="this.classList.toggle('selected')">I want to bring good energy</span></div>
-      ${D.length ? `<label class="field-label" style="margin-top:12px">Which of your drainers might it touch?</label><div class="chip-row">${D.map(e => chipHtml(e, 'D')).join('')}</div>` : ''}
-      ${E.length ? `<label class="field-label" style="margin-top:12px">Which energisers could you bring with you?</label><div class="chip-row">${E.map(e => chipHtml(e, 'E')).join('')}</div>` : ''}`;
+      <label class="field-label" style="margin-top:12px">Which of your drainers might it touch?</label><div class="chip-row">${D.map(e => chipHtml(e, 'D')).join('')}<span class="chip suggest add" onclick="epAddOpen('drainer')">+ Add a drainer I’ve just thought of</span></div>
+      <label class="field-label" style="margin-top:12px">Which energisers could you bring with you?</label><div class="chip-row">${E.map(e => chipHtml(e, 'E')).join('')}<span class="chip suggest add" onclick="epAddOpen('energiser')">+ Add an energiser I’ve just thought of</span></div>`;
   }
-  h += `<div id="epMoves" style="margin-top:10px"></div><div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary" onclick="epSaveMoves()">Save as actions</button>${isLow ? `<a class="more-link" href="#" onclick="epLowLearning();return false">Save what I wrote as a Learning</a>` : ''}</div>
-    <div class="vp-sec2">Keep it, or take it to Claude</div>
-    <div class="vp-muted" style="margin:0 0 6px">Save this as a scenario to come back to and change later, make a short summary to paste into Claude, or add an energiser or drainer you have just thought of.</div>
-    <input type="text" id="epScenName" maxlength="80" placeholder="Name this scenario, for example: Monday's board meeting" value="${escapeHtml(((load(SK.edScen).find(x => x.id === EP.scen)) || {}).name || '')}">
-    <div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-secondary" onclick="epScenSave()">${EP.scen ? 'Save changes to this scenario' : 'Save this scenario'}</button>${EP.scen ? `<a class="more-link" href="#" onclick="epScenSave(true);return false">Save as a new scenario</a><a class="more-link" href="#" onclick="epScenNew();return false">Start a new one</a>` : ''}<button class="btn btn-secondary" onclick="epSnapMake()">Make a summary for Claude</button><a class="more-link" href="#" onclick="epAddToggle();return false">Add one I’ve just thought of</a></div>
-    <div id="epAdd" class="vp-soft" style="display:none;margin-top:10px"><label class="field-label" style="margin-top:0">What is it?</label><input type="text" id="epAddT" maxlength="200" placeholder="One line. First name or initials is fine.">
-      <div class="chip-row" id="epAddType" style="margin-top:8px"><span class="chip suggest selected" data-v="energiser" onclick="epAddType(this)">An energiser</span><span class="chip suggest" data-v="drainer" onclick="epAddType(this)">A drainer</span></div>
-      <div id="epAddLrRow"><div class="vp-muted" style="margin:8px 0 4px">Does it lift you, restore you, or both? (optional)</div><div class="chip-row" id="epAddLr"><span class="chip suggest" data-v="lifts" onclick="this.classList.toggle('selected')">Lifts me</span><span class="chip suggest" data-v="restores" onclick="this.classList.toggle('selected')">Restores me</span></div></div>
-      <div style="margin-top:8px;display:flex;gap:10px;align-items:center"><button class="btn btn-primary" onclick="epAddItem()">Add it and carry on</button><a class="more-link" href="#" onclick="epAddToggle();return false">Cancel</a></div></div>
-    <div id="epSnapBox" style="display:none;margin-top:10px"><textarea id="epSnapTxt" rows="12" readonly style="width:100%"></textarea><div style="margin-top:6px;display:flex;gap:10px;align-items:center"><button class="btn btn-primary" onclick="epSnapCopy()">Copy</button><span class="vp-muted" style="margin:0">Nothing leaves this device unless you paste it somewhere.</span></div></div>
+  h += epAddForm() + `<div id="epMoves" style="margin-top:10px"></div><div class="card" style="padding:1rem;margin-top:14px"><div class="vp-sec2" style="margin-top:0">What would you like to do with this?</div>
+    <div class="ep-do"><div><b>Keep it as a scenario</b><span class="why">${EP.scen ? 'This one is saved. Change it and save again, or keep it as a new scenario.' : 'Come back to it later and change it.'}</span>
+      <div id="epScenBox" class="ep-box" style="display:none"><input type="text" id="epScenName" maxlength="80" placeholder="Name it, for example: Monday’s board meeting" value="${escapeHtml(((load(SK.edScen).find(x => x.id === EP.scen)) || {}).name || '')}">
+        <div class="ep-boxbtns"><button class="btn btn-primary" onclick="epScenSave()">${EP.scen ? 'Save changes' : 'Save scenario'}</button>${EP.scen ? `<a class="more-link" href="#" onclick="epScenSave(true);return false">Save as a new scenario</a><a class="more-link" href="#" onclick="epScenNew();return false">Start a new one</a>` : ''}<a class="more-link" href="#" onclick="epToggle('epScenBox');return false">Cancel</a></div></div></div>
+      <button class="btn btn-secondary" id="epScenBtn" onclick="epToggle('epScenBox');epFocus('epScenName')">${EP.scen ? 'Save changes…' : 'Save scenario…'}</button></div>
+    <div class="ep-do"><div><b>Save as actions</b><span class="why">Put your small moves into Actions.</span></div><button class="btn btn-primary" onclick="epSaveMoves()">Save as actions</button></div>
+    <div class="ep-do"><div><b>Take it to Claude</b><span class="why">A short text to paste into a Claude conversation.</span>
+      <div id="epSnapBox" class="ep-box" style="display:none"><textarea id="epSnapTxt" rows="9" readonly style="width:100%"></textarea><div class="ep-boxbtns"><button class="btn btn-primary" onclick="epSnapCopy()">Copy</button><span class="vp-muted" style="margin:0">Nothing leaves this device unless you paste it.</span></div></div></div>
+      <button class="btn btn-secondary" onclick="epSnapMake()">Make a summary</button></div>
+    ${isLow ? `<div class="ep-do"><div><b>Keep what you noticed</b><span class="why">Turn what you wrote about today into a Learning.</span></div><button class="btn btn-secondary" onclick="epLowLearning()">Convert to a Learning</button></div>` : ''}</div>
     <details style="margin-top:8px"><summary class="more-link" style="cursor:pointer">See a worked example</summary><div class="vp-help">${isLow ? '<b>How is feeling low showing up today?</b> I keep putting things off and I snapped at a colleague. I slept badly.<br><b>Do you need a lift, or some rest?</b> Some rest. <b>Which kind?</b> Mental.<br><b>Drainer:</b> Status meetings. <b>Energiser:</b> A proper weekend hike with no phone signal (lifts and restores).<br><b>Small move:</b> Twenty minutes outside at lunch, phone in my bag.' : '<b>What is coming up?</b> The quarterly planning day.<br><b>Might touch:</b> Status meetings.<br><b>Bring:</b> Cooking a full meal for people I love, the evening before.<br><b>Moves:</b> “Ask for the agenda in advance” and “Cook for friends on Thursday night.”'}</div></details></div>`;
   return h;
 }
@@ -4277,7 +4286,7 @@ function epBringRefresh() {
   const match = e => (lr.length ? lr.some(k => (e.lr || []).includes(k)) : true) && (ks.length ? ks.some(k => (e.kinds || []).includes(k)) : true);
   const shown = (EP.showAll || !any || !E.some(match)) ? E : E.filter(match);
   const sel = [...document.querySelectorAll('#epMoves [data-ed]')].map(x => x.dataset.ed);
-  host.innerHTML = `<div class="chip-row" style="margin:0">${shown.map(e => `<span class="chip suggest ${sel.includes(e.id) ? 'selected' : (any && match(e) ? 'on-pref' : '')}" data-id="${e.id}" data-grp="E" onclick="epPick(this)">${escapeHtml(e.description)}${(e.lr || []).length ? ` <small style="opacity:.7;white-space:nowrap">· ${e.lr.map(k => edLrLabel(k).toLowerCase()).join(', ')}</small>` : ''}</span>`).join('')}</div>`;
+  host.innerHTML = `<div class="chip-row" style="margin:0">${shown.map(e => `<span class="chip suggest ${sel.includes(e.id) ? 'selected' : (any && match(e) ? 'on-pref' : '')}" data-id="${e.id}" data-grp="E" onclick="epPick(this)">${escapeHtml(e.description)}${(e.lr || []).length ? ` <small style="opacity:.7;white-space:nowrap">· ${e.lr.map(k => edLrLabel(k).toLowerCase()).join(', ')}</small>` : ''}</span>`).join('')}<span class="chip suggest add" onclick="epAddOpen('energiser')">+ Add an energiser I’ve just thought of</span></div>`;
   const a = document.getElementById('epShowAll'); if (a) a.style.display = (any && !EP.showAll && E.some(match) && E.some(e => !match(e))) ? '' : 'none';
 }
 function epPick(el) {
@@ -4345,6 +4354,19 @@ function epScenDelete(id) {
   if (!confirm('Delete this saved scenario? This cannot be undone.')) return;
   save(SK.edScen, load(SK.edScen).filter(x => x.id !== id)); if (EP.scen === id) EP.scen = '';
   EP.rs = epBringCapture(); renderEnergy();
+}
+function epToggle(id) { const b = document.getElementById(id); if (b) b.style.display = b.style.display === 'none' ? '' : 'none'; }
+function epFocus(id) { setTimeout(() => { const t = document.getElementById(id); if (t && t.offsetParent) t.focus(); }, 30); }
+function epAddForm() {
+  return `<div id="epAdd" class="vp-soft" style="display:none;margin-top:12px"><label class="field-label" style="margin-top:0">What is it?</label><input type="text" id="epAddT" maxlength="200" placeholder="One line. First name or initials is fine.">
+      <div class="chip-row" id="epAddType" style="margin-top:8px"><span class="chip suggest selected" data-v="energiser" onclick="epAddType(this)">An energiser</span><span class="chip suggest" data-v="drainer" onclick="epAddType(this)">A drainer</span></div>
+      <div id="epAddLrRow"><div class="vp-muted" style="margin:8px 0 4px">Does it lift you, restore you, or both? (optional)</div><div class="chip-row" id="epAddLr"><span class="chip suggest" data-v="lifts" onclick="this.classList.toggle('selected')">Lifts me</span><span class="chip suggest" data-v="restores" onclick="this.classList.toggle('selected')">Restores me</span></div></div>
+      <div style="margin-top:8px;display:flex;gap:10px;align-items:center"><button class="btn btn-primary" onclick="epAddItem()">Add it and carry on</button><a class="more-link" href="#" onclick="epToggle('epAdd');return false">Cancel</a></div></div>`;
+}
+function epAddOpen(type) {
+  const b = document.getElementById('epAdd'); if (!b) return; b.style.display = '';
+  const c = document.querySelector('#epAddType .chip[data-v="' + type + '"]'); if (c) epAddType(c);
+  epFocus('epAddT'); b.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function epAddToggle() { const b = document.getElementById('epAdd'); if (!b) return; b.style.display = b.style.display === 'none' ? '' : 'none'; if (b.style.display === '') { const t = document.getElementById('epAddT'); if (t) t.focus(); } }
 function epAddType(el) {
