@@ -511,6 +511,7 @@ details.g-check .we-tog{font-size:12px;color:var(--text2)}
 /* Solution Builder stage 4: separate options and the values lens */
 .sb-opt{margin-bottom:10px}.sb-opt .sb-opt-row{display:flex;gap:6px}.sb-opt input[type=text]{flex:1}
 .sb-vrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--bg2);font-size:13px;flex-wrap:wrap}
+.vp .chip.on-pref{border-color:var(--accent-dk);box-shadow:inset 0 0 0 1px var(--accent-dk)}
 .sb-seg{display:inline-flex;gap:4px;flex-wrap:wrap}
 .sb-seg button{font:inherit;font-size:12px;padding:4px 9px;border:1px solid var(--border2);background:var(--bg);border-radius:16px;cursor:pointer;color:var(--text2)}
 .sb-seg button.on[data-k="1"]{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -626,7 +627,7 @@ details.g-check .we-tog{font-size:12px;color:var(--text2)}
   <div id="learnings" class="view"></div>
 </main>
 
-<footer class="app-footer">© <span id="footerYear"></span> Iain MacMillan / What Now? What Next?. All rights reserved. <span style="white-space:nowrap">Version 261130_v1</span></footer>
+<footer class="app-footer">© <span id="footerYear"></span> Iain MacMillan / What Now? What Next?. All rights reserved. <span style="white-space:nowrap">Version 261207_v3</span></footer>
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal" id="modalBox">
@@ -902,7 +903,7 @@ function relatedGoalTagHtml(goalId) {
 // STORAGE
 // ═══════════════════════════════════════════════════════════════
 const SK = {
-  values:'bb_values', valueScores:'bb_value_scores',
+  values:'bb_values', valueScores:'bb_value_scores', edScores:'bb_ed_scores', edDraft:'bb_ed_draft',
   traits:'bb_traits', behavioural:'bb_behavioural', traitNotes:'bb_trait_notes', hiddenTabs:'bb_hidden_tabs',
   scratchpad:'bb_scratchpad', scratchpadCategories:'bb_scratchpad_categories',
   goals:'bb_goals', goalCheckins:'bb_goal_checkins',
@@ -1023,7 +1024,7 @@ function listWorkspaces() {
 // The Example workspace is sample data. When its content is improved (EXAMPLE_SEED_VERSION goes up),
 // an Example workspace seeded by an older build is cleared and re-seeded once, so testers see the new content.
 // Workspaces the person created themselves are never touched.
-const EXAMPLE_SEED_VERSION = '261130';
+const EXAMPLE_SEED_VERSION = '261207';
 const EXAMPLE_SEED_KEY = 'bb_example_seed_version';
 function refreshExampleIfStale(list) {
   try {
@@ -1430,7 +1431,7 @@ function destroyAllCharts() { Object.keys(charts).forEach(destroyChart); }
 // Single source of truth for tab id -> label, used by both the wide-screen tab row
 // (already in the HTML) and the narrow-screen dropdown menu built from this list.
 const SECTIONS = [
-  { id:'being', nav:'Being', full:'Who I am', subs:[['values','Values & meaning','Values'],['strengths','Strengths & saboteurs','Strengths'],['personality','Personality & styles','Personality'],['energy','Energisers & drainers','Energy'],['wsc','Will, skill & connectivity','Will-Skill-Conn.']] },
+  { id:'being', nav:'Being', full:'Who I am', subs:[['values','Values & meaning','Values'],['energy','Energisers & drainers','Energy'],['strengths','Strengths & saboteurs','Strengths'],['personality','Personality & styles','Personality'],['wsc','Will, skill & connectivity','Will-Skill-Conn.']] },
   { id:'noticing', nav:'Noticing', full:"What I'm noticing", subs:[['learnings','Learnings','Learnings'],['scratchpad','Scratchpad','Scratchpad']] },
   { id:'planning', nav:'Planning', full:"What I'm planning", subs:[['goals','Goals','Goals'],['relevance','Option Analysis','Options'],['habits','Habits','Habits'],['rhythms','Rhythms','Rhythms']] },
   { id:'becoming', nav:'Becoming', full:"Who I'm becoming", subs:[['actions','Actions','Actions'],['challenges','Solution Builder','Solutions'],['learnconnect','Learn & Connect','Learn'],['roadmap','Roadmap','Roadmap']] },
@@ -1505,6 +1506,7 @@ function showView(id, focus) {
   document.querySelectorAll('.nav-tab[data-tab]').forEach(t => t.classList.toggle('active', t.dataset.tab === secId));
   const act = document.querySelector('.nav-tab.active');
   if (act && act.scrollIntoView) { try { act.scrollIntoView({ block:'nearest', inline:'nearest' }); } catch(e) {} }
+  if (id === 'energy') { EP.view = (focus === 'bring') ? 'bring' : (focus === 'find' ? 'overview' : 'overview'); if (focus === 'bring') EP.bring = 1; focus = undefined; }
   renderSectionBar(id);
   renderView(id);
   if (focus) setTimeout(() => scrollToFocus(focus), 40); else window.scrollTo(0, 0);
@@ -2098,7 +2100,7 @@ const MOMENTS = [
          ['Capture key learnings','Capture and review learnings, and group them into themes.','learnings','themes'],
          ['Bring in notes from a session','Got coaching, profiling or other notes? Import them into the tool.','ondemand','import']]},
  {n:2, name:'Work through a challenge', cta:'Bring a live problem or decision, with you in the picture', start:'Solution Builder',
-  steps:[['Create solutions to challenges','Work through how to resolve a challenge: the barriers, the options, the next steps.','challenges'],
+  steps:[['Create solutions to challenges','Work through how to resolve a challenge: the barriers, the options, the next steps, and how it touches your values and your energy.','challenges'],
          ['Revisit relevant learnings','Reflect on previous learnings for insight, ideas and motivation.','learnings','previous'],
          ['Ask Claude','Take a B&B snapshot into a conversation in Claude to get a solution to a challenge that is specific to who you are. Tick the box to ask Claude where your patterns may be showing up.','ondemand','claude'],
          ['Choose one small next step','Turn what you decided into an action.','actions']]},
@@ -2106,7 +2108,7 @@ const MOMENTS = [
   steps:[['Reinforce what you stand for','Your values, and how well you feel you are living them.','values'],
          ['Remind yourself of Bright Spots','Moments in the past when you were true to your values. (Opens Values & meaning at the Bright Spots list.)','values','brightspots'],
          ['Revisit what you are focusing on','Identify a priority for the day.','snapshot','focus'],
-         ['Bring the energy','Remember what gives you energy, and takes it away.','energy']]},
+         ['Bring the energy','Remember what gives you energy, and takes it away.','energy','bring']]},
  {n:4, name:'Make progress on what matters', cta:'Pick one small thing and start', start:'Goals and Habits',
   steps:[['Work towards your Big Picture goals','The goals that truly matter to you.','goals'],
          ['Check in on the progress you are making','How are you feeling about your goals, values, will, skill and connectivity levels? The usual graphs show your check-ins over time.','snapshot','graphs',[['goals','','Goals'],['values','','Values & meaning'],['wsc','','Will, skill & connectivity']]],
@@ -2116,7 +2118,7 @@ const MOMENTS = [
  {n:5, name:'Spot patterns in yourself', cta:"Notice something you hadn't seen about yourself", start:'Being',
   steps:[['The values that matter','Keep thinking about which values matter most to you and see how well you are living them.','values'],
          ['Profiling tools to play with','Use tools and techniques to understand more about your qualities, styles, strengths and skills.','personality','',[['strengths','','Strengths & saboteurs'],['wsc','','Skills']]],
-         ["How's your energy?",'Reflect on your recent energy levels. What has energised you? What has drained you?','energy'],
+         ["How's your energy?",'Check in on how much of each energiser and drainer is in your life at the moment. What has energised you? What has drained you?','energy'],
          ['Are you thriving?','Check your Will, Skill and Connectivity levels, now and historically.','wsc']]},
  {n:6, name:'Find learning and people that fit you', cta:'Get suggestions based on who you want to be', start:'Becoming',
   steps:[['What do I want to learn? Who do I want to connect with?','Think about how you like to learn and connect with people: in what ways, formats, with whom.','learnconnect'],
@@ -2591,7 +2593,7 @@ function renderSnapshot() {
       <span class="score-name">${escapeHtml(label)} <span style="color:var(--text3);font-size:11px">· ${cat?escapeHtml(cat.label):''}</span></span>
     </div>`;
   }).join('');
-  const highEnergisersDrainers = ENERGISERS_DRAINERS.filter(e=>e.importance==='very');
+  const highEnergisersDrainers = ENERGISERS_DRAINERS.filter(e=>e.importance==='very' && !e.archived);
   const edRows = highEnergisersDrainers.map(e => `<div class="score-row${isFocused(e.type,e.id)?' focus-highlight':''}">${focusStarHtml(e.type,e.id)}
       <span class="score-name">${e.type==='energiser'?'⚡':'🔋'} ${escapeHtml(e.description)} <span style="color:var(--text3);font-size:11px">· ${e.type==='energiser'?'Energiser':'Drainer'}</span></span>
     </div>`).join('');
@@ -3282,20 +3284,20 @@ function chLens(rid, id, vid, k) {
 function chLensToggle(id) { CH.lens = CH.lens || {}; CH.lens[id] = !CH.lens[id]; chRender(); }
 function chLensCounts(x) { const n = { 1: 0, '-1': 0, 0: 0 }; Object.values(x.lens || {}).forEach(k => { n[k]++; }); return n; }
 function chOptHtml(c, rid) {
-  const list = chOptList(c, rid), vals = VALUES.filter(v => !v.archived);
+  const list = chOptList(c, rid), vals = VALUES.filter(v => !v.archived), EDN = edAct().length;
   let h = `<div class="field-group"><label class="field-label">What could you do about this one? Add your options one at a time, however rough.</label>`;
   h += list.map(x => {
     const n = chLensCounts(x), open = !!(CH.lens || {})[x.id], any = n[1] + n[-1] + n[0] > 0;
     return `<div class="sb-opt card-sm" style="padding:8px 10px;border:1px solid var(--border);border-radius:10px">
       <div class="sb-opt-row"><input type="text" value="${escapeHtml(x.t)}" oninput="chOptText('${rid}','${x.id}',this.value)"><button class="btn btn-secondary btn-sm" onclick="chOptDel('${rid}','${x.id}')">Remove</button></div>
-      ${vals.length ? `<div class="sb-sum">${any ? `Serves ${n[1]}, goes against ${n[-1]}, no effect or not sure ${n[0]}` : ''} <a href="#" class="more-link" onclick="chLensToggle('${x.id}');return false">${open ? 'Hide' : 'Look at this through your values'}</a></div>
-      ${open ? vals.map(v => `<div class="sb-vrow"><span>${escapeHtml(v.label)}</span><span class="sb-seg">${[[1, 'Serves'], [-1, 'Goes against'], [0, 'No effect or not sure']].map(([k, l]) => `<button data-k="${k}" class="${(x.lens || {})[v.id] === k ? 'on' : ''}" onclick="chLens('${rid}','${x.id}','${v.id}',${k})">${l}</button>`).join('')}</span></div>`).join('') : ''}` : ''}</div>`;
+      ${(vals.length || EDN) ? `<div class="sb-sum">${any || x.en !== undefined ? `${vals.length ? `Serves ${n[1]}, goes against ${n[-1]}, no effect or not sure ${n[0]}` : ''}${x.en !== undefined ? `${vals.length ? '. ' : ''}Energy: ${({1:'gives me energy','-1':'takes my energy',0:'not sure'})[x.en]}` : ''}` : ''} <a href="#" class="more-link" onclick="chLensToggle('${x.id}');return false">${open ? 'Hide' : (EDN ? 'Look at this through your values and your energy' : 'Look at this through your values')}</a></div>
+      ${open ? vals.map(v => `<div class="sb-vrow"><span>${escapeHtml(v.label)}</span><span class="sb-seg">${[[1, 'Serves'], [-1, 'Goes against'], [0, 'No effect or not sure']].map(([k, l]) => `<button data-k="${k}" class="${(x.lens || {})[v.id] === k ? 'on' : ''}" onclick="chLens('${rid}','${x.id}','${v.id}',${k})">${l}</button>`).join('')}</span></div>`).join('') + chEnergyRow(rid, x, EDN) : ''}` : ''}</div>`;
   }).join('');
   h += `<div class="sb-opt-row" style="margin-top:6px"><input type="text" id="chNewOpt_${rid}" placeholder="Add an option" onkeydown="if(event.key==='Enter'){event.preventDefault();chOptAdd('${rid}')}"><button class="btn btn-secondary btn-sm" onclick="chOptAdd('${rid}')">+ Add another option</button></div>`;
   if (!vals.length) h += `<div style="font-size:12px;color:var(--text3);margin-top:4px">Add your values on the Values page and you can look at each option through them.</div>`;
   return h + `</div>`;
 }
-function chLensAny(c) { return Object.values(c.opts || {}).some(o => (o.optionList || []).some(x => Object.keys(x.lens || {}).length)); }
+function chLensAny(c) { return Object.values(c.opts || {}).some(o => (o.optionList || []).some(x => Object.keys(x.lens || {}).length || x.en !== undefined)) || (c.edEnergisers || []).length > 0 || (c.edDrainers || []).length > 0; }
 function chLensLines(o) {
   const out = [];
   (o.optionList || []).forEach(x => {
@@ -3306,6 +3308,24 @@ function chLensLines(o) {
   return out;
 }
 
+// Energy (07/12/26): which drainers the challenge touches (stage 2), whether an option gives or takes energy,
+// and which energisers could be brought in (stage 4). Optional, counts only, no verdict and no 'best option'.
+function chDrainBlock(c) {
+  const D = edAct('drainer'); if (!D.length) return '';
+  const sel = c.edDrainers || [];
+  return `<div class="vp-soft" style="margin-top:.75rem"><div class="vp-sec2">Is this challenge draining you?</div><div class="vp-muted" style="margin-bottom:6px">Tap any of your drainers that it touches. It can help to see what is behind the tiredness.</div><div class="chip-row" style="margin:0">${D.map(e => `<span class="chip suggest ${sel.includes(e.id) ? 'selected' : ''}" onclick="chToggleEd('edDrainers','${e.id}')">${escapeHtml(vpTrunc(e.description, 70))}</span>`).join('')}</div></div>`;
+}
+function chEnergiserBlock(c) {
+  const E = edAct('energiser'); if (!E.length) return '';
+  const sel = c.edEnergisers || [];
+  return `<div class="vp-soft" style="margin-top:.75rem"><div class="vp-sec2">Bringing in energy</div><label class="field-label">Is there an energiser you could bring in to make this easier?</label><div class="chip-row" style="margin:0">${E.map(e => `<span class="chip suggest ${sel.includes(e.id) ? 'selected' : ''}" onclick="chToggleEd('edEnergisers','${e.id}')">${escapeHtml(vpTrunc(e.description, 70))}</span>`).join('')}</div></div>`;
+}
+function chToggleEd(f, id) { const c = chCur(); if (!c) return; const a = c[f] = c[f] || []; const i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else a.push(id); chPut(c); chRender(); }
+function chEnergyRow(rid, x, EDN) {
+  if (!EDN) return '';
+  return `<div class="sb-vrow"><span>Would this give you energy, take it, or are you not sure?</span><span class="sb-seg">${[[1, 'Gives me energy'], [-1, 'Takes my energy'], [0, 'Not sure']].map(([k, l]) => `<button data-k="${k}" class="${x.en === k ? 'on' : ''}" onclick="chEnergy('${rid}','${x.id}',${k})">${l}</button>`).join('')}</span></div>`;
+}
+function chEnergy(rid, id, k) { const c = chCur(); const x = chOptList(c, rid).find(y => y.id === id); if (!x) return; if (x.en === k) delete x.en; else x.en = k; chPut(c); chRender(); }
 // A prompt for the person's own judgement, shown once at the end of stage 4 (only if they have values)
 function chNoticeHtml(c) {
   if (!VALUES.some(v => !v.archived)) return '';
@@ -3894,21 +3914,380 @@ function behaviouralCardHtml() {
 
   return html;
 }
-function energisersCardHtml() {
-  const edAny = ENERGISERS_DRAINERS.length > 0;
-  const edGuide = edAny
-    ? `<button id="ed-guide-btn" class="btn btn-secondary btn-sm" style="margin-top:1rem" onclick="toggleEdGuide()">Read the full guide to Energisers & drainers →</button>
-       <div id="edGuideExpanded" class="card" style="display:none;margin-top:.75rem">${edGuideContentHtml()}</div>`
-    : `<div class="card" style="margin-top:.75rem">${edGuideContentHtml()}</div>`;
-  return `<div class="card">
-    <div style="font-weight:500;margin-bottom:.25rem">⚡🔋 Energisers & Drainers</div>
-    <div class="guide-q" style="font-size:13px;margin:.25rem 0 .5rem">"What activities and actions give you energy or drain you of it?"</div>
-    <div class="two-col">
-      ${energiserDrainerColumnHtml('energiser', '⚡ Energisers')}
-      ${energiserDrainerColumnHtml('drainer', '🔋 Drainers')}
-    </div>
-  </div>${edKindsSummaryHtml()}${edGuide}`;
+// ═══════════════════════════════════════════════════════════════
+// ENERGISERS & DRAINERS — redesigned 07/12/26 in the same shape as Values:
+// photo header with a Manage button, pills (Overview, Find yours, Bring the energy),
+// an item page, check-ins ("how much is this in your life at the moment?"), a step-list builder
+// and the Bring the energy card. Counts only: no totals, balance, colours or "best option".
+// Item fields (new): lr ('lifts'|'restores', energisers only), origin, updated, history, archived.
+// Check-ins live in SK.edScores as {id, date, value, note, edId}. The builder draft is SK.edDraft.
+// ═══════════════════════════════════════════════════════════════
+const EP = { view:'overview', id:'', histAll:false, helpOpen:false, fin:null, bring:1, low:'', learnFor:'', showAll:false };
+const EB = { d:null };
+const ED_LR = [['lifts','Lifts me'],['restores','Restores me']];
+function edAct(type) { return ENERGISERS_DRAINERS.filter(e => (!type || e.type === type) && !e.archived); }
+function edById(id) { return ENERGISERS_DRAINERS.find(e => e.id === id); }
+function edLog(e, text) { e.history = Array.isArray(e.history) ? e.history : []; e.history.push({ date: today(), text }); e.updated = today(); }
+function edLrLabel(k) { const x = ED_LR.find(y => y[0] === k); return x ? x[1] : ''; }
+function edFrom(e) {
+  const o = e.origin;
+  if (o && o.kind === 'moment') return 'a moment' + (o.label ? ': ' + o.label : '');
+  if (o && o.kind === 'quick') return 'what came to mind';
+  if (e.sourceLearningId) return 'a Learning';
+  if (e.importSource) return 'an import';
+  return '';
 }
+function edNewItem(type, description, origin) {
+  const e = { id: 'ed_' + uid(), type, description, cause: '', kinds: [], lr: [], valueIds: [], notes: '', importance: null, sourceLearningId: null, date: today(), updated: today(), origin: origin || null, history: [] };
+  edLog(e, origin && origin.kind === 'moment' ? 'First added, from a moment' + (origin.label ? ': ' + origin.label : '') + '.' : origin && origin.kind === 'quick' ? 'First added, from what came to mind.' : 'First added.');
+  ENERGISERS_DRAINERS.push(e); return e;
+}
+function edDraftLoad() { try { const o = JSON.parse(wsGet(SK.edDraft)); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : null; } catch (e) { return null; } }
+function edDraftSave(d) { if (d) wsSet(SK.edDraft, JSON.stringify(d)); else wsRemove(SK.edDraft); }
+function epRefresh() { renderView('energy'); }
+function epGo(view, id) { EP.view = view; EP.id = id || ''; EP.fin = null; if (view === 'find') { EB.d = EB.d || edDraftLoad() || ebNew(); } renderEnergy(); window.scrollTo(0, 0); }
+function epTabs() {
+  const t = EP.view === 'item' ? 'overview' : EP.view;
+  return `<div class="filter-tabs">${[['overview', 'Overview'], ['find', 'Find yours'], ['bring', 'Bring the energy']].map(([id, l]) => `<button class="filter-tab${t === id ? ' active' : ''}" onclick="${id === 'find' ? 'epStartFind()' : `epGo('${id}')`}">${l}</button>`).join('')}</div>`;
+}
+function epPillReason() {
+  return ({ overview: 'See what gives you energy and what takes it away.', find: 'Jot down what comes to mind, then dig deeper into a moment.', bring: 'Use what you know for a low day, or for something coming up.', item: '' })[EP.view] || '';
+}
+
+// ── The page ───────────────────────────────────────────────────
+function renderEnergy() {
+  const E = edAct('energiser'), D = edAct('drainer');
+  const img = (typeof PAGE_IMG !== 'undefined' && PAGE_IMG.energy) ? `linear-gradient(180deg,rgba(28,27,24,.05) 0%,rgba(28,27,24,.62) 100%),url('${PAGE_IMG.energy}')` : 'linear-gradient(180deg,#5b7a53,#2f4a2b)';
+  const head = `<div class="vp-hero" style="background-image:${img}"><button class="btn btn-secondary btn-sm vp-hero-btn" onclick="epManage()">Manage energisers &amp; drainers</button><div class="vp-hero-in"><div class="vp-hero-title">Energisers &amp; drainers</div>
+      <div class="vp-hero-q">“What gives you energy, and what takes it away?”</div>
+      ${EP.view === 'overview' ? `<div class="vp-hero-stats"><span><b>${E.length}</b> energiser${E.length === 1 ? '' : 's'}</span><span><b>${D.length}</b> drainer${D.length === 1 ? '' : 's'}</span></div>` : ''}</div></div>`;
+  let body;
+  if (EP.view === 'find') body = EP.fin ? epFinHtml() : ebHtml();
+  else if (EP.view === 'bring') body = epBringHtml();
+  else if (EP.view === 'item' && edById(EP.id)) body = epItemHtml(edById(EP.id));
+  else { EP.view = 'overview'; body = epOverviewHtml(); }
+  const reason = epPillReason();
+  document.getElementById('energy').innerHTML = `<div class="vp">${head}${epTabs()}${reason ? `<div class="vp-muted" style="margin:-.5rem 0 .6rem">${reason}</div>` : ''}${body}</div>`;
+  setTimeout(() => {
+    if (EP.view === 'item') { const e = edById(EP.id); if (e) { const list = checkinsFor(SK.edScores, 'edId', e.id); if (list.length > 1) makeTrendChart('epChart', list.map(c => c.date), list.map(c => c.value)); } }
+    if (EP.view === 'bring') epBringRefresh();
+  }, 60);
+}
+function edDefinitionsHtml() {
+  return `<div class="vp-soft" style="margin:0 0 .75rem;font-size:13.5px;color:var(--text2)"><b>An energiser</b> is something you do, someone you are with, or a situation you are in, that leaves you with more energy than you started with. <b>A drainer</b> is the same, but it leaves you with less energy.<div style="margin-top:6px;font-size:13px;color:var(--text2)">It is about how it affects you, not what it is, and it can change from one day to the next. It is not the same as enjoying something: something hard can energise you, and something pleasant can drain you. A drainer is not something you have to get rid of.</div></div>`;
+}
+
+// ── Overview (Reinforce) ───────────────────────────────────────
+function epCard(e) {
+  const list = checkinsFor(SK.edScores, 'edId', e.id), latest = list.length ? list[list.length - 1] : null;
+  const vtags = (e.valueIds || []).map(vid => VALUES.find(v => v.id === vid)).filter(Boolean).map(v => `<span class="tag" style="color:var(--accent)">${escapeHtml(v.label)}</span>`).join('');
+  const lr = (e.type === 'energiser' ? (e.lr || []) : []).map(k => `<span class="chip selected" style="cursor:default;margin:0">${edLrLabel(k)}</span>`).join('');
+  const kinds = (e.kinds || []).map(k => `<span class="chip" style="cursor:default;margin:0">${edKindLabel(k)}</span>`).join('');
+  return `<div class="vp-tile" style="margin-bottom:8px"><div class="vp-ttop"><div><div style="font-size:14px;font-weight:500">${escapeHtml(e.description)}</div>${e.importance ? `<div style="margin-top:4px"><span class="tag ${importanceClass(e.importance)} imp-tag" title="${importanceLabel(e.importance)}" aria-label="${importanceLabel(e.importance)}">${importanceInner(e.importance)}</span></div>` : ''}</div>${latest ? vpRing(latest.value) : ''}</div>
+    ${e.cause ? `<div class="vp-tsent"><span style="color:var(--text)">What causes this:</span> ${escapeHtml(e.cause)}</div>` : `<div class="vp-tsent"><a href="#" class="more-link" onclick="openEditEnergiserDrainer('${e.type}','${e.id}');return false">Add what causes this</a></div>`}
+    ${(lr || kinds || vtags) ? `<div class="vp-twords">${lr}${kinds}${vtags}</div>` : ''}
+    <div class="vp-tfoot"><span>${list.length ? vpSpark(list.slice(-6).map(c => c.value)) + `<small>last ${Math.min(6, list.length)} check-in${list.length === 1 ? '' : 's'}, ${timeSince(list[list.length - 1].date)} ago</small>` : '<small>No check-ins yet</small>'}</span><span><a href="#" class="more-link" onclick="epCheckin('${e.id}');return false">Check in</a> <a href="#" class="more-link" style="margin-left:10px" onclick="epGo('item','${e.id}');return false">Open ▸</a></span></div></div>`;
+}
+function epColumn(type) {
+  const L = edAct(type), word = type === 'energiser' ? 'Energisers' : 'Drainers';
+  return `<div class="card"><div style="font-weight:500;margin-bottom:.5rem">${type === 'energiser' ? '⚡' : '🔋'} ${word}</div>${L.length ? L.map(epCard).join('') : '<div class="empty-state" style="padding:1rem">None yet.</div>'}<button class="btn btn-secondary btn-sm" onclick="epStartFind()">+ Find yours</button></div>`;
+}
+function epOverviewHtml() {
+  const all = edAct(), draft = edDraftLoad();
+  let h = '';
+  if (draft && (draft.fresh || []).length) h += `<div class="vp-draftbar"><span>You started finding yours and left some detail for later.</span><span><button class="btn btn-primary btn-sm" onclick="epStartFind()">Continue</button> <button class="btn btn-secondary btn-sm" onclick="ebDiscard()">Leave it</button></span></div>`;
+  if (!all.length) {
+    return h + `<div class="card">${edDefinitionsHtml()}<div style="font-weight:500;margin-bottom:.4rem">Nothing here yet</div><p style="font-size:13.5px;color:var(--text2);margin:0 0 .75rem">Jot down what comes to mind. It takes a few minutes, and it saves as you go.</p><button class="btn btn-primary" onclick="epStartFind()">Find yours</button></div>
+      <button id="ed-guide-btn" class="btn btn-secondary btn-sm" style="margin-top:1rem" onclick="toggleEdGuide()">Read the full guide to Energisers & drainers →</button><div id="edGuideExpanded" class="card" style="display:none;margin-top:.75rem">${edGuideContentHtml()}</div>`;
+  }
+  const newest = all.map(e => e.updated || e.date || '').sort().pop();
+  if (newest && Math.floor((Date.now() - new Date(newest + 'T00:00:00').getTime()) / 864e5) > 28) {
+    const oldest = [...all].sort((a, b) => (a.updated || a.date || '').localeCompare(b.updated || b.date || ''))[0];
+    h += `<div class="vp-soft"><div class="vp-sec2">A gentle look</div><p style="margin:0;font-size:13.5px;color:var(--text2)">It may be worth another look. Has anything moved from one side to the other? <a href="#" class="more-link" onclick="epGo('item','${oldest.id}');return false">Open an item</a></p></div>`;
+  }
+  h += `<div class="two-col" style="margin-top:.75rem">${epColumn('energiser')}${epColumn('drainer')}</div><div class="vp-cap">Each ring shows your latest check-in out of 10 (“in your life at the moment”), and the line shows the last six. They are for you to read, not a verdict. There is no total and no balance.</div>`;
+  h += edKindsSummaryHtml();
+  h += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:1.2rem"><button class="btn btn-primary" onclick="epStartFind()">Find yours</button><button class="btn btn-secondary" onclick="epGo('bring')">Bring the energy</button></div>
+    <button id="ed-guide-btn" class="btn btn-secondary btn-sm" style="margin-top:1rem" onclick="toggleEdGuide()">Show me how →</button><div id="edGuideExpanded" class="card" style="display:none;margin-top:.75rem">${edGuideContentHtml()}</div>`;
+  return h;
+}
+
+// ── Manage ─────────────────────────────────────────────────────
+function epManage() {
+  const row = (e, i, n) => `<div class="manage-row"><div style="display:flex;flex-direction:column;gap:2px"><button class="btn btn-secondary btn-sm" style="padding:2px 8px" onclick="epMove('${e.id}',-1)" ${i === 0 ? 'disabled' : ''}>▲</button><button class="btn btn-secondary btn-sm" style="padding:2px 8px" onclick="epMove('${e.id}',1)" ${i === n - 1 ? 'disabled' : ''}>▼</button></div>
+    <span class="manage-row-title">${escapeHtml(e.description)}</span><button class="btn btn-secondary btn-sm" onclick="openEditEnergiserDrainer('${e.type}','${e.id}')">Edit</button><button class="btn btn-secondary btn-sm" onclick="epArchive('${e.id}',true)">Archive</button><button class="btn btn-danger btn-sm" onclick="deleteEnergiserDrainer('${e.id}')">✕</button></div>`;
+  const sec = (type, label, addLabel) => { const L = edAct(type); return `<div style="font-size:12px;font-weight:500;color:var(--text3);margin:.75rem 0 .35rem">${label}</div>${L.length ? L.map((e, i) => row(e, i, L.length)).join('') : '<div class="empty-state" style="padding:.6rem">None yet.</div>'}<button class="btn-add-block" style="margin-top:.35rem" onclick="openEditEnergiserDrainer('${type}', null)">+ ${addLabel}</button>`; };
+  const arch = ENERGISERS_DRAINERS.filter(e => e.archived);
+  const body = sec('energiser', 'Energisers', 'Add an energiser') + sec('drainer', 'Drainers', 'Add a drainer')
+    + (arch.length ? `<details style="margin-top:1rem"><summary style="cursor:pointer;font-size:13px;color:var(--text2)">Archived (${arch.length})</summary><div style="margin-top:.5rem">${arch.map(e => `<div class="manage-row"><span class="manage-row-title" style="color:var(--text3)">${escapeHtml(e.description)}</span><button class="btn btn-secondary btn-sm" onclick="epArchive('${e.id}',false)">Restore</button><button class="btn btn-danger btn-sm" onclick="deleteEnergiserDrainer('${e.id}')">✕</button></div>`).join('')}</div></details>` : '');
+  openModal('Manage energisers &amp; drainers', body, `<button class="btn btn-primary" onclick="closeModal(); renderEnergy()">Done</button>`);
+}
+function epMove(id, d) {
+  const item = edById(id); if (!item) return;
+  const same = edAct(item.type), i = same.findIndex(e => e.id === id), other = same[i + d]; if (!other) return;
+  const a = ENERGISERS_DRAINERS.indexOf(item), b = ENERGISERS_DRAINERS.indexOf(other);
+  [ENERGISERS_DRAINERS[a], ENERGISERS_DRAINERS[b]] = [ENERGISERS_DRAINERS[b], ENERGISERS_DRAINERS[a]];
+  saveEnergisersDrainers(); epManage();
+}
+function epArchive(id, on) {
+  const e = edById(id); if (!e) return;
+  e.archived = !!on; edLog(e, on ? 'Archived.' : 'Restored from the archive.'); saveEnergisersDrainers(); epManage();
+}
+
+// ── Check-ins ──────────────────────────────────────────────────
+function epCheckin(id) {
+  const e = edById(id); if (!e) return;
+  const latest = latestCheckin(SK.edScores, 'edId', id), isE = e.type === 'energiser';
+  const body = `<div style="font-size:13px;color:var(--text2);margin-bottom:1rem">${escapeHtml(e.description)}</div>
+    <div class="field-group"><label class="field-label">Date</label><input type="date" id="edcDate" value="${today()}"></div>
+    <div class="field-group"><label class="field-label">How much is this in your life at the moment? ${isE ? 'How much of this are you getting?' : 'How much is this weighing on you?'}</label>${rateSliderHtml('edcRate', latest ? latest.value : 5, 'Not at all', 'A great deal')}
+      <div class="field-hint" style="font-size:12px;color:var(--text3)">This is about how present it is, not whether that is good.</div></div>
+    <div class="field-group"><label class="field-label">Anything you want to note? <span style="font-weight:400;color:var(--text3)">(optional)</span></label><textarea id="edcNote" maxlength="200"></textarea></div>`;
+  openModal('Check in', body, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="epSaveCheckin('${id}')">Save check-in</button>`);
+}
+function epSaveCheckin(id) {
+  const value = parseFloat(document.getElementById('edcRate').value), date = document.getElementById('edcDate').value || today(), note = document.getElementById('edcNote').value.trim();
+  const l = load(SK.edScores); l.push({ id: uid(), date, value, note, edId: id }); save(SK.edScores, l);
+  const e = edById(id); if (e) { e.updated = e.updated || today(); saveEnergisersDrainers(); }
+  closeModal(); renderEnergy(); rhToast('Check-in saved.');
+}
+
+// ── Item page (Evolve) ─────────────────────────────────────────
+function epChanges(e) {
+  const since = e.updated || e.date || '', rows = [];
+  const cs = checkinsFor(SK.edScores, 'edId', e.id).filter(c => c.date > since);
+  if (cs.length) { const note = [...cs].reverse().find(c => c.note); rows.push(['Check-ins', `${cs.length} since: ${cs.map(c => c.value).join(', ')}.${note ? ` Latest note: “${escapeHtml(vpTrunc(note.note, 120))}”` : ''}`]); }
+  const ls = load(SK.learnings).filter(l => l.edId === e.id && (l.date || '') > since);
+  if (ls.length) rows.push(['Learnings', `${ls.length} added from this: “${escapeHtml(vpTrunc(ls[0].description, 120))}”`]);
+  const imps = [];
+  (e.importNotes || []).forEach(n => { if ((n.date || '') > since) imps.push(n); });
+  imps.slice(0, 3).forEach(n => rows.push(['Import', `<b>${fmtDate(n.date)}, ${escapeHtml(n.source || 'an import')}.</b> <i>${escapeHtml(vpTrunc(n.text, 140))}</i>`]));
+  return { since, rows };
+}
+function epItemHtml(e) {
+  const isE = e.type === 'energiser', list = checkinsFor(SK.edScores, 'edId', e.id), latest = list.length ? list[list.length - 1] : null, ch = epChanges(e);
+  const acts = load(SK.actions).filter(a => a.edId === e.id);
+  const sel = `<select style="width:auto" onchange="epGo('item',this.value)"><optgroup label="Energisers">${edAct('energiser').map(x => `<option value="${x.id}" ${x.id === e.id ? 'selected' : ''}>${escapeHtml(vpTrunc(x.description, 50))}</option>`).join('')}</optgroup><optgroup label="Drainers">${edAct('drainer').map(x => `<option value="${x.id}" ${x.id === e.id ? 'selected' : ''}>${escapeHtml(vpTrunc(x.description, 50))}</option>`).join('')}</optgroup></select>`;
+  const from = edFrom(e);
+  let h = `<button class="back-link" onclick="epGo('overview')">← Overview</button>
+    <div class="section-head" style="margin:.25rem 0 .6rem"><div><div class="eyebrow">Who I am</div><div class="section-title" style="margin:0">${isE ? 'Energiser' : 'Drainer'}</div></div>${sel}</div>
+    <div class="vp-muted" style="margin-bottom:.6rem">${from ? `From <b>${escapeHtml(from)}</b>` : `Added ${fmtDate(e.date)}`}${latest ? ` · latest check-in ${latest.value}/10 (${timeSince(latest.date)} ago)` : ' · no check-ins yet'}${e.archived ? ' · archived' : ''}</div>`;
+  if (ch.rows.length) h += `<div class="vp-changes"><div class="vp-ch-h">What has changed since you last edited this <small>(${fmtDate(ch.since)})</small></div>${ch.rows.map(r => `<div class="vp-chrow"><span class="vp-chd">${r[0]}</span><div>${r[1]}</div></div>`).join('')}<div class="vp-ch-q">Does the cause still ring true? Is there anything you would change?</div></div>`;
+  const row = (t, b) => `<div class="vp-row"><div class="vp-rb"><div class="vp-rt">${t}</div>${b}</div></div>`;
+  h += row('Description', escapeHtml(e.description));
+  h += row('What causes this?', e.cause ? escapeHtml(e.cause) : `<a href="#" class="more-link" onclick="openEditEnergiserDrainer('${e.type}','${e.id}');return false">Add what causes this</a>`);
+  h += row('Which kind of energy?', (e.kinds || []).length ? `<div class="chip-row" style="margin:0">${e.kinds.map(k => `<span class="chip" style="cursor:default">${edKindLabel(k)}</span>`).join('')}</div>` : '<span class="vp-muted">Not set</span>');
+  if (isE) h += row('How does it help?', (e.lr || []).length ? `<div class="chip-row" style="margin:0">${e.lr.map(k => `<span class="chip selected" style="cursor:default">${edLrLabel(k)}</span>`).join('')}</div>` : '<span class="vp-muted">Not set</span>');
+  h += row('Related values', (e.valueIds || []).length ? (e.valueIds || []).map(vid => VALUES.find(v => v.id === vid)).filter(Boolean).map(v => `<span class="tag" style="color:var(--accent)">${escapeHtml(v.label)}</span>`).join(' ') : '<span class="vp-muted">None</span>');
+  h += row('Importance', e.importance ? `<span class="tag ${importanceClass(e.importance)} imp-tag">${importanceInner(e.importance)}</span>` : '<span class="vp-muted">No ranking</span>');
+  if (e.notes) h += row('Notes', escapeHtml(e.notes));
+  h += `<div class="vp-sec2" style="margin-top:1.2rem">In your life at the moment</div><div class="vp-soft" style="margin-top:0"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div>${latest ? `${vpRing(latest.value)}<div class="vp-muted">latest check-in out of 10 · ${timeSince(latest.date)} ago · last ${Math.min(6, list.length)}</div>` : '<div class="vp-muted">No check-ins yet. Check in when it suits you.</div>'}</div><span style="display:flex;gap:6px"><button class="btn btn-secondary" onclick="epCheckin('${e.id}')">Check in</button>${list.length ? `<button class="btn btn-secondary" onclick="openCheckinHistory('${SK.edScores}','edId','${e.id}','${escapeHtml(vpTrunc(e.description, 40)).replace(/'/g, '')}')">History</button>` : ''}</span></div>${list.length > 1 ? `<div class="chart-wrap-sm" style="margin-top:.6rem"><canvas id="epChart"></canvas></div>` : ''}</div>`;
+  if (acts.length) h += `<div class="vp-sec2" style="margin-top:1.2rem">Small moves you have saved</div>${acts.slice(-5).reverse().map(a => `<div class="vp-hist"><div>${fmtDate(a.createdDate)}: ${escapeHtml(a.description)}${a.completed ? ' (done)' : ''}</div></div>`).join('')}`;
+  const hist = [...(e.history || [])].reverse();
+  h += `<div class="vp-sec2" style="margin-top:1.2rem">Your edits to this item</div><div class="vp-hist">${hist.length ? (EP.histAll ? hist : hist.slice(0, 6)).map(x => `<div>${fmtDate(x.date)}: ${escapeHtml(x.text)}</div>`).join('') : '<div class="vp-muted">No edits recorded yet.</div>'}</div>${hist.length > 6 ? `<a href="#" class="more-link" onclick="EP.histAll=!EP.histAll;renderEnergy();return false">${EP.histAll ? 'Show fewer' : 'Show all ' + hist.length}</a>` : ''}`;
+  h += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem"><button class="btn btn-primary" onclick="openEditEnergiserDrainer('${e.type}','${e.id}')">Edit</button>${isE ? `<button class="btn btn-secondary" onclick="convertToHabit('energiser','${e.id}')">🔁 Make a habit</button>` : ''}<button class="btn btn-secondary" onclick="epGo('bring')">Bring the energy</button><button class="btn btn-secondary" onclick="epFlip('${e.id}')">This has moved to the other side</button><button class="btn btn-secondary" onclick="epLearning('${e.id}')">Add what I noticed as a Learning</button></div>`;
+  return h;
+}
+function epFlip(id) {
+  const e = edById(id); if (!e) return;
+  const to = e.type === 'energiser' ? 'drainer' : 'energiser';
+  if (!confirm('Move this to ' + (to === 'drainer' ? 'Drainers' : 'Energisers') + '? Everything on it stays, and a line is added to its history.')) return;
+  const hadLr = (e.lr || []).length; e.type = to; if (to === 'drainer') e.lr = [];
+  edLog(e, 'Moved to ' + (to === 'drainer' ? 'Drainers' : 'Energisers') + (hadLr && to === 'drainer' ? ' (the Lifts me / Restores me tag was cleared)' : '') + '.');
+  saveEnergisersDrainers(); renderEnergy(); rhToast('Moved, with a line added to its history.');
+}
+function epLearning(id) {
+  const e = edById(id); if (!e) return;
+  EP.learnFor = id; openAddLearning();
+  const c = document.getElementById('lnCat'); if (c) c.value = 'Energisers & drainers';
+  const d = document.getElementById('lnDesc'); if (d) d.placeholder = 'What did you notice about “' + e.description.slice(0, 60) + '”?';
+}
+
+// ── Find yours (Build) ─────────────────────────────────────────
+const ebNew = () => ({ step: 1, route: 'A', started: today(), q: { E: [{ t: '', id: '' }, { t: '', id: '' }, { t: '', id: '' }], D: [{ t: '', id: '' }, { t: '', id: '' }, { t: '', id: '' }] }, mt: '', mnotes: '', m: [{ t: '', id: '' }, { t: '', id: '' }, { t: '', id: '' }], fresh: [], moments: 0 });
+function epStartFind() { EB.d = edDraftLoad() || ebNew(); EP.view = 'find'; EP.fin = null; renderEnergy(); window.scrollTo(0, 0); }
+function ebDiscard() { edDraftSave(null); EB.d = null; renderEnergy(); }
+const EB_STEPS = ['What comes to mind?', 'Remember a moment', 'What energised or drained me?', 'Look closer at each one'];
+const EB_EX = {
+  1: '<b>Things that give me energy:</b> A proper weekend hike with no phone signal<br><b>Things that give me energy:</b> Cooking a full meal from scratch for people I love<br><b>Things that drain my energy:</b> Status meetings that could have been an email<br><b>Things that drain my energy:</b> Saying yes to lead something without checking',
+  2: '<b>Did it give you energy, or drain it?</b> It gave me energy<br><b>What happened:</b> The Thursday workshop ran over but I came out buzzing. Time flew and I wasn’t watching the clock.',
+  3: '<b>What energised or drained me:</b> Preparing it with a colleague the day before<br><b>What energised or drained me:</b> A quiet person speaking up near the end<br><b>What energised or drained me:</b> Having no slides, just talking',
+  4: '<b>What causes this?</b> I can see it land. It feels like the point of the job, and it only happens when I am not rushing.<br><b>Which kind of energy?</b> Emotional, Spiritual<br><b>How does it help?</b> Lifts me<br><b>Related value:</b> Connective'
+};
+function ebEx(n) { return `<details style="margin-bottom:8px"><summary class="more-link" style="cursor:pointer">See a worked example</summary><div class="vp-help">${EB_EX[n]}</div></details>`; }
+function ebCommitQ(type, i) {
+  const d = EB.d, row = d.q[type][i], inp = document.getElementById('ebq_' + type + '_' + i); if (!inp) return;
+  const t = inp.value.trim().slice(0, 300); row.t = t;
+  if (t && !row.id) { const e = edNewItem(type === 'E' ? 'energiser' : 'drainer', t, { kind: 'quick', date: today() }); row.id = e.id; d.fresh.push(e.id); saveEnergisersDrainers(); }
+  else if (t && row.id) { const e = edById(row.id); if (e && e.description !== t) { e.description = t; edLog(e, 'Changed the description.'); saveEnergisersDrainers(); } }
+  edDraftSave(d);
+  if (t && i === d.q[type].length - 1 && d.q[type].length < 12) {
+    d.q[type].push({ t: '', id: '' }); edDraftSave(d);
+    const host = document.getElementById('ebq_' + type); if (host) host.insertAdjacentHTML('beforeend', ebQRow(type, d.q[type].length - 1));
+  }
+}
+const ebQRow = (type, i) => `<div class="vp-wrow"><input type="text" id="ebq_${type}_${i}" maxlength="300" placeholder="One line" value="${escapeHtml(EB.d.q[type][i].t)}" onchange="ebCommitQ('${type}',${i})"></div>`;
+function ebReadAll() {
+  const d = EB.d; if (!d) return;
+  ['E', 'D'].forEach(t => d.q[t].forEach((r, i) => { if (document.getElementById('ebq_' + t + '_' + i)) ebCommitQ(t, i); }));
+  d.m.forEach((r, i) => { if (document.getElementById('ebm_' + i)) ebCommitM(i); });
+  const n = document.getElementById('ebNotes'); if (n) d.mnotes = n.value;
+}
+function ebMLabel() { const w = (EB.d.mnotes || '').trim().split(/\s+/).filter(Boolean).slice(0, 6).join(' '); return w ? w.replace(/[.,;:!?]+$/, '') : 'a recent moment'; }
+function ebCommitM(i) {
+  const d = EB.d, row = d.m[i], inp = document.getElementById('ebm_' + i); if (!inp) return;
+  const t = inp.value.trim().slice(0, 300); row.t = t;
+  if (t && !row.id && d.mt) { const e = edNewItem(d.mt === 'E' ? 'energiser' : 'drainer', t, { kind: 'moment', label: ebMLabel(), date: today() }); row.id = e.id; d.fresh.push(e.id); saveEnergisersDrainers(); }
+  else if (t && row.id) { const e = edById(row.id); if (e && e.description !== t) { e.description = t; edLog(e, 'Changed the description.'); saveEnergisersDrainers(); } }
+  edDraftSave(d);
+}
+function ebMt(t) { ebReadAll(); EB.d.mt = t; edDraftSave(EB.d); renderEnergy(); }
+function ebReuse(id) { const d = EB.d, i = d.fresh.indexOf(id); if (i >= 0) d.fresh.splice(i, 1); else d.fresh.push(id); edDraftSave(d); renderEnergy(); }
+function ebGo(n, route) {
+  ebReadAll(); const d = EB.d; if (route) d.route = route;
+  d.step = Math.max(1, Math.min(4, n)); edDraftSave(d); renderEnergy(); window.scrollTo(0, 0);
+}
+function ebNextMoment() { ebReadAll(); const d = EB.d; d.moments++; d.mt = ''; d.mnotes = ''; d.m = [{ t: '', id: '' }, { t: '', id: '' }, { t: '', id: '' }]; d.route = 'B'; d.step = 2; edDraftSave(d); renderEnergy(); window.scrollTo(0, 0); }
+function ebFinish() {
+  ebReadAll(); const d = EB.d; const ids = [...new Set(d.q.E.concat(d.q.D, d.m).map(r => r.id).filter(Boolean).concat(d.fresh))];
+  EP.fin = ids; edDraftSave(null); EB.d = null; renderEnergy(); window.scrollTo(0, 0);
+}
+function ebSaveLater() { ebReadAll(); rhToast('Saved. Come back whenever you like.'); EP.view = 'overview'; renderEnergy(); }
+function ebSetF(id, f, val) { const e = edById(id); if (!e) return; if (f === 'cause') e.cause = String(val).slice(0, 400); else if (f === 'notes') e.notes = String(val); else if (f === 'importance') e.importance = val || null; e.updated = today(); saveEnergisersDrainers(); }
+function ebTog(id, f, k, el) {
+  const e = edById(id); if (!e) return; const arr = e[f] = Array.isArray(e[f]) ? e[f] : [];
+  const i = arr.indexOf(k); if (i >= 0) { arr.splice(i, 1); el.classList.remove('selected'); } else { arr.push(k); el.classList.add('selected'); }
+  e.updated = today(); saveEnergisersDrainers();
+}
+function ebCard(e) {
+  const isE = e.type === 'energiser', vals = VALUES.filter(v => !v.archived);
+  return `<div class="vp-quote"><div style="font-weight:500;margin-bottom:6px">${escapeHtml(e.description)}</div>
+    <label class="field-label">What causes this? <span style="font-weight:400;color:var(--text3)">(optional)</span></label><textarea rows="2" maxlength="400" oninput="ebSetF('${e.id}','cause',this.value)">${escapeHtml(e.cause || '')}</textarea><div class="vp-muted">First names or initials are fine. If you take your record to Claude, this is included.</div>
+    <label class="field-label" style="margin-top:8px">Which kind of energy?</label><div class="chip-row" style="margin:0">${ED_KINDS.map(k => `<span class="chip suggest ${(e.kinds || []).includes(k[0]) ? 'selected' : ''}" onclick="ebTog('${e.id}','kinds','${k[0]}',this)">${k[1]}</span>`).join('')}</div><div class="vp-muted">${ED_KINDS.map(k => `${k[1]}: ${k[2]}`).join(' · ')}</div>
+    ${isE ? `<label class="field-label" style="margin-top:8px">How does it help?</label><div class="chip-row" style="margin:0">${ED_LR.map(k => `<span class="chip suggest ${(e.lr || []).includes(k[0]) ? 'selected' : ''}" onclick="ebTog('${e.id}','lr','${k[0]}',this)">${k[1]}</span>`).join('')}</div>` : ''}
+    <details style="margin-top:8px"><summary class="more-link" style="cursor:pointer">More: values, notes, importance</summary><div style="margin-top:8px">
+      ${vals.length ? `<label class="field-label">Related value(s)</label><div class="chip-row" style="margin:0 0 8px">${vals.map(v => `<span class="chip suggest ${(e.valueIds || []).includes(v.id) ? 'selected' : ''}" onclick="ebTog('${e.id}','valueIds','${v.id}',this)">${escapeHtml(v.label)}</span>`).join('')}</div>` : ''}
+      <label class="field-label">Brief notes</label><input type="text" value="${escapeHtml(e.notes || '')}" oninput="ebSetF('${e.id}','notes',this.value)">
+      <label class="field-label" style="margin-top:8px">Importance</label><select onchange="ebSetF('${e.id}','importance',this.value)">${IMPORTANCE_LEVELS.map(l => `<option value="${l || ''}" ${(e.importance || null) === l ? 'selected' : ''}>${importanceLabel(l)}</option>`).join('')}</select></div></details></div>`;
+}
+function ebBody(n) {
+  const d = EB.d;
+  const nav = (back, next) => `<div class="vp-foot"><span>${back ? `<button class="btn btn-secondary" onclick="ebGo(${back})">Back</button>` : ''}</span><span style="display:flex;gap:6px;flex-wrap:wrap">${next}</span></div>`;
+  let h = '';
+  if (n === 1) {
+    h += `<div class="vp-soft" style="margin:0 0 8px;font-size:13.5px;color:var(--text2)"><b>An energiser</b> is something you do, someone you are with, or a situation you are in, that leaves you with more energy than you started with. <b>A drainer</b> is the same, but it leaves you with less energy.<div style="margin-top:6px;font-size:13px;color:var(--text2)">It is about how it affects you, not what it is, and it can change from one day to the next. It is not the same as enjoying something: something hard can energise you, and something pleasant can drain you. A drainer is not something you have to get rid of.</div></div>`
+      + `<div class="vp-si"><b>What gives you energy? What takes it away?</b> Jot down whatever comes to mind first, one line each. Use your own words and start with the sentence stems below.</div>${ebEx(1)}<div class="vp-si"><i>I come away buzzing after…   I feel flat when…</i></div>`
+      + `<div class="vp-si">If you are stuck, think about: what you do, who you are with, where you are, when, and the conditions (how much say you had, whether you could see the point, how rested you were).</div>`
+      + `<div class="two-col"><div><label class="field-label">Things that give me energy</label><div id="ebq_E">${d.q.E.map((r, i) => ebQRow('E', i)).join('')}</div></div><div><label class="field-label">Things that drain my energy</label><div id="ebq_D">${d.q.D.map((r, i) => ebQRow('D', i)).join('')}</div></div></div><div class="vp-muted">Aim for three to five of each. Each line saves as you go.</div>`
+      + nav(0, `<button class="btn btn-secondary" onclick="ebFinish()">Save and finish</button><button class="btn btn-secondary" onclick="ebGo(2,'B')">Dig deeper into a moment</button><button class="btn btn-primary" onclick="ebGo(4,'A')">Next: add a little detail</button>`);
+  } else if (n === 2) {
+    h += `<div class="vp-si"><b>Think of a recent moment when you noticed your energy change.</b> Your diary, messages and photos can help you remember.</div>${ebEx(2)}<div class="vp-si">Did it give you energy, or drain it?</div>`
+      + `<div class="chip-row"><button class="chip${d.mt === 'E' ? ' selected' : ''}" onclick="ebMt('E')">It gave me energy</button><button class="chip${d.mt === 'D' ? ' selected' : ''}" onclick="ebMt('D')">It drained my energy</button></div>`
+      + `<div class="vp-si" style="margin-top:10px">Write a few lines on what happened. How did you know? You may have noticed time flying, feeling lighter, or conversely that you were putting things off, or feeling tense.</div><label class="field-label">What happened <span style="font-weight:400;color:var(--text3)">(optional)</span></label><textarea id="ebNotes" rows="3" oninput="EB.d.mnotes=this.value;edDraftSave(EB.d)">${escapeHtml(d.mnotes || '')}</textarea><div class="vp-muted">A first name or initials is fine. If you take your record to Claude, this is included.</div>`
+      + (EB.err ? `<div class="vp-gcheck" style="margin-top:8px;color:var(--warm)">${escapeHtml(EB.err)}</div>` : '')
+      + nav(1, `<button class="btn btn-primary" onclick="ebStep3()">Next: what energised or drained me?</button>`);
+  } else if (n === 3) {
+    const type = d.mt === 'D' ? 'drainer' : 'energiser', existing = edAct(type);
+    h += `<div class="vp-si"><b>In that moment, what ${type === 'energiser' ? 'energised' : 'drained'} me?</b> A moment can hold more than one. Which parts gave you energy, or took it away? Write each as a situation, such as “explaining my work to someone who is interested”, not a label such as “being creative”.</div>${ebEx(3)}`
+      + `<div class="vp-si">Look out for the surprises: something that drains you even though you are good at it or energises you even though it is hard. Those tell you the most.</div>`
+      + (existing.length ? `<div class="vp-si">Is it already on your list? Tap it to add detail, and write a new line for anything else.</div><div class="chip-row">${existing.map(e => `<button class="chip${d.fresh.includes(e.id) ? ' selected' : ''}" onclick="ebReuse('${e.id}')">${escapeHtml(vpTrunc(e.description, 60))}</button>`).join('')}</div>` : '')
+      + `<div style="margin-top:8px">${d.m.map((r, i) => `<div class="vp-wrow"><input type="text" id="ebm_${i}" maxlength="300" placeholder="One line" value="${escapeHtml(r.t)}" onchange="ebCommitM(${i})"></div>`).join('')}</div><div class="vp-muted">Up to three.</div>`
+      + nav(2, `<button class="btn btn-primary" onclick="ebGo(4,'B')">Next: look closer at each one</button>`);
+  } else {
+    const items = d.fresh.map(edById).filter(Boolean), E = items.filter(e => e.type === 'energiser'), D = items.filter(e => e.type === 'drainer');
+    h += `<div class="vp-si"><b>Look closer at each energiser or drainer.</b> Add as much or as little as you like to each one. You can come back to this.</div><div class="vp-si">For each, think about the line you wrote and ask yourself: Who was there? Where were you? How much say did you have? Could you see the point of it? How rested were you?</div><div class="vp-si">Write a line or two on what made it give you energy, or drain it. Then tap the kinds of energy that fit, and any of your values it serves or goes against. Regarding each energiser only: does it lift you, restore you, or both?</div>${ebEx(4)}`
+      + (items.length ? (E.length ? `<div class="vp-sec2" style="margin-top:12px">Energisers</div>${E.map(ebCard).join('')}` : '') + (D.length ? `<div class="vp-sec2" style="margin-top:12px">Drainers</div>${D.map(ebCard).join('')}` : '') : '<div class="vp-muted">Nothing to add detail to yet. Go back and jot down a few lines first.</div>')
+      + nav(d.route === 'A' ? 1 : 3, `<button class="btn btn-secondary" onclick="ebNextMoment()">${d.route === 'A' ? 'Dig deeper into a moment' : 'Add another moment'}</button><button class="btn btn-primary" onclick="ebFinish()">Save and finish</button>`);
+  }
+  return h;
+}
+function ebStep3() {
+  ebReadAll(); if (!EB.d.mt) { EB.err = 'Choose whether it gave you energy or drained it.'; renderEnergy(); return; }
+  EB.err = ''; ebGo(3);
+}
+function ebSummary(n) {
+  const d = EB.d, q = t => d.q[t].map(r => r.t).filter(Boolean);
+  if (n === 1) return [q('E').slice(0, 2).join('; '), q('D').slice(0, 2).join('; ')].filter(Boolean).join(' · ');
+  if (n === 2) return d.mt ? (d.mt === 'E' ? 'It gave me energy' : 'It drained my energy') + (d.mnotes ? ': ' + vpTrunc(d.mnotes, 60) : '') : '';
+  if (n === 3) return d.m.map(r => r.t).filter(Boolean).slice(0, 3).join('; ');
+  return '';
+}
+function ebHtml() {
+  if (!EB.d) EB.d = edDraftLoad() || ebNew();
+  const d = EB.d;
+  let h = `<p style="font-size:14px;color:var(--text2);margin:0 0 .6rem">Start with what comes to mind. Then, if you like, look closer at a moment when your energy changed. You can stop and come back whenever you like.</p>`;
+  [1, 2, 3, 4].forEach(i => {
+    if (i === 1) h += `<div class="vp-part">Part 1: What comes to mind</div>`; if (i === 2) h += `<div class="vp-part">Part 2: Dig deeper into a moment</div>`; if (i === 4) h += `<div class="vp-part">Then, for either part: Look closer at each one</div>`;
+    const skipped = d.route === 'A' && (i === 2 || i === 3) && d.step === 4;
+    const st = i === d.step ? 'active' : (i < d.step && !skipped) ? 'done' : 'todo';
+    h += `<div class="vp-step ${st}"><div class="vp-sn">${st === 'done' ? '✓' : i}</div><div class="vp-st"><div class="vp-sh" ${st !== 'active' ? `style="cursor:pointer" onclick="ebGo(${i})"` : ''}>${EB_STEPS[i - 1]}${(i === 2 || i === 3) && st === 'todo' ? ' <span class="vp-muted">(optional)</span>' : ''}</div>${st === 'active' ? ebBody(i) : (st === 'done' ? `${ebSummary(i) ? `<div class="vp-sum">${escapeHtml(ebSummary(i))}</div>` : ''}<a href="#" class="more-link" onclick="ebGo(${i});return false">Edit</a>` : '')}</div></div>`;
+  });
+  return h + `<div class="vp-muted" style="margin-top:6px"><a href="#" class="more-link" onclick="ebSaveLater();return false">Save now, finish later</a></div>`;
+}
+function epFinHtml() {
+  const items = (EP.fin || []).map(edById).filter(Boolean), E = items.filter(e => e.type === 'energiser'), D = items.filter(e => e.type === 'drainer');
+  const list = L => L.length ? L.map(e => `<div style="font-size:13.5px;margin-bottom:3px">${escapeHtml(e.description)}</div>`).join('') : '<div class="vp-muted">None this time.</div>';
+  return `<div class="vp-fin"><div class="vp-sec2">Saved</div><p class="vp-si">Read it back:</p><div class="two-col"><div><div class="vp-sec2">Energisers</div>${list(E)}</div><div><div class="vp-sec2">Drainers</div>${list(D)}</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-secondary" onclick="EB.d=ebNew();EB.d.step=2;EB.d.route='B';edDraftSave(EB.d);EP.fin=null;renderEnergy()">Dig deeper into a moment</button><button class="btn btn-secondary" onclick="epGo('overview')">Go to the overview</button>${E.length || edAct('energiser').length ? `<button class="btn btn-primary" onclick="epGo('bring')">Bring the energy</button>` : ''}</div></div>`;
+}
+
+// ── Bring the energy (Apply) ───────────────────────────────────
+function epBringHtml() {
+  const b = EP.bring, isLow = b === 1;
+  const E = edAct('energiser'), D = edAct('drainer');
+  if (!E.length && !D.length) return `<div class="card"><p style="font-size:13.5px;color:var(--text2);margin:0 0 .75rem">Find your energisers and drainers first, and this card can use them.</p><button class="btn btn-primary" onclick="epStartFind()">Find yours</button></div>`;
+  const chipHtml = (e, grp) => `<span class="chip suggest" data-id="${e.id}" data-grp="${grp}" onclick="epPick(this)">${escapeHtml(e.description)}${(e.lr || []).length && e.type === 'energiser' ? ` <small style="opacity:.7;white-space:nowrap">· ${e.lr.map(k => edLrLabel(k).toLowerCase()).join(', ')}</small>` : ''}</span>`;
+  let h = `<div class="card" style="padding:1rem"><p style="margin:0 0 10px;font-size:14px;color:var(--text2)">Pick where you are starting from.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ${isLow ? 'btn-primary' : 'btn-secondary'}" onclick="EP.bring=1;renderEnergy()">I’m running low today</button><button class="btn ${!isLow ? 'btn-primary' : 'btn-secondary'}" onclick="EP.bring=2;renderEnergy()">Something’s coming up</button></div></div>`;
+  if (isLow) {
+    h += `<div class="card" style="padding:1rem"><div class="vp-sec2" style="margin-top:0">I’m running low today</div>
+      <label class="field-label">How is feeling low showing up today, and what might be behind it? <span style="font-weight:400;color:var(--text3)">(optional)</span></label>
+      <textarea id="epLowText" rows="3" maxlength="400" placeholder="For example: I keep putting things off, I snapped at someone, I slept badly.">${escapeHtml(EP.low || '')}</textarea>
+      <div class="vp-muted">A few words is plenty. This stays on this screen and is not saved unless you choose to save it as a Learning.</div>
+      <label class="field-label" style="margin-top:12px">Do you need a lift, or some rest?</label><div class="vp-muted" style="margin:0 0 4px">A lift is something that gives you a boost, such as a walk or a good conversation. Rest is something that lets you recover, such as quiet or sleep. Either, both or neither.</div>
+      <div class="chip-row" id="epLr"><span class="chip suggest" data-v="lifts" onclick="this.classList.toggle('selected');epBringRefresh()">A lift</span><span class="chip suggest" data-v="restores" onclick="this.classList.toggle('selected');epBringRefresh()">Some rest</span></div>
+      <label class="field-label" style="margin-top:12px">Which kind of energy feels lowest? <span style="font-weight:400;color:var(--text3)">(optional)</span></label>
+      <div class="chip-row" id="epKind">${ED_KINDS.map(k => `<span class="chip suggest" data-v="${k[0]}" onclick="this.classList.toggle('selected');epBringRefresh()">${k[1]}</span>`).join('')}</div>
+      ${D.length ? `<label class="field-label" style="margin-top:12px">Which of your drainers might be affecting you today?</label><div class="chip-row">${D.map(e => chipHtml(e, 'D')).join('')}</div>` : ''}
+      <label class="field-label" style="margin-top:12px">Here are things that give you energy. Tap one or two based on what you think is relevant today.</label><div id="epEn"></div><a href="#" class="more-link" id="epShowAll" onclick="EP.showAll=true;epBringRefresh();return false">Show all</a>`;
+  } else {
+    h += `<div class="card" style="padding:1rem"><div class="vp-sec2" style="margin-top:0">Something’s coming up</div>
+      <label class="field-label">What is coming up?</label><input type="text" id="epComing" maxlength="200" placeholder="A meeting, a conversation, a long day" value="${escapeHtml(EP.coming || '')}">
+      <label class="field-label" style="margin-top:12px">How do you feel about it? <span style="font-weight:400;color:var(--text3)">(optional)</span></label><div class="chip-row"><span class="chip suggest" onclick="this.classList.toggle('selected')">A bit worried</span><span class="chip suggest" onclick="this.classList.toggle('selected')">I want to bring good energy</span></div>
+      ${D.length ? `<label class="field-label" style="margin-top:12px">Which of your drainers might it touch?</label><div class="chip-row">${D.map(e => chipHtml(e, 'D')).join('')}</div>` : ''}
+      ${E.length ? `<label class="field-label" style="margin-top:12px">Which energisers could you bring with you?</label><div class="chip-row">${E.map(e => chipHtml(e, 'E')).join('')}</div>` : ''}`;
+  }
+  h += `<div id="epMoves" style="margin-top:10px"></div><div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary" onclick="epSaveMoves()">Save as actions</button>${isLow ? `<a class="more-link" href="#" onclick="epLowLearning();return false">Save what I wrote as a Learning</a>` : ''}</div>
+    <details style="margin-top:8px"><summary class="more-link" style="cursor:pointer">See a worked example</summary><div class="vp-help">${isLow ? '<b>How is feeling low showing up today?</b> I keep putting things off and I snapped at a colleague. I slept badly.<br><b>Do you need a lift, or some rest?</b> Some rest. <b>Which kind?</b> Mental.<br><b>Drainer:</b> Status meetings. <b>Energiser:</b> A proper weekend hike with no phone signal (lifts and restores).<br><b>Small move:</b> Twenty minutes outside at lunch, phone in my bag.' : '<b>What is coming up?</b> The quarterly planning day.<br><b>Might touch:</b> Status meetings.<br><b>Bring:</b> Cooking a full meal for people I love, the evening before.<br><b>Moves:</b> “Ask for the agenda in advance” and “Cook for friends on Thursday night.”'}</div></details></div>`;
+  return h;
+}
+function epBringRefresh() {
+  const host = document.getElementById('epEn'); if (!host) return;
+  const lr = [...document.querySelectorAll('#epLr .selected')].map(x => x.dataset.v), ks = [...document.querySelectorAll('#epKind .selected')].map(x => x.dataset.v);
+  const E = edAct('energiser'), any = lr.length || ks.length;
+  const match = e => (lr.length ? lr.some(k => (e.lr || []).includes(k)) : true) && (ks.length ? ks.some(k => (e.kinds || []).includes(k)) : true);
+  const shown = (EP.showAll || !any || !E.some(match)) ? E : E.filter(match);
+  const sel = [...document.querySelectorAll('#epMoves [data-ed]')].map(x => x.dataset.ed);
+  host.innerHTML = `<div class="chip-row" style="margin:0">${shown.map(e => `<span class="chip suggest ${sel.includes(e.id) ? 'selected' : (any && match(e) ? 'on-pref' : '')}" data-id="${e.id}" data-grp="E" onclick="epPick(this)">${escapeHtml(e.description)}${(e.lr || []).length ? ` <small style="opacity:.7;white-space:nowrap">· ${e.lr.map(k => edLrLabel(k).toLowerCase()).join(', ')}</small>` : ''}</span>`).join('')}</div>`;
+  const a = document.getElementById('epShowAll'); if (a) a.style.display = (any && !EP.showAll && E.some(match) && E.some(e => !match(e))) ? '' : 'none';
+}
+function epPick(el) {
+  el.classList.toggle('selected'); const id = el.dataset.id, host = document.getElementById('epMoves'), e = edById(id), rid = 'epm_' + id, ex = document.getElementById(rid);
+  if (el.classList.contains('selected')) { if (!ex && e) host.insertAdjacentHTML('beforeend', `<div class="vp-wrow" id="${rid}" data-ed="${id}" style="flex-direction:column;align-items:stretch"><span style="font-size:12.5px;color:var(--text2)">One small move for “${escapeHtml(e.description)}”</span><input type="text" maxlength="200" placeholder="One line"></div>`); }
+  else if (ex) ex.remove();
+}
+function epSaveMoves() {
+  const rows = [...document.querySelectorAll('#epMoves [data-ed]')].map(r => ({ id: r.dataset.ed, t: r.querySelector('input').value.trim() })).filter(x => x.t);
+  if (!rows.length) { rhToast('Nothing picked yet. Pick one or two to bring in.'); return; }
+  const acts = load(SK.actions);
+  rows.forEach(r => acts.push({ id: uid(), createdDate: today(), description: r.t, dueDate: '', completed: false, completedDate: null, context: 'Energisers & drainers', notes: '', valueIds: [], edId: r.id }));
+  save(SK.actions, acts); rhToast(rows.length + ' small move' + (rows.length > 1 ? 's' : '') + ' saved to Actions.');
+  document.querySelectorAll('#epMoves [data-ed]').forEach(x => x.remove()); document.querySelectorAll('.chip[data-grp].selected').forEach(c => c.classList.remove('selected'));
+}
+function epLowLearning() {
+  const t = (document.getElementById('epLowText') || {}).value || EP.low || ''; EP.low = t; EP.learnFor = '';
+  openAddLearning(); const c = document.getElementById('lnCat'); if (c) c.value = 'Energisers & drainers'; const d = document.getElementById('lnDesc'); if (d) d.value = t.trim();
+}
+
 function traitsPageHead(eyebrow, title, guideQ) {
   return `<div class="section-head">
       <div><div class="eyebrow">${eyebrow}</div><div class="section-title">${title}</div>
@@ -3925,9 +4304,6 @@ function renderStrengths() {
 function renderPersonality() {
   traitsMigrateOnce();
   document.getElementById('personality').innerHTML = traitsPageHead('Self-view', 'Personality & styles', 'How do I tend to show up, and how do I work best?') + traitCatsHtml(['personality','social-style','conflict-style','leadership-type']) + behaviouralCardHtml();
-}
-function renderEnergy() {
-  document.getElementById('energy').innerHTML = traitsPageHead('Self-view', 'Energisers & drainers', 'What gives me energy, and what takes it away?') + energisersCardHtml();
 }
 function renderLearnConnect() {
   document.getElementById('learnconnect').innerHTML = traitsPageHead('Learning', 'Learn & Connect', 'How do I like to learn and connect with other people?') +
@@ -6184,17 +6560,18 @@ const IMP_DEFS = {
   action:     { group:'Actions', fields:[{k:'text',label:'The step',kind:'area',max:400,primary:1},{k:'due',label:'Rough date',kind:'date',max:10}] },
   brightspot: { group:'Bright spots', fields:[{k:'text',label:'What happened',kind:'area',max:500,primary:1}] },
   value:      { group:'Values', fields:[{k:'label',label:'Value',kind:'text',max:80,primary:1},{k:'valueType',label:'Type',kind:'sel',opts:'valType',always:1},{k:'notes',label:'I value … because … (one sentence)',kind:'area',max:400},{k:'lost',label:'What would be lost if I could not live this value',kind:'area',max:400},{k:'more',label:'Why it matters to me',kind:'area',max:600},{k:'words',label:'How I show up (one word per line, optionally “Word: what it looks like on a best day”)',kind:'lines',max:400,lmax:240}] },
+  bestword:   { group:'Best-self words', fields:[{k:'label',label:'Word or short phrase',kind:'text',max:40,primary:1},{k:'x',label:'What it looks like on a best day (optional)',kind:'area',max:240}] },
   goal:       { group:'Goals', fields:[{k:'title',label:'Goal',kind:'text',max:160,primary:1},{k:'category',label:'Life area',kind:'sel',opts:'goalCat',always:1},{k:'goalType',label:'Type',kind:'sel',opts:'goalType',always:1},{k:'notes',label:'Notes',kind:'area',max:500},{k:'subgoals',label:'Sub-goals (one per line)',kind:'lines'}] },
   subgoal:    { group:'Goals', fields:[{k:'title',label:'Sub-goal',kind:'text',max:160,primary:1},{k:'parent',label:'Add to which goal?',kind:'sel',opts:'parentGoal',always:1}] },
   habit:      { group:'Habits', fields:[{k:'label',label:'The habit',kind:'area',max:300,primary:1},{k:'cue',label:'When and where',kind:'text',max:200},{k:'why',label:'Outcome',kind:'text',max:300},{k:'steps',label:'The steps',kind:'area',max:500},{k:'target',label:'SMART goal and target',kind:'text',max:200},{k:'trigger',label:'Activity trigger',kind:'text',max:200},{k:'smallest',label:'Smaller steps',kind:'text',max:200},{k:'anchor',label:'Piggyback activity',kind:'text',max:200},{k:'reward',label:'Reward',kind:'text',max:200},{k:'supporter',label:'Support',kind:'text',max:200},{k:'howKnow',label:'Signs it’s working',kind:'text',max:200}] },
   trait:      { group:'Strengths, saboteurs, personality & styles', fields:[{k:'category',label:'Which list',kind:'sel',opts:'traitCat',always:1},{k:'label',label:'Name',kind:'text',max:80,primary:1},{k:'notes',label:'Note',kind:'area',max:400}] },
-  energiser:  { group:'Energisers & Drainers', fields:[{k:'text',label:'An energiser: what gives you energy',kind:'area',max:300,primary:1},{k:'cause',label:'What causes this?',kind:'area',max:400},{k:'kinds',label:'Kind of energy (physical, emotional, mental, spiritual)',kind:'text',max:80},{k:'notes',label:'Notes',kind:'area',max:300}] },
+  energiser:  { group:'Energisers & Drainers', fields:[{k:'text',label:'An energiser: what gives you energy',kind:'area',max:300,primary:1},{k:'cause',label:'What causes this?',kind:'area',max:400},{k:'kinds',label:'Kind of energy (physical, emotional, mental, spiritual)',kind:'text',max:80},{k:'lr',label:'Lifts me or restores me (energisers only)',kind:'text',max:40},{k:'notes',label:'Notes',kind:'area',max:300}] },
   drainer:    { group:'Energisers & Drainers', fields:[{k:'text',label:'A drainer: what takes your energy',kind:'area',max:300,primary:1},{k:'cause',label:'What causes this?',kind:'area',max:400},{k:'kinds',label:'Kind of energy (physical, emotional, mental, spiritual)',kind:'text',max:80},{k:'notes',label:'Notes',kind:'area',max:300}] },
   behavioural:{ group:'Behavioural profile', fields:[{k:'field',label:'Which part',kind:'sel',opts:'behav',always:1},{k:'text',label:'What to record',kind:'area',max:500,primary:1}] },
   note:       { group:'Notes to add to things you already have', fields:[{k:'on',label:'On a',kind:'sel',opts:'noteOn',always:1},{k:'target',label:'Which one (its name)',kind:'text',max:300,always:1},{k:'text',label:'Note to add',kind:'area',max:500,primary:1}] },
   scratchpad: { group:'Scratchpad', fields:[{k:'text',label:'Thought',kind:'area',max:500,primary:1}] },
 };
-const IMP_GROUP_ORDER = ['Learnings','Actions','Bright spots','Values','Goals','Habits','Strengths, saboteurs, personality & styles','Energisers & Drainers','Behavioural profile','Notes to add to things you already have','Scratchpad'];
+const IMP_GROUP_ORDER = ['Learnings','Actions','Bright spots','Values','Best-self words','Goals','Habits','Strengths, saboteurs, personality & styles','Energisers & Drainers','Behavioural profile','Notes to add to things you already have','Scratchpad'];
 let IMP = { source:'own', depth:'standard', explain:'', include:true, listRecent:true, hideDup:false, summary:'', items:[], tag:'' };
 
 // ── Short codes for existing items, e.g. [G-k3f9a]. Worked out from each item's id, so they stay the same
@@ -6229,7 +6606,7 @@ function impParseWords(lines) {
     const t = String(l || '').trim(); if (!t) return null;
     const m = t.match(/^([^:\u2013\u2014]{1,40}?)\s*(?::|\s[\u2013\u2014-]\s)\s*(.+)$/);
     return m ? { w: m[1].trim(), x: m[2].trim() } : { w: t.slice(0, 40), x: '' };
-  }).filter(Boolean).slice(0, 4);
+  }).filter(Boolean).slice(0, 8);
 }
 function impNorm(s) { return String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
 function impTokens(s) {
@@ -6260,6 +6637,7 @@ function impExistingBlock() {
   const traitsByCat = IMP_TRAIT_CATS.map(c => { const cat = TRAIT_CATEGORIES.find(x => x.id === c); const ts = TRAITS.filter(t => t.category === c && t.label); return ts.length ? '- ' + cat.label + ': ' + ts.slice(0, 20).map(t => '[' + impCode('Q', t.id) + '] ' + impTrunc(t.label, 80)).join(', ') : ''; }).filter(Boolean);
   const parts = [
     C('My values', 'V'),
+    (allBestWords().length ? 'My best-self words (the words I use for how I show up at my best):\n' + allBestWords().slice(0, 60).map(w => '- ' + impTrunc(w.w, 60)).join('\n') : ''),
     goals,
     L('My habits', load(SK.habits).filter(habitIsActive).map(h => h.label)),
     L('My skills', SKILLS.map(s => s.label)),
@@ -6320,12 +6698,13 @@ function buildImportPrompt() {
   L.push('- learning: text, category (one of: ' + LEARNING_CATEGORIES.join(' | ') + '), goal, values');
   L.push('- action: text, due, goal, values (small steps I could take)');
   L.push('- brightspot: text, value, goal (a moment when I lived one of my values)');
-  L.push('- value: label (a word or short phrase), valueType ("intrinsic" if it comes from me, "extrinsic" if it is about others), notes (one sentence in the form "I value … because …", where the because is about the effect on people or on something I care about, not "I am good at it"), more (optional: what it means to me and why it matters, as "What it means to me: …" then "Why it matters: …"), words (optional list of up to 4 words for how I show up when I am living this value at my best; each is either just the word or "Word: what that looks like on a best day"). Only include more and words if my notes say so; never invent them');
+  L.push('- value: label (a word or short phrase), valueType ("intrinsic" if it comes from me, "extrinsic" if it is about others), notes (one sentence in the form "I value … because …", where the because is about the effect on people or on something I care about, not "I am good at it"), lost (optional: what would be lost, for me and for other people, if I could not live this value, in a sentence or two), more (optional: why it matters to me, in my own words), words (optional list of up to 8 words for how I show up when I am living this value at my best; each is either just the word or "Word: what that looks like on a best day"). Only include lost, more and words if my notes say so; never invent them');
+  L.push('- bestword: label (one word or a short phrase for how I come across or show up when I am at my best), x (optional: what it looks like), value (optional: the code of one of my values it belongs to). Use this for words about how I am at my best that are not a whole value. Do not repeat words I already have (listed below).');
   L.push('- goal: title, category (one of: ' + GOAL_CATEGORIES.join(' | ') + '), goalType (' + GOAL_TYPES.join(' | ') + '), notes, values, subgoals (a list of short strings)');
   L.push('- subgoal: title, goal (the code of one of my existing goals)');
   L.push('- habit: label, cue, why, steps, target, trigger, smallest, anchor, reward, supporter, howKnow, values, goals');
   L.push('- trait: category (one of: ' + IMP_TRAIT_CATS.join(' | ') + '), label, notes');
-  L.push('- energiser: text, cause (what makes it give me energy, only if the notes say), kinds (any of: physical | emotional | mental | spiritual, only if clear), notes, values (something that gives me energy)');
+  L.push('- energiser: text, cause (what makes it give me energy, only if the notes say), kinds (any of: physical | emotional | mental | spiritual, only if clear), lr (lifts and/or restores: "lifts" if it gives me a boost, "restores" if it lets me recover; only if clear), notes, values (something that gives me energy)');
   L.push('- drainer: text, cause (what makes it take my energy, only if the notes say), kinds (any of: physical | emotional | mental | spiritual, only if clear), notes, values (something that takes my energy)');
   L.push('- behavioural: field (one of: ' + BEHAVIOURAL_FIELDS.map(f => f.id).join(' | ') + '), text');
   L.push('- note: on (value | goal | trait | energiser | drainer), target (the code of the existing item), text');
@@ -6456,7 +6835,7 @@ function impList(v, n, max) { return (Array.isArray(v) ? v : (typeof v === 'stri
 function impNormalise(p) {
   if (!p || typeof p !== 'object') return null;
   let type = String(p.type || '').toLowerCase().replace(/[^a-z]/g, '');
-  const alias = { learning:'learning', action:'action', brightspot:'brightspot', value:'value', goal:'goal', subgoal:'subgoal', habit:'habit', trait:'trait', quality:'trait', energiser:'energiser', energizer:'energiser', drainer:'drainer', behavioural:'behavioural', behavioral:'behavioural', note:'note', scratchpad:'scratchpad' };
+  const alias = { learning:'learning', action:'action', brightspot:'brightspot', bestword:'bestword', bestselfword:'bestword', value:'value', goal:'goal', subgoal:'subgoal', habit:'habit', trait:'trait', quality:'trait', energiser:'energiser', energizer:'energiser', drainer:'drainer', behavioural:'behavioural', behavioral:'behavioural', note:'note', scratchpad:'scratchpad' };
   type = alias[type]; if (!type) return null;
   const def = IMP_DEFS[type];
   const it = { pid: 'p' + uid(), type, evidence: rmStr(p.evidence, 240), why: rmStr(p.why, 240),
@@ -6466,7 +6845,7 @@ function impNormalise(p) {
     if (f.kind === 'lines') {
       let src = p[f.k];
       if (f.k === 'words' && Array.isArray(src)) src = src.map(x => (x && typeof x === 'object') ? ((x.word || x.w || x.label || '') + ((x.looks || x.x || x.description || x.text) ? ': ' + (x.looks || x.x || x.description || x.text) : '')) : x);
-      it[f.k] = impList(src, f.k === 'words' ? 4 : 6, f.lmax || 160);
+      it[f.k] = impList(src, f.k === 'words' ? 8 : 6, f.lmax || 160);
     }
     else if (f.k === 'parent') it.parent = '';
     else it[f.k] = rmStr(p[f.k], f.max || 100);
@@ -6542,6 +6921,9 @@ function impCorpus() {
   load(SK.brightSpots).forEach(x => add('Bright spots', x.description));
   load(SK.scratchpad).forEach(x => add('Scratchpad', x.text));
   VALUES.forEach(v => { add('Values', v.label, { noteOn: 'value', id: v.id }); add('Values', v.notes, { noteOn: 'value', id: v.id, label: v.label }); (Array.isArray(v.words) ? v.words : []).forEach(w => add('Values', w && w.w, { noteOn: 'value', id: v.id, label: v.label })); });
+  VALUES.forEach(v => { add('Values', v.lost, { noteOn: 'value', id: v.id, label: v.label }); add('Values', valWhyText(v), { noteOn: 'value', id: v.id, label: v.label }); });
+  VALUES.forEach(v => valueWords(v).forEach(w => add('Best-self words', w.w)));
+  bwLoad().forEach(w => add('Best-self words', w.w));
   GOALS.forEach(g => { add('Goals', g.title, { noteOn: 'goal', id: g.id }); add('Goals', g.notes, { noteOn: 'goal', id: g.id, label: g.title }); (g.subGoals || []).forEach(sg => add('Sub-goals of “' + impTrunc(g.title, 40) + '”', sg.title)); });
   load(SK.habits).forEach(h => { add('Habits', h.label); add('Habits', h.why); add('Habits', h.steps); });
   TRAITS.forEach(t => { add('Strengths, saboteurs, personality & styles', t.label, { noteOn: 'trait', id: t.id }); add('Strengths, saboteurs, personality & styles', t.notes, { noteOn: 'trait', id: t.id, label: t.label }); });
@@ -6564,14 +6946,14 @@ function impLevel(aNorm, aStems, b) {
   if ((over >= 0.6 && both >= 3) || (jac >= 0.45 && both >= 3)) return 'similar';
   return '';
 }
-const IMP_TYPE_WHERE = { learning:['Learnings'], action:['Actions'], brightspot:['Bright spots'], value:['Values'], goal:['Goals'], subgoal:['Goals'], habit:['Habits'], trait:['Strengths, saboteurs, personality & styles'], energiser:['Energisers'], drainer:['Drainers'], scratchpad:['Scratchpad'], behavioural:['Behavioural profile'] };
+const IMP_TYPE_WHERE = { learning:['Learnings'], action:['Actions'], brightspot:['Bright spots'], value:['Values'], bestword:['Best-self words'], goal:['Goals'], subgoal:['Goals'], habit:['Habits'], trait:['Strengths, saboteurs, personality & styles'], energiser:['Energisers'], drainer:['Drainers'], scratchpad:['Scratchpad'], behavioural:['Behavioural profile'] };
 function impDuplicate(it) {
   const q = it.type === 'subgoal' ? it.title : (it.text || it.label || it.title || '');
   const qNorm = impNorm(q); if (!qNorm) return null;
   const qStems = new Set(impStems(q));
   const corpus = IMP.corpus || (IMP.corpus = impCorpus());
   const home = IMP_TYPE_WHERE[it.type] || [];
-  const short = qStems.size < 5 && ['value','goal','subgoal','habit','trait','energiser','drainer'].includes(it.type);
+  const short = qStems.size < 5 && ['value','bestword','goal','subgoal','habit','trait','energiser','drainer'].includes(it.type);
   let best = null;
   corpus.forEach(b => {
     // a short label (a value, a quality) is only compared with its own kind; a sentence is compared with everything
@@ -6668,7 +7050,7 @@ function impReadItem(it) {
   const o = Object.assign({}, it);
   IMP_DEFS[it.type].fields.forEach(f => {
     const el = document.getElementById('imp_' + it.pid + '_' + f.k); if (!el) return;
-    o[f.k] = f.kind === 'lines' ? el.value.split('\n').map(x => rmStr(x, f.lmax || 160)).filter(Boolean).slice(0, f.k === 'words' ? 4 : 6) : rmStr(el.value, f.max || 160);
+    o[f.k] = f.kind === 'lines' ? el.value.split('\n').map(x => rmStr(x, f.lmax || 160)).filter(Boolean).slice(0, f.k === 'words' ? 8 : 6) : rmStr(el.value, f.max || 160);
   });
   const dd = document.getElementById('impdup_' + it.pid); o.dupChoice = dd ? dd.value : 'add';
   return o;
@@ -6698,9 +7080,9 @@ function impApply() {
   const TN = () => tnotes || (tnotes = load(SK.traitNotes));
   const appendNote = (it, on, id, text) => {
     const line = text + ' (' + batch.tag + ')';
-    if (on === 'value') { const v = VALUES.find(x => x.id === id); if (!v) return false; v.notes = v.notes ? v.notes + '\n' + line : line; (v.importNotes = v.importNotes || []).push({ date: today(), source: batch.tag, text }); ref('append', id, { on, text: line }); return true; }
+    if (on === 'value') { const v = VALUES.find(x => x.id === id); if (!v) return false; v.notes = v.notes ? v.notes + '\n' + line : line; (v.importNotes = v.importNotes || []).push({ date: today(), source: batch.tag, text }); ref('append', id, { on, text: line, raw: text }); return true; }
     if (on === 'goal') { const g = findGoal(id); if (!g) return false; g.notes = g.notes ? g.notes + '\n' + line : line; ref('append', id, { on, text: line }); return true; }
-    if (on === 'energiser' || on === 'drainer') { const e = ENERGISERS_DRAINERS.find(x => x.id === id); if (!e) return false; e.notes = e.notes ? e.notes + '\n' + line : line; ref('append', id, { on: 'ed', text: line }); return true; }
+    if (on === 'energiser' || on === 'drainer') { const e = ENERGISERS_DRAINERS.find(x => x.id === id); if (!e) return false; e.notes = e.notes ? e.notes + '\n' + line : line; (e.importNotes = e.importNotes || []).push({ date: today(), source: batch.tag, text }); ref('append', id, { on: 'ed', text: line, raw: text }); return true; }
     if (on === 'trait') { const n = stamp({ id: uid(), traitId: id, date: today(), note: text }); TN().push(n); ref('traitnote', n.id); return true; }
     return false;
   };
@@ -6731,13 +7113,21 @@ function impApply() {
       case 'habit': {
         const o = stamp({ id: uid(), createdDate: today(), sourceType: '', sourceId: '', label: it.label, cue: it.cue || '', status: 'experimenting', why: it.why || '', steps: it.steps || '', trigger: it.trigger || '', smallest: it.smallest || '', anchor: it.anchor || '', target: it.target || '', reward: it.reward || '', supporter: it.supporter || '', phaseNow: '', phaseNext: '', howKnow: it.howKnow || '', reviewDate: '', importance: null, valueIds: res.valueIds, goalIds: res.goalIds.length ? res.goalIds : (res.goalId ? [res.goalId] : []), dims: [], shareWithPartner: false });
         HB().push(o); ref('habit', o.id); bump(grp); break; }
+      case 'bestword': {
+        const nm = String(it.label || '').trim().slice(0, 40); if (!nm) break;
+        const k = nm.toLowerCase();
+        if (allBestWords().some(w => w.w.toLowerCase() === k)) { skipped.push(nm + ' (already one of your words)'); break; }
+        const v0 = res.valueIds[0] ? VALUES.find(x => x.id === res.valueIds[0]) : null;
+        if (v0 && valueWords(v0).length < 8) { v0.words = valueWords(v0).concat({ w: nm, x: it.x || '' }); valLog(v0, 'Added the word ' + nm + ' (import).'); ref('bword', v0.id, { w: nm, where: 'value' }); }
+        else { bwSave(bwLoad().concat(stamp({ w: nm, x: it.x || '' }))); ref('bword', nm, { w: nm, where: 'bw' }); }
+        bump(grp); break; }
       case 'trait': {
         if (TRAITS.some(t => t.category === it.category && impNorm(t.label) === impNorm(it.label))) { skipped.push(it.label + ' (already on your list)'); break; }
         const o = stamp({ id: 'tr_' + uid(), category: it.category, label: it.label, notes: it.notes || '', importance: null }); TRAITS.push(o); ref('trait', o.id);
         if (it.notes) { const n = stamp({ id: uid(), traitId: o.id, date: today(), note: it.notes }); TN().push(n); ref('traitnote', n.id); }
         bump(grp); break; }
       case 'energiser': case 'drainer': {
-        const o = stamp({ id: 'ed_' + uid(), type: it.type, description: it.text, valueIds: res.valueIds, cause: it.cause || '', kinds: edCleanKinds(String(it.kinds || '').toLowerCase().split(/[^a-z]+/)), notes: it.notes || '', importance: null, sourceLearningId: null, date: today() }); ENERGISERS_DRAINERS.push(o); ref('ed', o.id); bump(grp); break; }
+        const o = stamp({ id: 'ed_' + uid(), type: it.type, description: it.text, valueIds: res.valueIds, cause: it.cause || '', kinds: edCleanKinds(String(it.kinds || '').toLowerCase().split(/[^a-z]+/)), lr: it.type === 'energiser' ? ED_LR.map(k => k[0]).filter(k => String(it.lr || '').toLowerCase().includes(k.slice(0, 4))) : [], notes: it.notes || '', importance: null, sourceLearningId: null, date: today(), updated: today(), origin: { kind: 'import', date: today() }, history: [{ date: today(), text: 'First added, from an import (' + batch.tag + ').' }] }); ENERGISERS_DRAINERS.push(o); ref('ed', o.id); bump(grp); break; }
       case 'behavioural': {
         const before = BEHAVIOURAL[it.field] || ''; const line = it.text + ' (' + batch.tag + ')';
         const after = before ? before + '\n' + line : line;
@@ -6764,7 +7154,7 @@ function impApply() {
   const rows = Object.keys(batch.counts).map(g => `<li>${escapeHtml(g)}: ${batch.counts[g]}</li>`).join('');
   openModal('Added to your log', total ? `<p style="font-size:14px;margin-bottom:.5rem">${total} item${total === 1 ? '' : 's'} added, each marked “${escapeHtml(batch.tag)}”.</p><ul style="margin:0 0 .75rem 1.1rem;font-size:13px">${rows}</ul>
       ${skipped.length ? `<p style="font-size:13px;color:var(--text2)">Not added:</p><ul style="margin:0 0 .75rem 1.1rem;font-size:13px;color:var(--text2)">${skipped.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>` : ''}
-      <p style="font-size:12px;color:var(--text3)">Changed your mind? You can remove everything from this import at any point under “Import from notes or documents” on Snapshot.</p>`
+      <p style="font-size:12px;color:var(--text3)">Changed your mind? You can remove everything from this import at any point under “Import from notes or documents” on On-demand snapshots.</p>`
     : `<p style="font-size:14px">Nothing was added.</p>${skipped.length ? `<ul style="margin:0 0 .75rem 1.1rem;font-size:13px">${skipped.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>` : ''}`,
     `<button class="btn btn-secondary" onclick="closeModal(); renderView(currentView)">Close</button>${total ? `<button class="btn btn-danger" onclick="impUndo('${batch.id}', true)">Remove everything from this import</button>` : ''}`);
 }
@@ -6791,10 +7181,12 @@ function impUndo(batchId, fromResult) {
   b.refs.filter(r => r.t === 'append').forEach(r => {
     const tgt = r.on === 'value' ? VALUES.find(x => x.id === r.id) : r.on === 'goal' ? findGoal(r.id) : ENERGISERS_DRAINERS.find(x => x.id === r.id);
     if (tgt) tgt.notes = strip(tgt.notes, r.text);
+    if (tgt && (r.on === 'value' || r.on === 'ed') && Array.isArray(tgt.importNotes)) tgt.importNotes = tgt.importNotes.filter(n => !(n.text === r.raw && n.source === b.tag));
   });
   b.refs.filter(r => r.t === 'behav').forEach(r => { if (BEHAVIOURAL[r.id] === r.after) BEHAVIOURAL[r.id] = r.before; else BEHAVIOURAL[r.id] = strip(BEHAVIOURAL[r.id], r.line); });
   b.refs.filter(r => r.t === 'subgoal').forEach(r => { const g = findGoal(r.goalId); if (g) g.subGoals = (g.subGoals || []).filter(s => s.id !== r.id); });
   const gs = new Set(ids('goal')); if (gs.size) GOALS = GOALS.filter(g => !gs.has(g.id));
+  b.refs.filter(r => r.t === 'bword').forEach(r => { const k = String(r.w).toLowerCase(); if (r.where === 'value') { const v = VALUES.find(x => x.id === r.id); if (v) v.words = valueWords(v).filter(w => w.w.toLowerCase() !== k); } else bwSave(bwLoad().filter(w => w.w.toLowerCase() !== k)); });
   const vs = new Set(ids('value')); if (vs.size) VALUES = VALUES.filter(v => !vs.has(v.id));
   const ts = new Set(ids('trait')); if (ts.size) { TRAITS = TRAITS.filter(t => !ts.has(t.id)); save(SK.traitNotes, load(SK.traitNotes).filter(n => !ts.has(n.traitId))); }
   const es = new Set(ids('ed')); if (es.size) ENERGISERS_DRAINERS = ENERGISERS_DRAINERS.filter(e => !es.has(e.id));
@@ -6807,7 +7199,7 @@ function impUndo(batchId, fromResult) {
 function importTagHtml(o) {
   if (!o || !o.importBatch) return '';
   const recent = o.importDate && (Date.now() - new Date(o.importDate).getTime()) < 7 * 86400000;
-  return `<span class="tag" title="Added by an import. You can remove an import under Snapshot." style="${recent ? 'background:#e6f0e1;color:#2f4a28' : ''}">${recent ? 'New · ' : ''}${escapeHtml(o.importSource || 'Imported')}</span>`;
+  return `<span class="tag" title="Added by an import. You can remove an import under On-demand snapshots." style="${recent ? 'background:#e6f0e1;color:#2f4a28' : ''}">${recent ? 'New · ' : ''}${escapeHtml(o.importSource || 'Imported')}</span>`;
 }
 
 function scratchpadAdd(text) {
@@ -7141,7 +7533,7 @@ function chStageBody(c) {
     const shortT = CH_TYPES.filter(t => t.short || (c.reasons || []).some(r => r.type === t.id)), moreT = CH_TYPES.filter(t => !shortT.includes(t));
     const more = moreT.map(chReasonBlock).join('') + chQ('What does it cost you to leave it as it is?', '', 'cost', 2, '') + chQ('Is there anything you gain or protect by it staying as it is?', 'It is fine to skip this. Sometimes part of us values the way things are.', 'protect', 2, '');
     return `<p style="font-size:13px;color:var(--text2)">Add as many one-line reasons as you like. Skip any that do not fit. Mark each as in your control, something you can influence, or out of your hands.</p>`
-      + shortT.map(chReasonBlock).join('') + chMoreWrap(moreT.length + 2, more);
+      + shortT.map(chReasonBlock).join('') + chMoreWrap(moreT.length + 2, more) + chDrainBlock(c);
   }
   if (s === 3) {
     const rs = c.reasons || [];
@@ -7164,7 +7556,7 @@ function chStageBody(c) {
       return `<div class="card" style="margin-bottom:.75rem"><div style="font-weight:500;margin-bottom:.4rem">${i + 1}. ${escapeHtml(r.text)}</div>
         ${chOptHtml(c, r.id)}${f('What is the smallest step you could take this week?', 'smallest', 2)}
         ${moreOpen ? `<div style="padding-left:.75rem;border-left:2px solid var(--border)">${more}</div>` : ''}</div>`;
-    }).join('') + chNoticeHtml(c) + `<div><button class="btn btn-secondary btn-sm" onclick="chToggleMore()">${CH.more[CH.stage] ? 'Show fewer questions' : 'Show 4 more questions for each'}</button></div>`;
+    }).join('') + chNoticeHtml(c) + chEnergiserBlock(c) + `<div><button class="btn btn-secondary btn-sm" onclick="chToggleMore()">${CH.more[CH.stage] ? 'Show fewer questions' : 'Show 4 more questions for each'}</button></div>`;
   }
   if (s === 5) {
     const sab = TRAITS.filter(x => x.category === 'saboteurs').slice(0, 5).map(x => x.label).filter(Boolean);
@@ -7175,7 +7567,7 @@ function chStageBody(c) {
   // 6
   return `<p style="font-size:13px;color:var(--text2);margin-bottom:.5rem">This builds a prompt for Claude from what you wrote, plus your Snapshot. Paste it into a Claude chat. Claude replies in plain language and ends with suggestions you can bring back here, where you tick only what you want. <strong>B&amp;B never sees the chat.</strong></p>
     <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:.5rem;cursor:pointer"><input type="checkbox" ${CH.patterns ? 'checked' : ''} onchange="CH.patterns=this.checked;chRender()" style="margin-top:3px"><span>Ask Claude where my patterns (qualities, styles, saboteurs, energisers, drainers) may be showing up. <span style="color:var(--text3)">Includes everything you have recorded in Qualities &amp; Styles.</span></span></label>
-    ${chLensAny(c) ? `<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:.5rem;cursor:pointer"><input type="checkbox" ${CH.vl !== false ? 'checked' : ''} onchange="CH.vl=this.checked;chRender()" style="margin-top:3px"><span>Include how my options sit with my values.</span></label>` : ''}
+    ${chLensAny(c) ? `<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:.5rem;cursor:pointer"><input type="checkbox" ${CH.vl !== false ? 'checked' : ''} onchange="CH.vl=this.checked;chRender()" style="margin-top:3px"><span>Include how my options sit with my values and my energy.</span></label>` : ''}
     <textarea id="chPromptText" readonly style="width:100%;height:280px;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.5">${escapeHtml(chPromptText(c))}</textarea>
     <p style="font-size:12px;color:var(--text3);margin-top:.4rem">Your answers may name other people. Remove anything you would rather Claude did not see before you paste.</p>`;
 }
@@ -7223,12 +7615,14 @@ function chPromptText(c) {
   if ((c.others || '').trim()) { L.push(''); L.push('WHO ELSE IS INVOLVED'); L.push(c.others.trim()); }
   const rs = c.reasons || [];
   if (rs.length) { L.push(''); L.push('WHY I FIND IT HARD'); CH_TYPES.forEach(t => { const x = rs.filter(r => r.type === t.id); if (x.length) { L.push(t.label + ':'); x.forEach(r => L.push('- ' + r.text + (r.ctl ? ' (' + ctlTxt(r.ctl).toLowerCase() + ')' : ''))); } }); }
+  { const dr = (c.edDrainers || []).map(edById).filter(Boolean); if (dr.length && CH.vl !== false) { L.push(''); L.push('DRAINERS THIS CHALLENGE TOUCHES (from my own list)'); dr.forEach(e => L.push('- ' + e.description + (e.cause ? ' (what causes it: ' + e.cause.replace(/\n+/g, ' ') + ')' : ''))); } }
   if ((c.cost || '').trim()) { L.push(''); L.push('WHAT IT COSTS ME TO LEAVE IT AS IT IS'); L.push(c.cost.trim()); }
   if ((c.protect || '').trim()) { L.push(''); L.push('WHAT I MAY GAIN OR PROTECT BY LEAVING IT'); L.push(c.protect.trim()); }
   const top = (c.top || []).map(id => rs.find(r => r.id === id)).filter(Boolean);
   if (top.length) { L.push(''); L.push('THE REASONS I THINK MATTER MOST (and what I have thought of so far)');
     top.forEach((r, i) => { const o = (c.opts || {})[r.id] || {}; L.push((i + 1) + '. ' + r.text);
-      [['options', 'Options I can see'], ['smallest', 'Smallest step I could take this week'], ['friend', 'What I would tell a friend'], ['before', 'Something similar I have handled before'], ['obstacles', 'What might get in the way'], ['helpers', 'Who could help']].forEach(([k, lab]) => { if ((o[k] || '').trim()) L.push('   ' + lab + ': ' + o[k].trim().replace(/\n+/g, ' ')); }); if (CH.vl !== false) chLensLines(o).forEach(x => L.push(x)); }); if (CH.vl !== false && (c.valueNotice || '').trim()) L.push('A value I would not want to give up (my own note): ' + c.valueNotice.trim().replace(/\n+/g, ' ')); }
+      [['options', 'Options I can see'], ['smallest', 'Smallest step I could take this week'], ['friend', 'What I would tell a friend'], ['before', 'Something similar I have handled before'], ['obstacles', 'What might get in the way'], ['helpers', 'Who could help']].forEach(([k, lab]) => { if ((o[k] || '').trim()) L.push('   ' + lab + ': ' + o[k].trim().replace(/\n+/g, ' ')); }); if (CH.vl !== false) chLensLines(o).forEach(x => L.push(x)); if (CH.vl !== false) (o.optionList || []).forEach(x => { if (x.en !== undefined) L.push('   How “' + x.t.trim().replace(/\s+/g, ' ') + '” sits with my energy: ' + ({ 1: 'it would give me energy', '-1': 'it would take my energy', 0: 'I am not sure' })[x.en] + '.'); }); }); if (CH.vl !== false && (c.valueNotice || '').trim()) L.push('A value I would not want to give up (my own note): ' + c.valueNotice.trim().replace(/\n+/g, ' ')); }
+  { const en = (c.edEnergisers || []).map(edById).filter(Boolean); if (en.length && CH.vl !== false) { L.push(''); L.push('ENERGISERS I COULD BRING IN TO MAKE THIS EASIER (from my own list)'); en.forEach(e => L.push('- ' + e.description + ((e.lr || []).length ? ' (' + e.lr.map(k => k === 'lifts' ? 'lifts me' : 'restores me').join(' and ') + ')' : ''))); } }
   if ((c.patternsNote || '').trim()) { L.push(''); L.push('PATTERNS I THINK MIGHT SHOW UP'); L.push(c.patternsNote.trim()); }
   L.push(''); L.push('WHAT I WOULD LIKE YOU TO DO');
   L.push('Reply in plain, warm, practical language, without judging me. Please cover:');
@@ -7951,7 +8345,8 @@ function applyLearningFromForm(actionId) {
   const learnings = load(SK.learnings);
   learnings.push({ id:uid(), date:document.getElementById('lnDate').value||today(), description, category:document.getElementById('lnCat').value,
     goalId:document.getElementById('lnGoal').value || null, valueIds:readValueChipIds('lnValueIds'),
-    importance:document.getElementById('lnImportance').value || null, actionId: actionId || null, themeIds:[] });
+    importance:document.getElementById('lnImportance').value || null, actionId: actionId || null, themeIds:[], ...(EP.learnFor ? { edId: EP.learnFor } : {}) });
+  EP.learnFor = '';
   save(SK.learnings, learnings);
   return true;
 }
@@ -8137,7 +8532,7 @@ function toggleEdKind(k, el) {
 }
 // Shown only once at least four items carry a kind. Plain counts and one sentence: no scores or "balance".
 function edKindsSummaryHtml() {
-  const tagged = ENERGISERS_DRAINERS.filter(e => (e.kinds || []).length);
+  const tagged = ENERGISERS_DRAINERS.filter(e => !e.archived && (e.kinds || []).length);
   if (tagged.length < 4) return '';
   const count = (type, k) => tagged.filter(e => e.type === type && e.kinds.includes(k)).length;
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
@@ -8193,51 +8588,23 @@ function toggleEdGuide() {
   el.style.display = showing ? 'none' : 'block';
   btn.textContent = showing ? 'Read the full guide to Energisers & drainers →' : 'Hide the guide to Energisers & drainers ↑';
 }
-function energiserDrainerColumnHtml(type, label) {
-  const items = ENERGISERS_DRAINERS.filter(e => e.type === type);
-  let html = `<div class="card">
-    <div style="font-weight:500;margin-bottom:.5rem">${label}</div>`;
-  if (!items.length) {
-    html += `<div class="empty-state" style="padding:1rem">None yet.</div>`;
-  } else {
-    items.forEach((e, i) => {
-      const valueTags = (e.valueIds||[]).map(vid => { const v = VALUES.find(x=>x.id===vid); return v ? `<span class="tag" style="color:var(--accent)">${escapeHtml(v.label)}</span>` : ''; }).join('');
-      const sourceLearning = e.sourceLearningId ? load(SK.learnings).find(l=>l.id===e.sourceLearningId) : null;
-      html += `<div class="card-sm" style="margin-bottom:.625rem">
-        <div style="display:flex;justify-content:space-between;gap:8px">
-          <span style="font-size:13px;font-weight:500">${escapeHtml(e.description)}</span>
-          ${e.importance?`<span class="tag ${importanceClass(e.importance)} imp-tag" title="${importanceLabel(e.importance)}" aria-label="${importanceLabel(e.importance)}">${importanceInner(e.importance)}</span>`:''}
-        </div>
-        ${e.cause?`<div style="font-size:13px;color:var(--text2);margin-top:3px"><span style="color:var(--text)">What causes this:</span> ${escapeHtml(e.cause)}</div>`:''}
-        ${(e.kinds||[]).length?`<div class="action-meta" style="margin-top:4px">${edKindTagsHtml(e)}</div>`:''}
-        ${e.notes?`<div style="font-size:13px;color:var(--text2);margin-top:2px">${escapeHtml(e.notes)}</div>`:''}
-        ${(valueTags||sourceLearning)?`<div class="action-meta" style="margin-top:4px">${valueTags}${sourceLearning?`<span style="color:var(--text3)">↩ from a Learning</span>`:''}</div>`:''}
-        <div class="action-btns" style="margin-top:6px;flex-wrap:wrap">
-          <button class="btn btn-secondary btn-sm" onclick="moveEnergiserDrainer('${e.id}',-1)" ${i===0?'disabled':''}>▲</button>
-          <button class="btn btn-secondary btn-sm" onclick="moveEnergiserDrainer('${e.id}',1)" ${i===items.length-1?'disabled':''}>▼</button>
-          <button class="btn btn-secondary btn-sm" onclick="openEditEnergiserDrainer('${type}','${e.id}')">Edit</button>
-          ${type==='energiser'?`<button class="btn btn-secondary btn-sm" onclick="convertToHabit('energiser','${e.id}')">🔁 Make a habit</button>`:''}
-          <button class="btn btn-danger btn-sm" onclick="deleteEnergiserDrainer('${e.id}')">✕</button>
-        </div>
-      </div>`;
-    });
-  }
-  html += `<button class="btn btn-secondary btn-sm" onclick="openEditEnergiserDrainer('${type}', null)">+ Add ${type==='energiser'?'Energiser':'Drainer'}</button>
-  </div>`;
-  return html;
-}
 function openEditEnergiserDrainer(type, id, sourceLearningId, prefillDescription) {
   const e = id ? ENERGISERS_DRAINERS.find(x=>x.id===id) : null;
   const selectedValueIds = e?.valueIds || [];
   const desc = e ? e.description : (prefillDescription || '');
+  const lr = e?.lr || [];
   const body = `
-    <div class="field-group"><label class="field-label">Description</label><textarea id="edDesc">${escapeHtml(desc)}</textarea></div>
-    <div class="field-group"><label class="field-label">What causes this? <span style="font-weight:400;color:var(--text3)">(optional)</span></label><textarea id="edCause" maxlength="400" placeholder="What is it about this that ${type==='energiser'?'gives you energy':'takes your energy'}?">${escapeHtml(e?.cause||'')}</textarea></div>
+    <div class="field-group"><label class="field-label">${type==='energiser'?'An energiser: what gives you energy':'A drainer: what takes your energy'}</label><textarea id="edDesc" maxlength="300">${escapeHtml(desc)}</textarea></div>
+    <div class="field-group"><label class="field-label">What causes this? <span style="font-weight:400;color:var(--text3)">(optional)</span></label><textarea id="edCause" maxlength="400" placeholder="What is it about this that ${type==='energiser'?'gives you energy':'takes your energy'}?">${escapeHtml(e?.cause||'')}</textarea><div class="ed-help">First names or initials are fine. If you take your record to Claude, this is included.</div></div>
     <div class="field-group"><label class="field-label">Which kind of energy? <span style="font-weight:400;color:var(--text3)">(optional, tap any that fit)</span></label>
       <input type="hidden" id="edKinds" value="${(e?.kinds||[]).join(',')}">
       <div class="chip-row">${ED_KINDS.map(k=>`<span class="chip suggest ${(e?.kinds||[]).includes(k[0])?'selected':''}" onclick="toggleEdKind('${k[0]}', this)">${k[1]}</span>`).join('')}</div>
       <div class="ed-help">${ED_KINDS.map(k=>`${k[1]}: ${k[2]}`).join(' · ')}</div>
     </div>
+    ${type==='energiser' ? `<div class="field-group"><label class="field-label">How does it help? <span style="font-weight:400;color:var(--text3)">(optional, tap any that fit)</span></label>
+      <input type="hidden" id="edLr" value="${lr.join(',')}">
+      <div class="chip-row">${ED_LR.map(k=>`<span class="chip suggest ${lr.includes(k[0])?'selected':''}" onclick="toggleEdLr('${k[0]}', this)">${k[1]}</span>`).join('')}</div>
+      <div class="ed-help">Lifts me: a boost, such as a walk or a good conversation. Restores me: lets you recover, such as quiet or sleep.</div></div>` : ''}
     <div class="field-group"><label class="field-label">Related value(s) <span style="font-weight:400;color:var(--text3)">(optional, tap any that fit)</span></label>
       <input type="hidden" id="edValueIds" value="${selectedValueIds.join(',')}">
       <div class="chip-row">
@@ -8252,9 +8619,16 @@ function openEditEnergiserDrainer(type, id, sourceLearningId, prefillDescription
     </div>
     ${(e?.sourceLearningId || sourceLearningId) ? `<p style="font-size:12px;color:var(--text3)">Linked to a Learning — this connection stays even if you edit the text here.</p>` : ''}
     ${itemContextAnswersHtml(type, id)}`;
-  openModal(`${id?'Edit':'Add'} ${type==='energiser'?'Energiser':'Drainer'}`, body,
-    `<button class="btn btn-secondary" onclick="closeModal(); renderTraits()">Cancel</button>
+  openModal(`${id?'Edit':'Add'} ${type==='energiser'?'energiser':'drainer'}`, body,
+    `${id?`<button class="btn btn-danger" style="margin-right:auto" onclick="deleteEnergiserDrainer('${id}')">Delete</button>`:''}<button class="btn btn-secondary" onclick="closeModal(); renderTraits()">Cancel</button>
      <button class="btn btn-primary" onclick="saveEnergiserDrainer('${type}','${id||''}','${sourceLearningId||''}')">Save</button>`);
+}
+function toggleEdLr(k, el) {
+  const input = document.getElementById('edLr');
+  let ks = input.value ? input.value.split(',').filter(Boolean) : [];
+  if (ks.includes(k)) { ks = ks.filter(x => x !== k); el.classList.remove('selected'); }
+  else { ks.push(k); el.classList.add('selected'); }
+  input.value = ks.join(',');
 }
 function toggleEdValueChip(vid, el) {
   const input = document.getElementById('edValueIds');
@@ -8291,33 +8665,35 @@ function saveEnergiserDrainer(type, id, newSourceLearningId) {
   const importance = document.getElementById('edImportance').value || null;
   const cause = document.getElementById('edCause').value.trim();
   const kinds = edCleanKinds((document.getElementById('edKinds').value || '').split(','));
+  const lrEl = document.getElementById('edLr');
+  const lr = type === 'energiser' && lrEl ? ED_LR.map(k => k[0]).filter(k => lrEl.value.split(',').includes(k)) : [];
   if (!id) {
-    ENERGISERS_DRAINERS.push({ id:'ed_'+uid(), type, description, cause, kinds, valueIds, notes, importance, sourceLearningId: newSourceLearningId||null, date:today() });
+    const o = edNewItem(type, description, newSourceLearningId ? { kind: 'learning', date: today() } : { kind: 'manual', date: today() });
+    Object.assign(o, { cause, kinds, lr, valueIds, notes, importance, sourceLearningId: newSourceLearningId||null });
+    if (newSourceLearningId) { o.history = []; edLog(o, 'First added, from a Learning.'); }
   } else {
-    Object.assign(ENERGISERS_DRAINERS.find(x=>x.id===id), { description, cause, kinds, valueIds, notes, importance });
+    const o = ENERGISERS_DRAINERS.find(x=>x.id===id), ch = [];
+    if (description !== o.description) ch.push('the description');
+    if (cause !== (o.cause||'')) ch.push('the cause');
+    if (JSON.stringify(kinds) !== JSON.stringify(o.kinds||[])) ch.push('the kinds of energy');
+    if (type === 'energiser' && JSON.stringify(lr) !== JSON.stringify(o.lr||[])) ch.push('how it helps');
+    if (JSON.stringify(valueIds) !== JSON.stringify(o.valueIds||[])) ch.push('the related values');
+    if (notes !== (o.notes||'')) ch.push('the notes');
+    if ((importance||null) !== (o.importance||null)) ch.push('the importance');
+    Object.assign(o, { description, cause, kinds, lr, valueIds, notes, importance });
+    if (ch.length) edLog(o, 'Changed ' + ch.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.');
   }
   saveEnergisersDrainers();
   closeModal(); renderTraits();
   if (newSourceLearningId) promptEditConvertedLearning(newSourceLearningId, type);
 }
-function moveEnergiserDrainer(id, direction) {
-  const item = ENERGISERS_DRAINERS.find(e=>e.id===id); if (!item) return;
-  const sameType = ENERGISERS_DRAINERS.filter(e=>e.type===item.type);
-  const posInType = sameType.findIndex(e=>e.id===id);
-  const targetPosInType = posInType + direction;
-  if (targetPosInType < 0 || targetPosInType >= sameType.length) return;
-  const swapWith = sameType[targetPosInType];
-  const i = ENERGISERS_DRAINERS.findIndex(e=>e.id===item.id);
-  const j = ENERGISERS_DRAINERS.findIndex(e=>e.id===swapWith.id);
-  [ENERGISERS_DRAINERS[i], ENERGISERS_DRAINERS[j]] = [ENERGISERS_DRAINERS[j], ENERGISERS_DRAINERS[i]];
-  saveEnergisersDrainers();
-  renderTraits();
-}
 function deleteEnergiserDrainer(id) {
   if (!confirm('Delete this permanently? This cannot be undone.')) return;
   ENERGISERS_DRAINERS = ENERGISERS_DRAINERS.filter(x=>x.id!==id);
   saveEnergisersDrainers();
-  renderTraits();
+  save(SK.edScores, load(SK.edScores).filter(c=>c.edId!==id));
+  if (EP.view === 'item' && EP.id === id) EP.view = 'overview';
+  closeModal(); renderTraits();
 }
 // Converting a Learning: the Learning itself is left fully intact (agreed Sept 2026) —
 // this only creates a new, independent Energiser/Drainer with a live back-reference.
@@ -8553,7 +8929,7 @@ function buildScenarioContext(opts) {
   });
   lines.push('');
 
-  const energisersDrainers = load(SK.energisersDrainers);
+  const energisersDrainers = load(SK.energisersDrainers).filter(e => !e.archived);
   lines.push('## Energisers and Drainers — what actually gives or costs me energy');
   if (!energisersDrainers.length) {
     lines.push('None yet.');
@@ -8563,7 +8939,7 @@ function buildScenarioContext(opts) {
     const drainers = energisersDrainers.filter(e=>e.type==='drainer');
     if (energisers.length) {
       lines.push('Energisers:');
-      energisers.forEach(e => lines.push(`- ${e.description}${withValues(e).length?` (value: ${withValues(e).join(', ')})`:''}`));
+      energisers.forEach(e => lines.push(`- ${e.description}${(e.lr||[]).length?` (${(e.lr||[]).map(k=>k==='lifts'?'lifts me':'restores me').join(' and ')})`:''}${withValues(e).length?` (value: ${withValues(e).join(', ')})`:''}`));
     }
     if (drainers.length) {
       lines.push('Drainers:');
@@ -9029,9 +9405,12 @@ function exportExcel() {
   const bsRows = [['Date','What happened','Value','Related goal','Importance']];
   [...load(SK.brightSpots)].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(b => bsRows.push([b.date, b.description, VALUES.find(v=>v.id===b.valueId)?.label||'', findGoal(b.goalId)?.title||'', importanceLabel(b.importance)]));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(bsRows), 'Bright Spots');
-  const edRows = [['Type','Description','What causes this','Kinds of energy','Linked value(s)','Importance','Notes']];
-  ENERGISERS_DRAINERS.forEach(e => edRows.push([e.type==='drainer'?'Drainer':'Energiser', e.description, e.cause||'', (e.kinds||[]).map(edKindLabel).join('; '), (e.valueIds||[]).map(vid=>VALUES.find(v=>v.id===vid)?.label).filter(Boolean).join('; '), importanceLabel(e.importance), e.notes||'']));
+  const edRows = [['Type','Description','What causes this','Kinds of energy','Lifts or restores','Linked value(s)','Importance','Notes','Archived']];
+  ENERGISERS_DRAINERS.forEach(e => edRows.push([e.type==='drainer'?'Drainer':'Energiser', e.description, e.cause||'', (e.kinds||[]).map(edKindLabel).join('; '), (e.lr||[]).map(edLrLabel).join('; '), (e.valueIds||[]).map(vid=>VALUES.find(v=>v.id===vid)?.label).filter(Boolean).join('; '), importanceLabel(e.importance), e.notes||'', e.archived?'Yes':'']));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(edRows), 'Energisers & Drainers');
+  const edcRows = [['Date','Energiser or drainer','In your life at the moment (0 to 10)','Note']];
+  [...load(SK.edScores)].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(c => { const e=ENERGISERS_DRAINERS.find(x=>x.id===c.edId); edcRows.push([c.date, e?e.description:'', c.value, c.note||'']); });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(edcRows), 'Energiser & Drainer check-ins');
   const thRows = [['Theme','Description','Learnings in it']];
   THEMES.forEach(t => thRows.push([t.label, t.description||'', load(SK.learnings).filter(l=>(l.themeIds||[]).includes(t.id)).length]));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(thRows), 'Themes');
@@ -9072,7 +9451,7 @@ function buildBackupData() {
   return {
     exported:today(), values:VALUES, traits:TRAITS, behavioural:BEHAVIOURAL, goals:GOALS, skills:SKILLS, relevanceCriteria:RELEVANCE_CRITERIA, energisersDrainers:ENERGISERS_DRAINERS,
     traitNotes:load(SK.traitNotes),
-    valueScores:load(SK.valueScores), goalCheckins:load(SK.goalCheckins),
+    valueScores:load(SK.valueScores), edScores:load(SK.edScores), goalCheckins:load(SK.goalCheckins),
     willSessions:load(SK.willSessions), skillSessions:load(SK.skillSessions), connectivitySessions:load(SK.connectivitySessions),
     skillCheckins:load(SK.skillCheckins), relevanceScores:load(SK.relevanceScores), tactics:load(SK.tactics),
     actions:load(SK.actions), learnings:load(SK.learnings), themes:load(SK.themes), brightSpots:load(SK.brightSpots), imports:load(SK.imports), challenges:load(SK.challenges), displayName:getDisplayName(), lastSharedDate:getLastSharedDate(), goalsGroupCadence:getGoalsGroupCadence(), shareTrendWill:wsGet(SK.shareTrendWill)||'', shareTrendSkill:wsGet(SK.shareTrendSkill)||'', shareTrendConnectivity:wsGet(SK.shareTrendConnectivity)||'',
@@ -9148,6 +9527,8 @@ function applyRestoreData(data) {
   if (data.relevanceCriteria) { RELEVANCE_CRITERIA = data.relevanceCriteria; saveRelevanceCriteria(); }
   if (data.energisersDrainers) { ENERGISERS_DRAINERS = data.energisersDrainers; saveEnergisersDrainers(); }
   if (data.valueScores) save(SK.valueScores, data.valueScores);
+  if (data.edScores) save(SK.edScores, data.edScores); else if (data.energisersDrainers) save(SK.edScores, []);
+  wsRemove(SK.edDraft);
   if (data.goalCheckins) save(SK.goalCheckins, data.goalCheckins);
   if (data.willSessions) save(SK.willSessions, data.willSessions);
   if (data.skillSessions) save(SK.skillSessions, data.skillSessions);
@@ -9242,7 +9623,7 @@ function snapshotWorkspaceData(wsId) {
     values: load(SK.values), traits: load(SK.traits), behavioural,
     goals: load(SK.goals), skills: load(SK.skills), relevanceCriteria: load(SK.relevanceCriteria), energisersDrainers: load(SK.energisersDrainers),
     traitNotes: load(SK.traitNotes),
-    valueScores: load(SK.valueScores), goalCheckins: load(SK.goalCheckins),
+    valueScores: load(SK.valueScores), edScores: load(SK.edScores), goalCheckins: load(SK.goalCheckins),
     willSessions: load(SK.willSessions), skillSessions: load(SK.skillSessions), connectivitySessions: load(SK.connectivitySessions),
     skillCheckins: load(SK.skillCheckins), relevanceScores: load(SK.relevanceScores), tactics: load(SK.tactics),
     actions: load(SK.actions), learnings: load(SK.learnings), themes: load(SK.themes), brightSpots: load(SK.brightSpots), imports: load(SK.imports), challenges: load(SK.challenges), displayName: wsGet(SK.displayName) || '', lastSharedDate: wsGet(SK.lastSharedDate) || '', goalsGroupCadence: wsGet(SK.goalsGroupCadence) || '', shareTrendWill: wsGet(SK.shareTrendWill) || '', shareTrendSkill: wsGet(SK.shareTrendSkill) || '', shareTrendConnectivity: wsGet(SK.shareTrendConnectivity) || '',
@@ -9266,6 +9647,8 @@ function restoreWorkspaceData(wsId, data) {
   if (data.energisersDrainers) save(SK.energisersDrainers, data.energisersDrainers);
   if (data.traitNotes) save(SK.traitNotes, data.traitNotes);
   if (data.valueScores) save(SK.valueScores, data.valueScores);
+  if (data.edScores) save(SK.edScores, data.edScores); else if (data.energisersDrainers) save(SK.edScores, []);
+  wsRemove(SK.edDraft);
   if (data.goalCheckins) save(SK.goalCheckins, data.goalCheckins);
   if (data.willSessions) save(SK.willSessions, data.willSessions);
   if (data.skillSessions) save(SK.skillSessions, data.skillSessions);
@@ -9378,7 +9761,7 @@ function handlePasteRestoreAllClick() {
 function clearAllData() {
   if (!confirm('Delete EVERYTHING in this workspace permanently — goals, values, traits, skills, criteria, scratchpad, check-ins, actions, all of it? Download a backup first if you want to keep a copy.')) return;
   if (!confirm('Are you sure? This empties the workspace completely and cannot be undone.')) return;
-  [SK.valueScores, SK.goalCheckins, SK.willSessions, SK.skillSessions, SK.connectivitySessions, SK.skillCheckins, SK.relevanceScores, SK.tactics, SK.actions, SK.learnings, SK.traitNotes, SK.scratchpad, SK.habits, SK.habitCheckins, SK.habitChanges, SK.rhythms, SK.rhythmStarts, SK.learnConnect, SK.roadmap, SK.roadmapPrev,
+  [SK.valueScores, SK.edScores, SK.edDraft, SK.goalCheckins, SK.willSessions, SK.skillSessions, SK.connectivitySessions, SK.skillCheckins, SK.relevanceScores, SK.tactics, SK.actions, SK.learnings, SK.traitNotes, SK.scratchpad, SK.habits, SK.habitCheckins, SK.habitChanges, SK.rhythms, SK.rhythmStarts, SK.learnConnect, SK.roadmap, SK.roadmapPrev,
     SK.energisersDrainers, SK.themes, SK.brightSpots, SK.imports, SK.challenges, SK.focusItems, SK.focusHistory, SK.contextAnswers, SK.displayName, SK.hiddenTabs,
     SK.lastSharedDate, SK.cadenceBannerDismissed, SK.goalsGroupCadence, SK.shareTrendWill, SK.shareTrendSkill, SK.shareTrendConnectivity, SK.themes+'_last_organised_count', SK.valuesDraft, SK.bestWords]
     .forEach(k=>wsRemove(k));
@@ -9667,7 +10050,7 @@ function seedExampleWorkspace() {
   put(SK.learnings, [lPermission, lNotTheJob, lAskDontAssume, lWhatWin]);
 
   // ── Energisers / Drainers (one converted from a Learning) ───
-  put(SK.energisersDrainers, [
+  const edSeed = [
     { id: uidE(), type: 'energiser', description: 'Actually making something — a deck, a campaign concept, anything hands-on', cause: "No audience and no deadline. My attention narrows and I lose track of time.", kinds: ['mental', 'spiritual'], valueIds: [vCreative.id], notes: '', importance: 'very', sourceLearningId: null, date: daysAgo(50) },
     { id: uidE(), type: 'energiser', description: 'One-on-ones where someone has a genuine breakthrough', cause: "I can see it land. It feels like the point of the job, and it only happens when I am not rushing.", kinds: ['emotional', 'spiritual'], valueIds: [vConnective.id], notes: '', importance: 'important', sourceLearningId: null, date: daysAgo(48) },
     { id: uidE(), type: 'drainer', description: 'Status meetings that could have been an email', cause: "I can't see who it helps, and I have to sit still for an hour for a two-line update.", kinds: ['mental', 'spiritual'], valueIds: [], notes: '', importance: 'important', sourceLearningId: null, date: daysAgo(47) },
@@ -9675,7 +10058,29 @@ function seedExampleWorkspace() {
     { id: uidE(), type: 'energiser', description: 'A proper weekend hike with no phone signal', cause: "Moving outdoors, nobody can reach me, and I come back clear-headed.", kinds: ['physical', 'mental'], valueIds: [vPresent.id], notes: '', importance: 'very', sourceLearningId: null, date: daysAgo(35) },
     { id: uidE(), type: 'energiser', description: 'Cooking a full meal from scratch for people I love, no recipe, just winging it', cause: "Hands busy, people around me, and no way to get it wrong.", kinds: ['emotional', 'physical'], valueIds: [vGenerous.id], notes: '', importance: 'important', sourceLearningId: null, date: daysAgo(33) },
     { id: uidE(), type: 'drainer', description: "Realising I've checked my phone during a conversation that actually mattered", cause: "I leave the conversation with a small sense of having missed the person, and it is worse when I am already tired.", kinds: ['emotional', 'mental'], valueIds: [vPresent.id], notes: '', importance: 'important', sourceLearningId: null, date: daysAgo(28) },
-  ]);
+  ];
+  // Redesign fields (07/12/26): lifts/restores, where it came from, edit history, and a few check-ins.
+  const edInfo = [
+    ['Actually making', ['lifts'], { kind: 'quick' }, [5, 5, 6, 5, 6, 6], 14],
+    ['One-on-ones', ['lifts'], { kind: 'moment', label: 'the Thursday workshop' }, [6, 6, 7, 7, 8, 8], 7],
+    ['Status meetings', [], { kind: 'quick' }, [8, 8, 7, 7, 8, 8], 4],
+    ['Every time I get asked', [], { kind: 'learning' }, [6, 7, 7], 14],
+    ['A proper weekend hike', ['lifts', 'restores'], { kind: 'moment', label: 'the October hike' }, [7, 6, 6, 5, 4, 4], 21],
+    ['Cooking a full meal', ['lifts'], { kind: 'quick' }, [6, 7, 7, 7, 6, 7], 5],
+    ['Realising I', [], { kind: 'quick' }, [], 0]
+  ];
+  const edScoreSeed = [];
+  edSeed.forEach(e => {
+    const m = edInfo.find(x => e.description.startsWith(x[0])); if (!m) return;
+    e.lr = e.type === 'energiser' ? m[1] : []; e.origin = Object.assign({ date: e.date }, m[2]); e.archived = false;
+    e.history = [{ date: e.date, text: m[2].kind === 'moment' ? 'First added, from a moment: ' + m[2].label + '.' : m[2].kind === 'learning' ? 'First added, from a Learning.' : 'First added, from what came to mind.' }];
+    if (e.lr.length) e.history.push({ date: daysAgo(30), text: 'Added the tag ' + e.lr.map(edLrLabel).join(' and ') + '.' });
+    e.updated = e.history[e.history.length - 1].date;
+    m[3].forEach((v, k) => edScoreSeed.push({ id: uidE(), edId: e.id, date: daysAgo(m[4] + (m[3].length - 1 - k) * 21), value: v }));
+  });
+  edSeed.push({ id: uidE(), type: 'energiser', description: 'Walking the dog at lunch', cause: '', kinds: [], lr: [], valueIds: [], notes: '', importance: null, sourceLearningId: null, date: daysAgo(3), updated: daysAgo(3), origin: { kind: 'quick', date: daysAgo(3) }, history: [{ date: daysAgo(3), text: 'First added, from what came to mind.' }] });
+  put(SK.energisersDrainers, edSeed);
+  put(SK.edScores, edScoreSeed);
 
   // ── Solution Builder: one challenge, part-way through ───────
   const rYes = uidE(), rGuilt = uidE(), rTime = uidE(), rClear = uidE();
