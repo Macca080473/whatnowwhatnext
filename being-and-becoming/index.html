@@ -627,7 +627,7 @@ details.g-check .we-tog{font-size:12px;color:var(--text2)}
   <div id="learnings" class="view"></div>
 </main>
 
-<footer class="app-footer">© <span id="footerYear"></span> Iain MacMillan / What Now? What Next?. All rights reserved. <span style="white-space:nowrap">Version 261207_v3</span></footer>
+<footer class="app-footer">© <span id="footerYear"></span> Iain MacMillan / What Now? What Next?. All rights reserved. <span style="white-space:nowrap">Version 261207_v4</span></footer>
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal" id="modalBox">
@@ -903,7 +903,7 @@ function relatedGoalTagHtml(goalId) {
 // STORAGE
 // ═══════════════════════════════════════════════════════════════
 const SK = {
-  values:'bb_values', valueScores:'bb_value_scores', edScores:'bb_ed_scores', edDraft:'bb_ed_draft',
+  values:'bb_values', valueScores:'bb_value_scores', edScores:'bb_ed_scores', edDraft:'bb_ed_draft', edScen:'bb_ed_scen',
   traits:'bb_traits', behavioural:'bb_behavioural', traitNotes:'bb_trait_notes', hiddenTabs:'bb_hidden_tabs',
   scratchpad:'bb_scratchpad', scratchpadCategories:'bb_scratchpad_categories',
   goals:'bb_goals', goalCheckins:'bb_goal_checkins',
@@ -1024,7 +1024,7 @@ function listWorkspaces() {
 // The Example workspace is sample data. When its content is improved (EXAMPLE_SEED_VERSION goes up),
 // an Example workspace seeded by an older build is cleared and re-seeded once, so testers see the new content.
 // Workspaces the person created themselves are never touched.
-const EXAMPLE_SEED_VERSION = '261207';
+const EXAMPLE_SEED_VERSION = '261207b';
 const EXAMPLE_SEED_KEY = 'bb_example_seed_version';
 function refreshExampleIfStale(list) {
   try {
@@ -3922,7 +3922,7 @@ function behaviouralCardHtml() {
 // Item fields (new): lr ('lifts'|'restores', energisers only), origin, updated, history, archived.
 // Check-ins live in SK.edScores as {id, date, value, note, edId}. The builder draft is SK.edDraft.
 // ═══════════════════════════════════════════════════════════════
-const EP = { view:'overview', id:'', histAll:false, helpOpen:false, fin:null, bring:1, low:'', learnFor:'', showAll:false };
+const EP = { view:'overview', id:'', histAll:false, helpOpen:false, fin:null, bring:1, low:'', coming:'', scen:'', rs:null, learnFor:'', showAll:false };
 const EB = { d:null };
 const ED_LR = [['lifts','Lifts me'],['restores','Restores me']];
 function edAct(type) { return ENERGISERS_DRAINERS.filter(e => (!type || e.type === type) && !e.archived); }
@@ -3933,6 +3933,7 @@ function edFrom(e) {
   const o = e.origin;
   if (o && o.kind === 'moment') return 'a moment' + (o.label ? ': ' + o.label : '');
   if (o && o.kind === 'quick') return 'what came to mind';
+  if (o && o.kind === 'bring') return 'Bring the energy';
   if (e.sourceLearningId) return 'a Learning';
   if (e.importSource) return 'an import';
   return '';
@@ -3970,7 +3971,7 @@ function renderEnergy() {
   document.getElementById('energy').innerHTML = `<div class="vp">${head}${epTabs()}${reason ? `<div class="vp-muted" style="margin:-.5rem 0 .6rem">${reason}</div>` : ''}${body}</div>`;
   setTimeout(() => {
     if (EP.view === 'item') { const e = edById(EP.id); if (e) { const list = checkinsFor(SK.edScores, 'edId', e.id); if (list.length > 1) makeTrendChart('epChart', list.map(c => c.date), list.map(c => c.value)); } }
-    if (EP.view === 'bring') epBringRefresh();
+    if (EP.view === 'bring') { epBringRefresh(); epApplyRs(); }
   }, 60);
 }
 function edDefinitionsHtml() {
@@ -4237,12 +4238,12 @@ function epBringHtml() {
   const E = edAct('energiser'), D = edAct('drainer');
   if (!E.length && !D.length) return `<div class="card"><p style="font-size:13.5px;color:var(--text2);margin:0 0 .75rem">Find your energisers and drainers first, and this card can use them.</p><button class="btn btn-primary" onclick="epStartFind()">Find yours</button></div>`;
   const chipHtml = (e, grp) => `<span class="chip suggest" data-id="${e.id}" data-grp="${grp}" onclick="epPick(this)">${escapeHtml(e.description)}${(e.lr || []).length && e.type === 'energiser' ? ` <small style="opacity:.7;white-space:nowrap">· ${e.lr.map(k => edLrLabel(k).toLowerCase()).join(', ')}</small>` : ''}</span>`;
-  let h = `<div class="card" style="padding:1rem"><p style="margin:0 0 10px;font-size:14px;color:var(--text2)">Pick where you are starting from.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ${isLow ? 'btn-primary' : 'btn-secondary'}" onclick="EP.bring=1;renderEnergy()">I’m running low today</button><button class="btn ${!isLow ? 'btn-primary' : 'btn-secondary'}" onclick="EP.bring=2;renderEnergy()">Something’s coming up</button></div></div>`;
+  let h = epScenList() + `<div class="card" style="padding:1rem"><p style="margin:0 0 10px;font-size:14px;color:var(--text2)">Pick where you are starting from.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ${isLow ? 'btn-primary' : 'btn-secondary'}" onclick="epBringMode(1)">I’m running low today</button><button class="btn ${!isLow ? 'btn-primary' : 'btn-secondary'}" onclick="epBringMode(2)">Something’s coming up</button></div></div>`;
   if (isLow) {
     h += `<div class="card" style="padding:1rem"><div class="vp-sec2" style="margin-top:0">I’m running low today</div>
       <label class="field-label">How is feeling low showing up today, and what might be behind it? <span style="font-weight:400;color:var(--text3)">(optional)</span></label>
       <textarea id="epLowText" rows="3" maxlength="400" placeholder="For example: I keep putting things off, I snapped at someone, I slept badly.">${escapeHtml(EP.low || '')}</textarea>
-      <div class="vp-muted">A few words is plenty. This stays on this screen and is not saved unless you choose to save it as a Learning.</div>
+      <div class="vp-muted">A few words is plenty. First name or initials is fine. This stays on this screen unless you save it as a scenario or a Learning. If you take it to Claude, it is included.</div>
       <label class="field-label" style="margin-top:12px">Do you need a lift, or some rest?</label><div class="vp-muted" style="margin:0 0 4px">A lift is something that gives you a boost, such as a walk or a good conversation. Rest is something that lets you recover, such as quiet or sleep. Either, both or neither.</div>
       <div class="chip-row" id="epLr"><span class="chip suggest" data-v="lifts" onclick="this.classList.toggle('selected');epBringRefresh()">A lift</span><span class="chip suggest" data-v="restores" onclick="this.classList.toggle('selected');epBringRefresh()">Some rest</span></div>
       <label class="field-label" style="margin-top:12px">Which kind of energy feels lowest? <span style="font-weight:400;color:var(--text3)">(optional)</span></label>
@@ -4252,11 +4253,20 @@ function epBringHtml() {
   } else {
     h += `<div class="card" style="padding:1rem"><div class="vp-sec2" style="margin-top:0">Something’s coming up</div>
       <label class="field-label">What is coming up?</label><input type="text" id="epComing" maxlength="200" placeholder="A meeting, a conversation, a long day" value="${escapeHtml(EP.coming || '')}">
-      <label class="field-label" style="margin-top:12px">How do you feel about it? <span style="font-weight:400;color:var(--text3)">(optional)</span></label><div class="chip-row"><span class="chip suggest" onclick="this.classList.toggle('selected')">A bit worried</span><span class="chip suggest" onclick="this.classList.toggle('selected')">I want to bring good energy</span></div>
+      <label class="field-label" style="margin-top:12px">How do you feel about it? <span style="font-weight:400;color:var(--text3)">(optional)</span></label><div class="chip-row" id="epFeel"><span class="chip suggest" data-v="A bit worried" onclick="this.classList.toggle('selected')">A bit worried</span><span class="chip suggest" data-v="I want to bring good energy" onclick="this.classList.toggle('selected')">I want to bring good energy</span></div>
       ${D.length ? `<label class="field-label" style="margin-top:12px">Which of your drainers might it touch?</label><div class="chip-row">${D.map(e => chipHtml(e, 'D')).join('')}</div>` : ''}
       ${E.length ? `<label class="field-label" style="margin-top:12px">Which energisers could you bring with you?</label><div class="chip-row">${E.map(e => chipHtml(e, 'E')).join('')}</div>` : ''}`;
   }
   h += `<div id="epMoves" style="margin-top:10px"></div><div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary" onclick="epSaveMoves()">Save as actions</button>${isLow ? `<a class="more-link" href="#" onclick="epLowLearning();return false">Save what I wrote as a Learning</a>` : ''}</div>
+    <div class="vp-sec2">Keep it, or take it to Claude</div>
+    <div class="vp-muted" style="margin:0 0 6px">Save this as a scenario to come back to and change later, make a short summary to paste into Claude, or add an energiser or drainer you have just thought of.</div>
+    <input type="text" id="epScenName" maxlength="80" placeholder="Name this scenario, for example: Monday's board meeting" value="${escapeHtml(((load(SK.edScen).find(x => x.id === EP.scen)) || {}).name || '')}">
+    <div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-secondary" onclick="epScenSave()">${EP.scen ? 'Save changes to this scenario' : 'Save this scenario'}</button>${EP.scen ? `<a class="more-link" href="#" onclick="epScenSave(true);return false">Save as a new scenario</a><a class="more-link" href="#" onclick="epScenNew();return false">Start a new one</a>` : ''}<button class="btn btn-secondary" onclick="epSnapMake()">Make a summary for Claude</button><a class="more-link" href="#" onclick="epAddToggle();return false">Add one I’ve just thought of</a></div>
+    <div id="epAdd" class="vp-soft" style="display:none;margin-top:10px"><label class="field-label" style="margin-top:0">What is it?</label><input type="text" id="epAddT" maxlength="200" placeholder="One line. First name or initials is fine.">
+      <div class="chip-row" id="epAddType" style="margin-top:8px"><span class="chip suggest selected" data-v="energiser" onclick="epAddType(this)">An energiser</span><span class="chip suggest" data-v="drainer" onclick="epAddType(this)">A drainer</span></div>
+      <div id="epAddLrRow"><div class="vp-muted" style="margin:8px 0 4px">Does it lift you, restore you, or both? (optional)</div><div class="chip-row" id="epAddLr"><span class="chip suggest" data-v="lifts" onclick="this.classList.toggle('selected')">Lifts me</span><span class="chip suggest" data-v="restores" onclick="this.classList.toggle('selected')">Restores me</span></div></div>
+      <div style="margin-top:8px;display:flex;gap:10px;align-items:center"><button class="btn btn-primary" onclick="epAddItem()">Add it and carry on</button><a class="more-link" href="#" onclick="epAddToggle();return false">Cancel</a></div></div>
+    <div id="epSnapBox" style="display:none;margin-top:10px"><textarea id="epSnapTxt" rows="12" readonly style="width:100%"></textarea><div style="margin-top:6px;display:flex;gap:10px;align-items:center"><button class="btn btn-primary" onclick="epSnapCopy()">Copy</button><span class="vp-muted" style="margin:0">Nothing leaves this device unless you paste it somewhere.</span></div></div>
     <details style="margin-top:8px"><summary class="more-link" style="cursor:pointer">See a worked example</summary><div class="vp-help">${isLow ? '<b>How is feeling low showing up today?</b> I keep putting things off and I snapped at a colleague. I slept badly.<br><b>Do you need a lift, or some rest?</b> Some rest. <b>Which kind?</b> Mental.<br><b>Drainer:</b> Status meetings. <b>Energiser:</b> A proper weekend hike with no phone signal (lifts and restores).<br><b>Small move:</b> Twenty minutes outside at lunch, phone in my bag.' : '<b>What is coming up?</b> The quarterly planning day.<br><b>Might touch:</b> Status meetings.<br><b>Bring:</b> Cooking a full meal for people I love, the evening before.<br><b>Moves:</b> “Ask for the agenda in advance” and “Cook for friends on Thursday night.”'}</div></details></div>`;
   return h;
 }
@@ -4283,6 +4293,102 @@ function epSaveMoves() {
   save(SK.actions, acts); rhToast(rows.length + ' small move' + (rows.length > 1 ? 's' : '') + ' saved to Actions.');
   document.querySelectorAll('#epMoves [data-ed]').forEach(x => x.remove()); document.querySelectorAll('.chip[data-grp].selected').forEach(c => c.classList.remove('selected'));
 }
+
+// ── Bring the energy: scenarios, adding one in place, a summary for Claude ──
+function epBringMode(n) { EP.rs = epBringCapture(); EP.bring = n; renderEnergy(); }
+function epBringCapture() {
+  const q = x => [...document.querySelectorAll(x)], o = Object.assign({ low: '', coming: '', lr: [], kinds: [], feel: [], drainers: [], energisers: [], moves: {} }, EP.rs || {});
+  const lt = document.getElementById('epLowText'), cm = document.getElementById('epComing');
+  if (lt) o.low = lt.value; if (cm) o.coming = cm.value;
+  if (document.getElementById('epLr')) { o.lr = q('#epLr .selected').map(x => x.dataset.v); o.kinds = q('#epKind .selected').map(x => x.dataset.v); }
+  if (document.getElementById('epFeel')) o.feel = q('#epFeel .selected').map(x => x.dataset.v);
+  o.drainers = q('.chip[data-grp="D"].selected').map(x => x.dataset.id);
+  o.moves = {}; q('#epMoves [data-ed]').forEach(r => { o.moves[r.dataset.ed] = r.querySelector('input').value; });
+  o.energisers = Object.keys(o.moves);
+  o.mode = EP.bring; return o;
+}
+function epApplyRs() {
+  const o = EP.rs; if (!o) return; EP.rs = null;
+  if (o.low !== undefined && document.getElementById('epLowText')) document.getElementById('epLowText').value = o.low;
+  if (o.coming !== undefined && document.getElementById('epComing')) document.getElementById('epComing').value = o.coming;
+  document.querySelectorAll('#epLr .chip').forEach(c => c.classList.toggle('selected', (o.lr || []).includes(c.dataset.v)));
+  document.querySelectorAll('#epKind .chip').forEach(c => c.classList.toggle('selected', (o.kinds || []).includes(c.dataset.v)));
+  document.querySelectorAll('#epFeel .chip').forEach(c => c.classList.toggle('selected', (o.feel || []).includes(c.dataset.v)));
+  document.querySelectorAll('.chip[data-grp="D"]').forEach(c => c.classList.toggle('selected', (o.drainers || []).includes(c.dataset.id)));
+  epBringRefresh();
+  const want = (o.energisers || []).filter(id => edById(id) && !edById(id).archived);
+  if (want.some(id => !document.querySelector('.chip[data-grp="E"][data-id="' + id + '"]'))) { EP.showAll = true; epBringRefresh(); }
+  want.forEach(id => { const c = document.querySelector('.chip[data-grp="E"][data-id="' + id + '"]'); if (c && !c.classList.contains('selected')) epPick(c); });
+  want.forEach(id => { const r = document.getElementById('epm_' + id); if (r && o.moves && o.moves[id]) r.querySelector('input').value = o.moves[id]; });
+}
+function epScenList() {
+  const l = load(SK.edScen).slice().sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
+  if (!l.length) return '';
+  return `<div class="card" style="padding:1rem"><div class="vp-sec2" style="margin-top:0">Your saved scenarios</div><div class="vp-muted" style="margin:0 0 6px">Open one to carry on where you left off.</div>${l.map(x => `<div class="vp-wrow" style="align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><b>${escapeHtml(x.name || 'Scenario')}</b> <span style="color:var(--text3);font-size:12.5px">· ${x.mode === 2 ? 'Something’s coming up' : 'Running low'} · ${escapeHtml(x.updated || '')}</span>${EP.scen === x.id ? ' <span style="color:var(--text3);font-size:12.5px">(open now)</span>' : ''}</span><span style="display:flex;gap:10px"><a class="more-link" href="#" onclick="epScenOpen('${x.id}');return false">Open</a><a class="more-link" href="#" onclick="epScenDelete('${x.id}');return false">Delete</a></span></div>`).join('')}</div>`;
+}
+function epScenOpen(id) {
+  const x = load(SK.edScen).find(y => y.id === id); if (!x) return;
+  EP.scen = id; EP.bring = x.mode === 2 ? 2 : 1; EP.rs = Object.assign({}, x); EP.showAll = false; renderEnergy(); window.scrollTo(0, 0);
+}
+function epScenNew() { EP.scen = ''; EP.rs = null; EP.low = ''; EP.coming = ''; EP.showAll = false; renderEnergy(); window.scrollTo(0, 0); }
+function epScenSave(asNew) {
+  const o = epBringCapture(), nm = ((document.getElementById('epScenName') || {}).value || '').trim();
+  const has = (o.low || '').trim() || (o.coming || '').trim() || o.energisers.length || o.drainers.length;
+  if (!has) { rhToast('Add a few words or pick something first.'); return; }
+  const l = load(SK.edScen); let x = (!asNew && EP.scen) ? l.find(y => y.id === EP.scen) : null;
+  const name = nm || ((o.mode === 2 ? (o.coming || '').trim() : '') || (o.mode === 2 ? 'Something coming up' : 'Running low')) + ' · ' + today();
+  if (!x) { x = { id: 'sc_' + uid(), created: today() }; l.push(x); }
+  Object.assign(x, o, { name: name.slice(0, 80), mode: o.mode === 2 ? 2 : 1, updated: today() });
+  save(SK.edScen, l); EP.scen = x.id; EP.rs = o; renderEnergy(); rhToast('Scenario saved.');
+}
+function epScenDelete(id) {
+  if (!confirm('Delete this saved scenario? This cannot be undone.')) return;
+  save(SK.edScen, load(SK.edScen).filter(x => x.id !== id)); if (EP.scen === id) EP.scen = '';
+  EP.rs = epBringCapture(); renderEnergy();
+}
+function epAddToggle() { const b = document.getElementById('epAdd'); if (!b) return; b.style.display = b.style.display === 'none' ? '' : 'none'; if (b.style.display === '') { const t = document.getElementById('epAddT'); if (t) t.focus(); } }
+function epAddType(el) {
+  document.querySelectorAll('#epAddType .chip').forEach(c => c.classList.toggle('selected', c === el));
+  const r = document.getElementById('epAddLrRow'); if (r) r.style.display = el.dataset.v === 'energiser' ? '' : 'none';
+}
+function epAddItem() {
+  const t = ((document.getElementById('epAddT') || {}).value || '').trim(); if (!t) { rhToast('Write a line first.'); return; }
+  const ty = (document.querySelector('#epAddType .selected') || {}).dataset ? document.querySelector('#epAddType .selected').dataset.v : 'energiser';
+  const o = epBringCapture();
+  const e = edNewItem(ty, t, { kind: 'bring', label: 'Bring the energy', date: today() });
+  e.history = [{ date: today(), text: 'First added, from Bring the energy.' }];
+  if (ty === 'energiser') e.lr = [...document.querySelectorAll('#epAddLr .selected')].map(x => x.dataset.v);
+  saveEnergisersDrainers();
+  if (ty === 'energiser') { o.energisers.push(e.id); o.moves[e.id] = ''; } else o.drainers.push(e.id);
+  EP.rs = o; renderEnergy(); rhToast('Added to your ' + (ty === 'energiser' ? 'energisers' : 'drainers') + '.');
+}
+function epSnapText() {
+  const o = epBringCapture(), L = [], low = o.mode !== 2;
+  L.push('BRING THE ENERGY: a quick snapshot from Being & Becoming (' + today() + ')', '');
+  if (low) {
+    L.push('WHERE I AM: I’m running low today.');
+    if ((o.low || '').trim()) L.push('WHAT’S GOING ON: ' + o.low.trim());
+    const need = (o.lr || []).map(k => k === 'lifts' ? 'a lift' : 'some rest'); if (need.length) L.push('WHAT I NEED: ' + need.join(' and '));
+    const ks = (o.kinds || []).map(k => { const x = ED_KINDS.find(y => y[0] === k); return x ? x[1] : k; }); if (ks.length) L.push('KIND OF ENERGY THAT FEELS LOWEST: ' + ks.join(', '));
+  } else {
+    L.push('WHERE I AM: Something is coming up' + ((o.coming || '').trim() ? ': ' + o.coming.trim() : '.'));
+    if ((o.feel || []).length) L.push('HOW I FEEL ABOUT IT: ' + o.feel.join('; '));
+  }
+  const dr = (o.drainers || []).map(edById).filter(Boolean);
+  if (dr.length) { L.push('', 'DRAINERS THAT MAY BE AFFECTING ME:'); dr.forEach(e => L.push('- ' + e.description + (e.cause ? ' (what causes it: ' + e.cause + ')' : ''))); }
+  const en = (o.energisers || []).map(id => [edById(id), (o.moves || {})[id]]).filter(x => x[0]);
+  if (en.length) { L.push('', 'ENERGISERS I COULD BRING IN:'); en.forEach(([e, m]) => { const tags = [...(e.lr || []).map(k => edLrLabel(k).toLowerCase()), ...(e.kinds || []).map(k => { const x = ED_KINDS.find(y => y[0] === k); return x ? x[1].toLowerCase() : k; })]; L.push('- ' + e.description + (tags.length ? ' (' + tags.join(', ') + ')' : '') + (m && m.trim() ? '. My small move: ' + m.trim() : '')); }); }
+  if (L.length <= 3 && !dr.length && !en.length) return '';
+  L.push('', 'PLEASE: Help me think about this. Suggest a few small, doable ways to ' + (low ? 'lift or restore my energy today' : 'bring good energy to what is coming up') + ' and to handle any drainers, as possibilities rather than conclusions. Ask me one question if it would help.');
+  return L.join('\n');
+}
+function epSnapMake() {
+  const t = epSnapText(); if (!t) { rhToast('Add a few words or pick something first.'); return; }
+  const b = document.getElementById('epSnapBox'), a = document.getElementById('epSnapTxt'); if (!b || !a) return;
+  a.value = t; b.style.display = ''; b.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function epSnapCopy() { const a = document.getElementById('epSnapTxt'); if (a) rhCopy(a.value, 'Copied. Paste it into Claude.'); }
+
 function epLowLearning() {
   const t = (document.getElementById('epLowText') || {}).value || EP.low || ''; EP.low = t; EP.learnFor = '';
   openAddLearning(); const c = document.getElementById('lnCat'); if (c) c.value = 'Energisers & drainers'; const d = document.getElementById('lnDesc'); if (d) d.value = t.trim();
@@ -9451,7 +9557,7 @@ function buildBackupData() {
   return {
     exported:today(), values:VALUES, traits:TRAITS, behavioural:BEHAVIOURAL, goals:GOALS, skills:SKILLS, relevanceCriteria:RELEVANCE_CRITERIA, energisersDrainers:ENERGISERS_DRAINERS,
     traitNotes:load(SK.traitNotes),
-    valueScores:load(SK.valueScores), edScores:load(SK.edScores), goalCheckins:load(SK.goalCheckins),
+    valueScores:load(SK.valueScores), edScores:load(SK.edScores), edScen:load(SK.edScen), goalCheckins:load(SK.goalCheckins),
     willSessions:load(SK.willSessions), skillSessions:load(SK.skillSessions), connectivitySessions:load(SK.connectivitySessions),
     skillCheckins:load(SK.skillCheckins), relevanceScores:load(SK.relevanceScores), tactics:load(SK.tactics),
     actions:load(SK.actions), learnings:load(SK.learnings), themes:load(SK.themes), brightSpots:load(SK.brightSpots), imports:load(SK.imports), challenges:load(SK.challenges), displayName:getDisplayName(), lastSharedDate:getLastSharedDate(), goalsGroupCadence:getGoalsGroupCadence(), shareTrendWill:wsGet(SK.shareTrendWill)||'', shareTrendSkill:wsGet(SK.shareTrendSkill)||'', shareTrendConnectivity:wsGet(SK.shareTrendConnectivity)||'',
@@ -9528,6 +9634,7 @@ function applyRestoreData(data) {
   if (data.energisersDrainers) { ENERGISERS_DRAINERS = data.energisersDrainers; saveEnergisersDrainers(); }
   if (data.valueScores) save(SK.valueScores, data.valueScores);
   if (data.edScores) save(SK.edScores, data.edScores); else if (data.energisersDrainers) save(SK.edScores, []);
+  if (data.edScen) save(SK.edScen, data.edScen); else if (data.energisersDrainers) save(SK.edScen, []);
   wsRemove(SK.edDraft);
   if (data.goalCheckins) save(SK.goalCheckins, data.goalCheckins);
   if (data.willSessions) save(SK.willSessions, data.willSessions);
@@ -9623,7 +9730,7 @@ function snapshotWorkspaceData(wsId) {
     values: load(SK.values), traits: load(SK.traits), behavioural,
     goals: load(SK.goals), skills: load(SK.skills), relevanceCriteria: load(SK.relevanceCriteria), energisersDrainers: load(SK.energisersDrainers),
     traitNotes: load(SK.traitNotes),
-    valueScores: load(SK.valueScores), edScores: load(SK.edScores), goalCheckins: load(SK.goalCheckins),
+    valueScores: load(SK.valueScores), edScores: load(SK.edScores), edScen: load(SK.edScen), goalCheckins: load(SK.goalCheckins),
     willSessions: load(SK.willSessions), skillSessions: load(SK.skillSessions), connectivitySessions: load(SK.connectivitySessions),
     skillCheckins: load(SK.skillCheckins), relevanceScores: load(SK.relevanceScores), tactics: load(SK.tactics),
     actions: load(SK.actions), learnings: load(SK.learnings), themes: load(SK.themes), brightSpots: load(SK.brightSpots), imports: load(SK.imports), challenges: load(SK.challenges), displayName: wsGet(SK.displayName) || '', lastSharedDate: wsGet(SK.lastSharedDate) || '', goalsGroupCadence: wsGet(SK.goalsGroupCadence) || '', shareTrendWill: wsGet(SK.shareTrendWill) || '', shareTrendSkill: wsGet(SK.shareTrendSkill) || '', shareTrendConnectivity: wsGet(SK.shareTrendConnectivity) || '',
@@ -9648,6 +9755,7 @@ function restoreWorkspaceData(wsId, data) {
   if (data.traitNotes) save(SK.traitNotes, data.traitNotes);
   if (data.valueScores) save(SK.valueScores, data.valueScores);
   if (data.edScores) save(SK.edScores, data.edScores); else if (data.energisersDrainers) save(SK.edScores, []);
+  if (data.edScen) save(SK.edScen, data.edScen); else if (data.energisersDrainers) save(SK.edScen, []);
   wsRemove(SK.edDraft);
   if (data.goalCheckins) save(SK.goalCheckins, data.goalCheckins);
   if (data.willSessions) save(SK.willSessions, data.willSessions);
@@ -9761,7 +9869,7 @@ function handlePasteRestoreAllClick() {
 function clearAllData() {
   if (!confirm('Delete EVERYTHING in this workspace permanently — goals, values, traits, skills, criteria, scratchpad, check-ins, actions, all of it? Download a backup first if you want to keep a copy.')) return;
   if (!confirm('Are you sure? This empties the workspace completely and cannot be undone.')) return;
-  [SK.valueScores, SK.edScores, SK.edDraft, SK.goalCheckins, SK.willSessions, SK.skillSessions, SK.connectivitySessions, SK.skillCheckins, SK.relevanceScores, SK.tactics, SK.actions, SK.learnings, SK.traitNotes, SK.scratchpad, SK.habits, SK.habitCheckins, SK.habitChanges, SK.rhythms, SK.rhythmStarts, SK.learnConnect, SK.roadmap, SK.roadmapPrev,
+  [SK.valueScores, SK.edScores, SK.edDraft, SK.edScen, SK.goalCheckins, SK.willSessions, SK.skillSessions, SK.connectivitySessions, SK.skillCheckins, SK.relevanceScores, SK.tactics, SK.actions, SK.learnings, SK.traitNotes, SK.scratchpad, SK.habits, SK.habitCheckins, SK.habitChanges, SK.rhythms, SK.rhythmStarts, SK.learnConnect, SK.roadmap, SK.roadmapPrev,
     SK.energisersDrainers, SK.themes, SK.brightSpots, SK.imports, SK.challenges, SK.focusItems, SK.focusHistory, SK.contextAnswers, SK.displayName, SK.hiddenTabs,
     SK.lastSharedDate, SK.cadenceBannerDismissed, SK.goalsGroupCadence, SK.shareTrendWill, SK.shareTrendSkill, SK.shareTrendConnectivity, SK.themes+'_last_organised_count', SK.valuesDraft, SK.bestWords]
     .forEach(k=>wsRemove(k));
@@ -10081,6 +10189,8 @@ function seedExampleWorkspace() {
   edSeed.push({ id: uidE(), type: 'energiser', description: 'Walking the dog at lunch', cause: '', kinds: [], lr: [], valueIds: [], notes: '', importance: null, sourceLearningId: null, date: daysAgo(3), updated: daysAgo(3), origin: { kind: 'quick', date: daysAgo(3) }, history: [{ date: daysAgo(3), text: 'First added, from what came to mind.' }] });
   put(SK.energisersDrainers, edSeed);
   put(SK.edScores, edScoreSeed);
+  { const dr = edSeed.filter(e => e.type === 'drainer').slice(0, 2), en = edSeed.filter(e => e.type === 'energiser' && (e.lr || []).length).slice(0, 2), mv = {}; en.forEach((e, i) => { mv[e.id] = i ? 'Ten minutes outside before it starts' : 'Take a proper lunch break the day before'; });
+    put(SK.edScen, [{ id: 'sc_' + uidE(), created: daysAgo(4), updated: daysAgo(4), name: 'Before the planning offsite', mode: 2, low: '', coming: 'Two days of planning meetings with the leadership team', lr: [], kinds: [], feel: ['A bit worried', 'I want to bring good energy'], drainers: dr.map(e => e.id), energisers: en.map(e => e.id), moves: mv }]); }
 
   // ── Solution Builder: one challenge, part-way through ───────
   const rYes = uidE(), rGuilt = uidE(), rTime = uidE(), rClear = uidE();
